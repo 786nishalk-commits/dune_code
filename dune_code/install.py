@@ -18,9 +18,10 @@ CUSTOMER_GROUPS = [
 
 ITEM_GROUPS = ["Web Development", "Business Systems", "AI & Automation", "Digital Growth", "Support & Training", "Hosting & Domains"]
 
+# ERPNext 15+ stores lead sources as "UTM Source" ("Walk In" already exists there)
 LEAD_SOURCES = [
 	"Phone Call", "WhatsApp", "Instagram", "Facebook", "LinkedIn", "TikTok", "X (Twitter)",
-	"Email", "Website Form", "Referral", "Walk-in", "Google Ads",
+	"Email", "Website Form", "Referral", "Google Ads",
 ]
 
 SALES_STAGES = ["New", "Contacted", "Requirements", "Proposal Sent", "Negotiation"]
@@ -64,7 +65,7 @@ EXPENSE_ACCOUNTS = [
 CUSTOM_FIELDS = {
 	"Lead": [
 		dict(fieldname="dc_service_interest", label="Service Interest", fieldtype="Select",
-			options=SERVICE_LINE_OPTIONS, insert_after="source", in_list_view=1, in_standard_filter=1),
+			options=SERVICE_LINE_OPTIONS, insert_after="status", in_list_view=1, in_standard_filter=1),
 	],
 	"Opportunity": [
 		dict(fieldname="dc_stage", label="Pipeline Stage", fieldtype="Select",
@@ -141,8 +142,19 @@ def create_groups():
 
 
 def create_lead_sources():
-	for s in LEAD_SOURCES:
-		ensure("Lead Source", s, {"source_name": s})
+	if frappe.db.exists("DocType", "UTM Source"):
+		for s in LEAD_SOURCES:
+			ensure("UTM Source", s, {"name": s})
+		# Show the Source fields openly on Lead and Opportunity instead of in a folded section
+		from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+		for dt in ("Lead", "Opportunity"):
+			meta = frappe.get_meta(dt)
+			if meta.get_field("utm_analytics_section"):
+				make_property_setter(dt, "utm_analytics_section", "collapsible", 0, "Check", validate_fields_for_doctype=False)
+				make_property_setter(dt, "utm_analytics_section", "label", "Lead Source", "Data", validate_fields_for_doctype=False)
+	elif frappe.db.exists("DocType", "Lead Source"):
+		for s in LEAD_SOURCES + ["Walk-in"]:
+			ensure("Lead Source", s, {"source_name": s})
 
 
 def create_sales_stages():
