@@ -17,36 +17,49 @@ Custom Frappe app that turns ERPNext into the DUNE CODE business system.
 
 Setup data is only added if missing, so installing or migrating again does not create duplicates or overwrite your changes.
 
-## Install on the Docker server (frappe_docker)
+## Install on the Docker server (frappe_docker, pwd.yml setup)
 
-1. Put this folder in a GitHub repository named `dune_code`.
-2. On the server, add swap so the build does not run out of memory:
+Run on the server as root.
+
+1. Add swap so the build does not run out of memory (once only):
    ```
    fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
    echo '/swapfile none swap sw 0 0' >> /etc/fstab
    ```
-3. Build an image with ERPNext + dune_code (replace YOUR-GITHUB-USER; for a private repo use `https://TOKEN@github.com/...`):
+2. Build an image with ERPNext + dune_code:
    ```
    cd ~/frappe_docker
-   export APPS_JSON='[{"url":"https://github.com/frappe/erpnext","branch":"version-16"},{"url":"https://github.com/YOUR-GITHUB-USER/dune_code","branch":"main"}]'
-   export APPS_JSON_BASE64=$(echo ${APPS_JSON} | base64 -w 0)
+   cat > apps.json <<'JSON'
+   [
+     {"url": "https://github.com/frappe/erpnext", "branch": "version-16"},
+     {"url": "https://github.com/786nishalk-commits/dune_code", "branch": "main"}
+   ]
+   JSON
    docker build \
      --build-arg=FRAPPE_PATH=https://github.com/frappe/frappe \
      --build-arg=FRAPPE_BRANCH=version-16 \
-     --build-arg=APPS_JSON_BASE64=$APPS_JSON_BASE64 \
+     --build-arg=CACHE_BUST="$(date +%s)" \
+     --secret=id=apps_json,src=apps.json \
      --tag=dunecode/erp:latest \
-     --file=images/custom/Containerfile .
+     --file=images/layered/Containerfile .
    ```
-4. Point the compose file at the new image and restart:
+3. Use the new image and restart:
    ```
    sed -i 's#image: frappe/erpnext:[^ ]*#image: dunecode/erp:latest#' pwd.yml
    docker compose -f pwd.yml up -d
    ```
-5. Install the app on the site:
+4. Register and install the app on the site:
    ```
-   docker compose -f pwd.yml exec backend bench --site frontend install-app dune_code
+   docker compose -f pwd.yml exec backend bash -c 'printf "frappe\nerpnext\ndune_code\n" > sites/apps.txt'
    docker compose -f pwd.yml exec backend bench --site frontend migrate
+   docker compose -f pwd.yml exec backend bench --site frontend install-app dune_code
+   docker compose -f pwd.yml restart
    ```
-6. Open the ERP, press Ctrl+Shift+R once, and go to `/app/dunecode-home`.
+5. Open the ERP, press Ctrl+Shift+R once, and go to `/app/dunecode-home`.
 
-Branch names (`version-16`) and the Containerfile path follow the frappe_docker project at the time of writing; check its README if a command fails.
+### Updating after code changes
+Repeat step 2 (the build), then:
+```
+docker compose -f pwd.yml up -d
+docker compose -f pwd.yml exec backend bench --site frontend migrate
+```
