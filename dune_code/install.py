@@ -74,6 +74,11 @@ CUSTOM_FIELDS = {
 		dict(fieldname="dc_service_interest", label="Service Interest", fieldtype="Select",
 			options=SERVICE_LINE_OPTIONS, insert_after="dc_stage", in_standard_filter=1),
 	],
+	"Quotation": [
+		dict(fieldname="dc_subject", label="Subject", fieldtype="Data",
+			description="One line shown at the top of the printed quotation, e.g. New website and 3-month social media package",
+			insert_after="customer_name"),
+	],
 	"Project": [
 		dict(fieldname="dc_section", label="Dune Code", fieldtype="Section Break", insert_after="expected_end_date"),
 		dict(fieldname="dc_service_line", label="Service Line", fieldtype="Select",
@@ -109,7 +114,7 @@ def after_migrate():
 def setup(branding=False):
 	steps = [
 		create_uoms, create_groups, create_lead_sources, create_sales_stages, create_services,
-		add_custom_fields, create_accounts_and_cost_centers, create_pipeline_board,
+		add_custom_fields, create_accounts_and_cost_centers, create_pipeline_board, set_default_print_formats,
 	]
 	if branding:
 		steps.append(apply_branding)
@@ -228,3 +233,20 @@ def apply_branding():
 
 	if frappe.db.exists("DocType", "Navbar Settings"):
 		frappe.db.set_single_value("Navbar Settings", "app_logo", logo)
+
+
+DEFAULT_PRINT_FORMATS = {"Quotation": "Dune Code Quotation"}
+
+
+def set_default_print_formats():
+	"""Use the Dune Code print formats by default, unless someone already chose another default."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+	for doctype, fmt in DEFAULT_PRINT_FORMATS.items():
+		if not frappe.db.exists("Print Format", fmt):
+			continue
+		current = frappe.db.get_value(
+			"Property Setter", {"doc_type": doctype, "property": "default_print_format"}, "value"
+		)
+		if not current:
+			make_property_setter(doctype, None, "default_print_format", fmt, "Data", for_doctype=True,
+				validate_fields_for_doctype=False)
