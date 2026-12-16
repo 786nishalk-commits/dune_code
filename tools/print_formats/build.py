@@ -1,7 +1,10 @@
-"""Builds the Dune Code print format JSON and a preview with sample data."""
+"""Builds the Dune Code print format JSON and a preview with sample data.
+
+Edit quotation.html / quotation.css in this folder, then run: python3 build.py
+"""
 import json, os, re, sys
 
-REPO = "/home/claude/dune_code_repo/dune_code"
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "dune_code")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
