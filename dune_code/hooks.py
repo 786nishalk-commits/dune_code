@@ -9,7 +9,7 @@ app_logo_url = "/assets/dune_code/images/dunecode-logo-dark.svg"
 required_apps = ["erpnext"]
 
 # Brand theme on the desk (app) and on website pages such as the login page
-app_include_css = ["/assets/dune_code/css/dune_code.css"]
+app_include_css = ["/assets/dune_code/css/dune_code.css", "/assets/dune_code/css/dc_home.css"]
 app_include_js = ["/assets/dune_code/js/dune_code.js"]
 web_include_css = ["/assets/dune_code/css/dune_code.css", "/assets/dune_code/css/dune_code_web.css"]
 

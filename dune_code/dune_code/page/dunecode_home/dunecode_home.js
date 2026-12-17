@@ -1,183 +1,378 @@
-// Dune Code Home: one screen to reach everything, without leaving the tab.
-// Every tile uses frappe.set_route, so pages open inside the app with no full reload.
+// Dune Code Home (light). Live data, animated: numbers count up, charts draw in, buttons respond.
+// Everything opens with frappe.set_route, so the user never leaves the tab.
 
-const DC_ICONS = {
+const DCI = {
+	home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 	lead: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
-	pipeline: '<rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="7" rx="1"/>',
-	quote: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+	pipe: '<rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="7" rx="1"/>',
+	proj: '<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>',
 	client: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
-	project: '<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>',
-	task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
-	training: '<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c3 2 9 2 12 0V9"/>',
 	support: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M19.1 4.9l-4.3 4.3M9.2 14.8l-4.3 4.3"/>',
-	sub: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
-	renew: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-	invoice: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
-	payment: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+	renew: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
 	cheque: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M15 14h3M6 10h3"/>',
-	calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 14h2M14 14h2M8 18h2"/>',
-	expense: '<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+	coll: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
 	report: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
-	ledger: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
-	settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+	search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+	bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+	plus: '<path d="M12 5v14M5 12h14"/>',
+	alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+	file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+	task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+	cal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+	refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
 };
-
-const DC_SECTIONS = [
-	{
-		title: __("Sales & CRM"),
-		tiles: [
-			{ label: __("Leads"), sub: __("All enquiries"), icon: "lead", route: ["List", "Lead"] },
-			{ label: __("Pipeline"), sub: __("Drag deals by stage"), icon: "pipeline", route: ["List", "Opportunity", "Kanban", "Sales Pipeline"] },
-			{ label: __("Quotations"), sub: __("Proposals sent"), icon: "quote", route: ["List", "Quotation"] },
-			{ label: __("Clients"), sub: __("Customer profiles"), icon: "client", route: ["List", "Customer"] },
-		],
-	},
-	{
-		title: __("Delivery"),
-		tiles: [
-			{ label: __("Projects"), sub: __("Websites, ERP, social"), icon: "project", route: ["List", "Project"] },
-			{ label: __("Tasks"), sub: __("Team to-dos"), icon: "task", route: ["List", "Task"] },
-			{ label: __("Training"), sub: __("Client sessions"), icon: "training", route: ["List", "Client Training Session"] },
-			{ label: __("Support Tickets"), sub: __("Free, AMC, billable"), icon: "support", route: ["List", "Issue"] },
-		],
-	},
-	{
-		title: __("Recurring"),
-		tiles: [
-			{ label: __("Subscriptions"), sub: __("Monthly / yearly billing"), icon: "sub", route: ["List", "Subscription"] },
-			{ label: __("Renewals"), sub: __("Domains, hosting, SSL"), icon: "renew", route: ["List", "Service Renewal"] },
-			{ label: __("Renewal Calendar"), sub: __("Expiry dates"), icon: "calendar", route: ["List", "Service Renewal", "Calendar", "default"] },
-		],
-	},
-	{
-		title: __("Money"),
-		tiles: [
-			{ label: __("Invoices"), sub: __("Sales invoices"), icon: "invoice", route: ["List", "Sales Invoice"] },
-			{ label: __("Payments"), sub: __("Received & paid"), icon: "payment", route: ["List", "Payment Entry"] },
-			{ label: __("Cheques"), sub: __("In & out register"), icon: "cheque", route: ["List", "Cheque Register"] },
-			{ label: __("Cheque Calendar"), sub: __("Due dates"), icon: "calendar", route: ["List", "Cheque Register", "Calendar", "default"] },
-			{ label: __("Expenses"), sub: __("Bills & costs"), icon: "expense", route: ["List", "Purchase Invoice"] },
-			{ label: __("Journal Entries"), sub: __("Other expenses"), icon: "ledger", route: ["List", "Journal Entry"] },
-		],
-	},
-	{
-		title: __("Reports"),
-		tiles: [
-			{ label: __("Profit & Loss"), sub: __("Income vs expenses"), icon: "report", route: ["query-report", "Profit and Loss Statement"] },
-			{ label: __("Money Due"), sub: __("Accounts receivable"), icon: "report", route: ["query-report", "Accounts Receivable"] },
-			{ label: __("Project Profit"), sub: __("Per project"), icon: "report", route: ["query-report", "Project Summary"] },
-			{ label: __("Sales Funnel"), sub: __("Lead to deal"), icon: "report", route: ["sales-funnel"] },
-			{ label: __("Setup"), sub: __("Services, users"), icon: "settings", route: ["List", "Item"] },
-		],
-	},
-];
+const ico = (k) => `<svg class="i" viewBox="0 0 24 24">${DCI[k] || ""}</svg>`;
+const esc = (s) => frappe.utils.escape_html(s == null ? "" : String(s));
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 frappe.pages["dunecode-home"].on_page_load = function (wrapper) {
-	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Dune Code"), single_column: true });
-	page.set_primary_action(__("New Lead"), () => frappe.new_doc("Lead"), "add");
-	page.add_menu_item(__("New Project"), () => frappe.new_doc("Project"));
-	page.add_menu_item(__("New Cheque"), () => frappe.new_doc("Cheque Register"));
-	page.add_menu_item(__("New Support Ticket"), () => frappe.new_doc("Issue"));
-	wrapper.dc_home = new DuneHome(page);
+	frappe.ui.make_app_page({ parent: wrapper, title: __("Home"), single_column: true });
+	wrapper.dc = new DCHome(wrapper);
+	$(wrapper).on("hide", () => {
+		document.body.classList.remove("dc-full");
+		wrapper.dc.stop();
+	});
 };
-
 frappe.pages["dunecode-home"].on_page_show = function (wrapper) {
-	if (wrapper.dc_home) wrapper.dc_home.load_stats();
+	document.body.classList.add("dc-full");
+	wrapper.dc && wrapper.dc.load();
 };
 
-class DuneHome {
-	constructor(page) {
-		this.page = page;
-		this.$body = $('<div class="dc-home"></div>').appendTo(page.main);
-		this.render();
+class DCHome {
+	constructor(wrapper) {
+		this.$w = $(wrapper).find(".layout-main-section");
+		this.prev = {}; // last shown numbers, so refreshes animate from old to new
+		this.first = true;
+		this.$w.html(this.shell());
+		this.bind();
 	}
 
-	render() {
-		const name = (frappe.boot.user && frappe.boot.user.first_name) || frappe.session.user_fullname || "";
-		const hour = new Date().getHours();
-		const greet = hour < 12 ? __("Good morning") : hour < 17 ? __("Good afternoon") : __("Good evening");
-		const icon = (k) => `<svg viewBox="0 0 24 24">${DC_ICONS[k] || ""}</svg>`;
-
-		const sections = DC_SECTIONS.map(
-			(s) => `
-			<div class="dc-section-title">${s.title}</div>
-			<div class="dc-tiles">
-				${s.tiles
-					.map(
-						(t, i) => `<a class="dc-tile" data-route='${JSON.stringify(t.route)}'>
-						<div class="dc-ico">${icon(t.icon)}</div>
-						<div class="dc-tile-label">${t.label}</div>
-						<div class="dc-tile-sub">${t.sub}</div></a>`
-					)
-					.join("")}
-			</div>`
-		).join("");
-
-		this.$body.html(`
-			<div class="dc-hero">
-				<div class="dc-wordmark">dune<span>code</span></div>
-				<div class="dc-tagline">Beyond Code.</div>
-				<div class="dc-greet">${greet}${name ? ", " + frappe.utils.escape_html(name) : ""}</div>
-			</div>
-			<div class="dc-kpis"></div>
-			<div class="dc-section-title">${__("Pipeline")}</div>
-			<div class="dc-pipeline"></div>
-			${sections}
-		`);
-
-		this.$body.on("click", "[data-route]", (e) => {
-			e.preventDefault();
-			const route = JSON.parse(e.currentTarget.getAttribute("data-route"));
-			frappe.set_route(...route);
-		});
-		this.$body.on("click", "[data-stage]", (e) => {
-			const stage = e.currentTarget.getAttribute("data-stage");
-			frappe.set_route("List", "Opportunity", { status: "Open", dc_stage: stage });
-		});
-		this.load_stats();
+	// ---------- helpers
+	money(v, short) {
+		v = flt(v);
+		if (short && Math.abs(v) >= 1e6) return (v / 1e6).toFixed(1) + "M";
+		if (short && Math.abs(v) >= 1e4) return (v / 1e3).toFixed(1) + "k";
+		return v.toLocaleString("en-US", { maximumFractionDigits: 0 });
 	}
-
-	load_stats() {
-		frappe
-			.xcall("dune_code.api.get_home_stats")
-			.then((d) => this.render_stats(d))
-			.catch(() => this.render_stats({}));
+	// a number that will count up: data-to holds the target, data-fmt how to print it
+	num(key, v, fmt = "int", prefix = "") {
+		const from = this.prev[key] != null ? this.prev[key] : 0;
+		this.prev[key] = flt(v);
+		return `<span class="dc-num" data-from="${from}" data-to="${flt(v)}" data-fmt="${fmt}" data-pre="${esc(prefix)}">${prefix}${this.fmt(REDUCED ? v : from, fmt)}</span>`;
 	}
+	fmt(v, f) {
+		if (f === "money") return this.money(v);
+		if (f === "short") return this.money(v, true);
+		if (f === "pct") return Math.round(v) + "%";
+		return Math.round(v).toLocaleString("en-US");
+	}
+	route(r) { if (r) frappe.set_route(...r); }
 
-	render_stats(d) {
-		const cur = d.currency || "QAR";
-		const money = (v) => (v == null ? "-" : format_currency(v, cur, 0));
-		const num = (v) => (v == null ? "-" : v);
-		const kpis = [
-			{ label: __("New Leads"), value: num(d.new_leads), route: ["List", "Lead", { status: "Open" }] },
-			{ label: __("Open Deals"), value: num(d.open_deals), route: ["List", "Opportunity", "Kanban", "Sales Pipeline"] },
-			{ label: __("Active Projects"), value: num(d.active_projects), route: ["List", "Project", { status: "Open" }] },
-			{ label: __("Open Tickets"), value: num(d.open_tickets), route: ["List", "Issue", { status: "Open" }], alert: d.open_tickets > 0 },
-			{ label: __("Cheques Due (7 days)"), value: num(d.cheques_due), route: ["List", "Cheque Register", "Calendar", "default"], alert: d.cheques_due > 0 },
-			{ label: __("Renewals Due (30 days)"), value: num(d.renewals_due), route: ["List", "Service Renewal", { status: ["in", ["Due Soon", "Expired"]] }], alert: d.renewals_due > 0 },
-			{ label: __("Money Due"), value: money(d.receivable), route: ["query-report", "Accounts Receivable"] },
-			{ label: __("Billed This Month"), value: money(d.billed_this_month), route: ["List", "Sales Invoice"] },
+	// ---------- static frame (shows instantly, before data arrives)
+	shell() {
+		const nav = [
+			["Overview", "home", null, "on"], ["Leads", "lead", ["List", "Lead"], "", "leads"],
+			["Pipeline", "pipe", ["List", "Opportunity", "Kanban", "Sales Pipeline"], "", "pipeline"],
+			["Projects", "proj", ["List", "Project"], "", "projects"], ["Clients", "client", ["List", "Customer"], "", "clients"],
+			["Support", "support", ["List", "Issue"], "", "support", "r"],
 		];
-		this.$body.find(".dc-kpis").html(
-			kpis
-				.map(
-					(k) => `<div class="dc-kpi${k.alert ? " alert" : ""}" data-route='${JSON.stringify(k.route)}'>
-					<div class="dc-kpi-label">${k.label}</div>
-					<div class="dc-kpi-value">${k.value}</div>
-					<div class="dc-kpi-bar"></div></div>`
-				)
-				.join("")
-		);
+		const money = [
+			["Renewals", "renew", ["List", "Service Renewal"], "", "renewals"], ["Cheques", "cheque", ["List", "Cheque Register"], "", "cheques"],
+			["Collections", "coll", ["query-report", "Accounts Receivable"], "", "collections"], ["Reports", "report", ["List", "Report"], ""],
+		];
+		const li = (n) => `<a class="${n[3]}" data-route='${n[2] ? JSON.stringify(n[2]) : ""}'>${ico(n[1])}${__(n[0])}${n[4] ? `<em class="${n[5] || ""}" data-count="${n[4]}"></em>` : ""}</a>`;
+		const initials = (frappe.session.user_fullname || "U").split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
+		return `<div class="dc-app">
+		<aside class="dc-side dc-in" style="--d:0">
+			<div class="dc-brand"><b>dune<span>code</span></b><span class="dc-tag">ERP</span></div>
+			<div class="dc-nav"><div class="dc-grp">${__("Work")}</div>${nav.map(li).join("")}
+			<div class="dc-grp">${__("Money")}</div>${money.map(li).join("")}</div>
+			<div class="dc-sys"><div class="h">${__("All systems normal")}<span class="dc-sys-t"></span></div>
+				<div class="bars">${"<i></i>".repeat(30)}</div><small class="dc-bk">${__("Checking backups…")}</small></div>
+			<div class="dc-me"><div class="dc-av">${esc(initials)}</div><div><b>${esc(frappe.session.user_fullname)}</b><span>${__("Owner")}</span></div></div>
+		</aside>
+		<main class="dc-main">
+			<div class="dc-top dc-in" style="--d:1">
+				<div class="dc-crumb">${__("Dune Code")} <span>/</span> <b>${__("Overview")}</b></div>
+				<a class="dc-search dc-press" data-act="search">${ico("search")}${__("Search clients, invoices, tickets…")}<kbd>Ctrl K</kbd></a>
+				<span class="dc-live"><i></i><span class="dc-live-t">${__("Live")}</span></span>
+				<a class="dc-ib dc-press" data-act="refresh" title="${__("Refresh")}">${ico("refresh")}</a>
+				<a class="dc-ib dc-press" data-route='["List","Notification Log"]' title="${__("Notifications")}">${ico("bell")}</a>
+				<a class="dc-btn dc-press" data-route='["Form","Lead","new"]'>${ico("plus")}${__("New lead")}</a>
+			</div>
+			<div class="dc-body"><div class="dc-kpis">${'<div class="dc-card dc-k dc-skel"><div class="l">&nbsp;</div><div class="row"><div class="v">—</div></div></div>'.repeat(5)}</div></div>
+		</main></div>`;
+	}
 
-		const stages = ["New", "Contacted", "Requirements", "Proposal Sent", "Negotiation"];
-		const counts = d.stages || {};
-		this.$body.find(".dc-pipeline").html(
-			stages
-				.map(
-					(s) => `<div class="dc-stage" data-stage="${s}">
-					<div class="n">${counts[s] || 0}</div><div class="l">${__(s)}</div></div>`
-				)
-				.join("")
-		);
+	bind() {
+		const me = this;
+		this.$w.on("click", "[data-route]", function (e) {
+			const r = $(this).attr("data-route");
+			if (r) { e.preventDefault(); me.route(JSON.parse(r)); }
+		});
+		this.$w.on("click", "[data-act=search]", () => frappe.searchdialog ? frappe.searchdialog.search.init_search("", "global_search") : $("#navbar-search").focus());
+		this.$w.on("click", "[data-act=refresh]", (e) => { $(e.currentTarget).addClass("spin"); this.load(true); });
+		// soft ripple on any pressable thing
+		this.$w.on("pointerdown", ".dc-press, .dc-k, .dc-li", function (e) {
+			if (REDUCED) return;
+			const r = this.getBoundingClientRect(), s = document.createElement("span");
+			s.className = "dc-ripple";
+			s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px";
+			this.appendChild(s); setTimeout(() => s.remove(), 600);
+		});
+	}
+
+	stop() { clearInterval(this.timer); }
+
+	load(manual) {
+		this.stop();
+		frappe.xcall("dune_code.dashboard.get_overview").then((d) => {
+			this.render(d);
+			this.$w.find("[data-act=refresh]").removeClass("spin");
+			if (manual) frappe.show_alert({ message: __("Updated"), indicator: "green" }, 2);
+		});
+		// live: refresh every 60s while the page is open; numbers glide to new values
+		this.timer = setInterval(() => !document.hidden && frappe.xcall("dune_code.dashboard.get_overview").then((d) => this.render(d)), 60000);
+	}
+
+	// ---------- render with data
+	render(d) {
+		this.d = d;
+		const cur = d.currency || "QAR";
+		const k = d.kpi || {};
+		this.$w.find(".dc-crumb b").text(__("Overview"));
+		this.$w.find(".dc-live-t").text(__("Live") + " · " + moment(d.today).format("MMM D"));
+
+		// sidebar counts
+		Object.entries(d.counts || {}).forEach(([key, v]) => {
+			const $e = this.$w.find(`[data-count=${key}]`);
+			if (v == null) return $e.text("");
+			$e.html(key === "collections" ? this.num("c_" + key, v, "short") : v ? this.num("c_" + key, v) : "");
+		});
+		const sys = d.system || {};
+		this.$w.find(".dc-bk").text(sys.last_backup ? __("Last backup {0}", [moment(sys.last_backup).fromNow()]) : __("No backup found yet"));
+
+		const html = `
+		<div class="dc-kpis">${this.kpis(k, cur)}</div>
+		<div class="dc-g1">
+			<div class="dc-card dc-in" style="--d:7">${this.mainChart(d.chart, cur)}</div>
+			<div class="dc-card dc-in" style="--d:8">${this.attention(d.attention, cur)}</div>
+		</div>
+		<div class="dc-g3">
+			<div class="dc-card dc-in" style="--d:9">${this.pipeline(k.pipeline, cur)}</div>
+			<div class="dc-card dc-in" style="--d:10">${this.donut(d.by_service, cur)}</div>
+			<div class="dc-card dc-in" style="--d:11">${this.activity(d.activity, cur)}</div>
+		</div>
+		<div class="dc-card dc-tl dc-in" style="--d:12">${this.timeline(d.upcoming, d.today, cur)}</div>`;
+
+		const $b = this.$w.find(".dc-body");
+		$b.toggleClass("dc-first", this.first).html(html);
+		this.first = false;
+		this.animate($b[0]);
+		this.chartHover($b.find(".dc-chart")[0]);
+	}
+
+	kpis(k, cur) {
+		const chg = (a, b) => {
+			if (!b) return a ? `<span class="dc-chg dc-up">${__("new")}</span>` : `<span class="dc-chg dc-nt">—</span>`;
+			const p = ((a - b) / b) * 100;
+			return `<span class="dc-chg ${p >= 0 ? "dc-up" : "dc-dn"}">${p >= 0 ? "↑" : "↓"} ${Math.abs(p).toFixed(0)}%</span>`;
+		};
+		const out = [];
+		const c = k.collected, t = k.to_collect, p = k.pipeline, m = k.mrr, tk = k.tickets;
+		out.push(this.kpi(__("Collected · 30 days"), c ? this.num("k1", c.value, "money") : "—", cur,
+			c ? this.spark(c.spark, "var(--cy)", "k1") : "", c ? `${chg(c.value, c.prev)} ${__("vs last 30 days")}` : "", ["query-report", "General Ledger"], 2));
+		out.push(this.kpi(__("To collect"), t ? this.num("k2", t.value, "money") : "—", cur,
+			t ? this.spark(t.spark, "var(--bl)", "k2") : "",
+			t ? (t.overdue ? `<span class="dc-chg dc-dn">${this.money(t.overdue)} ${__("overdue")}</span> ${__("{0} clients", [t.overdue_clients])}` : `<span class="dc-chg dc-up">${__("nothing overdue")}</span>`) : "",
+			["query-report", "Accounts Receivable"], 3));
+		out.push(this.kpi(__("Open pipeline"), p ? this.num("k3", p.value, "money") : "—", cur,
+			p ? this.bars(p.bars) : "", p ? `${__("{0} deals", [p.deals])}${p.win_rate != null ? ` · ${__("win rate")} ${p.win_rate}%` : ""}` : "",
+			["List", "Opportunity", "Kanban", "Sales Pipeline"], 4));
+		out.push(this.kpi(__("Monthly recurring"), m ? this.num("k4", m.value, "money") : "—", cur,
+			"", m ? __("{0} subscription clients", [m.clients]) : __("Add subscriptions to track"), ["List", "Subscription"], 5));
+		const urgent = tk ? tk.urgent : 0, open = tk ? tk.open : 0;
+		out.push(this.kpi(__("Open tickets"), tk ? this.num("k5", open) : "—", "",
+			tk ? this.ring(open ? urgent / open : 0) : "", tk ? (urgent ? `<span class="dc-chg dc-dn">${urgent} ${__("urgent")}</span>` : `<span class="dc-chg dc-up">${__("none urgent")}</span>`) : "",
+			["List", "Issue"], 6));
+		return out.join("");
+	}
+	kpi(label, val, cur, vis, sub, route, d) {
+		return `<div class="dc-card dc-k dc-in" style="--d:${d}" data-route='${JSON.stringify(route)}'>
+			<div class="l">${label}</div>
+			<div class="row"><div class="v">${val}${cur ? ` <small>${cur}</small>` : ""}</div>${vis}</div>
+			<div class="s">${sub}</div></div>`;
+	}
+
+	// ---------- small visuals
+	spark(vals, color, id) {
+		vals = vals && vals.length ? vals : [0, 0];
+		const w = 58, h = 28, mx = Math.max(...vals, 1);
+		const pts = vals.map((v, i) => [(i / (vals.length - 1)) * w, h - 3 - (v / mx) * (h - 6)]);
+		const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+		return `<svg class="dc-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+			<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+			<path class="dc-area" d="${line}L${w} ${h}L0 ${h}Z" fill="url(#g${id})"/>
+			<path class="dc-draw" pathLength="1" d="${line}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+	}
+	bars(vals) {
+		vals = vals && vals.length ? vals : [0];
+		const mx = Math.max(...vals, 1);
+		return `<div class="dc-mbars">${vals.map((v, i) => `<i style="height:${Math.max(8, (v / mx) * 100)}%;--i:${i}"></i>`).join("")}</div>`;
+	}
+	ring(f) {
+		const C = 2 * Math.PI * 12;
+		return `<svg class="dc-ring" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="var(--track)" stroke-width="4"/>
+			<circle class="dc-arc" cx="16" cy="16" r="12" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"
+			stroke-dasharray="${C}" style="--off:${C * (1 - f)};--full:${C}" transform="rotate(-90 16 16)"/></svg>`;
+	}
+
+	mainChart(ch, cur) {
+		if (!ch) return `<div class="dc-ch"><h3>${__("Invoiced vs collected")}</h3></div><div class="dc-empty">${__("No invoice data yet")}</div>`;
+		const W = 760, H = 270, P = { l: 44, r: 10, t: 10, b: 24 };
+		const inv = ch.invoiced, col = ch.collected, n = inv.length;
+		// 7-day rolling sums so the lines are readable, not spiky
+		const roll = (a) => a.map((_, i) => a.slice(Math.max(0, i - 6), i + 1).reduce((s, v) => s + v, 0));
+		const A = roll(inv), B = roll(col);
+		const mx = Math.max(...A, ...B, 1) * 1.15;
+		const x = (i) => P.l + (i / (n - 1)) * (W - P.l - P.r), y = (v) => P.t + (1 - v / mx) * (H - P.t - P.b);
+		const path = (a) => a.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+		const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+			const v = mx * f, yy = y(v);
+			return `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${P.l - 8}" y="${yy + 3}" text-anchor="end" font-size="10" fill="var(--mu)">${this.money(v, true)}</text>`;
+		}).join("");
+		const start = moment(ch.start);
+		const xl = [0, 30, 60, 89].map((i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? (i === 89 ? "end" : "middle") : "start"}" font-size="10" fill="var(--mu)">${start.clone().add(i, "days").format("MMM D")}</text>`).join("");
+		this._chart = { A, B, x, y, start, n, W, H, P, cur };
+		const tA = A[n - 1], tB = B[n - 1];
+		return `<div class="dc-ch"><h3>${__("Invoiced vs collected")}</h3><span class="dc-pl dc-nt">${__("90 days · 7-day totals")}</span>
+			<div class="lg"><span><i style="background:var(--bl)"></i>${__("Invoiced")}</span><span><i style="background:var(--cy)"></i>${__("Collected")}</span></div></div>
+			<div class="dc-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+				<defs><linearGradient id="dcgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41DDCF" stop-opacity=".25"/><stop offset="1" stop-color="#41DDCF" stop-opacity="0"/></linearGradient></defs>
+				${grid}${xl}
+				<path class="dc-area" d="${path(B)}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#dcgA)"/>
+				<path class="dc-draw slow" pathLength="1" d="${path(A)}" fill="none" stroke="var(--bl)" stroke-width="2" stroke-linejoin="round"/>
+				<path class="dc-draw slow" pathLength="1" d="${path(B)}" fill="none" stroke="var(--cy)" stroke-width="2.2" stroke-linejoin="round" style="animation-delay:.25s"/>
+				<line class="dc-hl" y1="${P.t}" y2="${H - P.b}" stroke="var(--tx)" stroke-opacity=".25" stroke-dasharray="3 3" style="display:none"/>
+				<circle class="dc-d1 dc-pop" cx="${x(n - 1)}" cy="${y(tA)}" r="4" fill="#fff" stroke="var(--bl)" stroke-width="2"/>
+				<circle class="dc-d2 dc-pop" cx="${x(n - 1)}" cy="${y(tB)}" r="4" fill="#fff" stroke="var(--cy)" stroke-width="2"/>
+			</svg><div class="dc-tip"></div></div>`;
+	}
+	chartHover(el) {
+		if (!el || !this._chart) return;
+		const c = this._chart, svg = el.querySelector("svg"), tip = el.querySelector(".dc-tip");
+		const hl = el.querySelector(".dc-hl"), d1 = el.querySelector(".dc-d1"), d2 = el.querySelector(".dc-d2");
+		el.addEventListener("mousemove", (e) => {
+			const r = svg.getBoundingClientRect(), sx = ((e.clientX - r.left) / r.width) * c.W;
+			const i = Math.max(0, Math.min(c.n - 1, Math.round(((sx - c.P.l) / (c.W - c.P.l - c.P.r)) * (c.n - 1))));
+			const X = c.x(i);
+			hl.setAttribute("x1", X); hl.setAttribute("x2", X); hl.style.display = "";
+			d1.setAttribute("cx", X); d1.setAttribute("cy", c.y(c.A[i])); d2.setAttribute("cx", X); d2.setAttribute("cy", c.y(c.B[i]));
+			tip.innerHTML = `<b>${__("Week to")} ${c.start.clone().add(i, "days").format("MMM D")}</b><br><i style="background:var(--bl)"></i>${__("Invoiced")} ${this.money(c.A[i])} ${c.cur}<br><i style="background:var(--cy)"></i>${__("Collected")} ${this.money(c.B[i])} ${c.cur}`;
+			const px = (X / c.W) * r.width;
+			tip.style.display = "block";
+			tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth - 4) + "px";
+			tip.style.top = Math.max(0, ((c.y(Math.max(c.A[i], c.B[i])) / c.H) * r.height) - 50) + "px";
+		});
+		el.addEventListener("mouseleave", () => {
+			tip.style.display = "none"; hl.style.display = "none";
+			d1.setAttribute("cx", c.x(c.n - 1)); d1.setAttribute("cy", c.y(c.A[c.n - 1]));
+			d2.setAttribute("cx", c.x(c.n - 1)); d2.setAttribute("cy", c.y(c.B[c.n - 1]));
+		});
+	}
+
+	attention(a, cur) {
+		const look = { overdue: ["alert", "#E5484D"], cheque: ["cheque", "#F5A524"], quote: ["file", "#536DFE"], renewal: ["renew", "#0E8A7F"], ticket: ["support", "#8A5CF6"], task: ["task", "#66758A"] };
+		const items = (a && a.items) || [];
+		const rows = items.map((it, i) => {
+			const [ic, col] = look[it.kind] || ["alert", "#66758A"];
+			return `<div class="dc-li dc-slide" style="--i:${i}" data-route='${JSON.stringify(it.route)}'>
+				<div class="ic" style="background:${col}1A;color:${col}">${ico(ic)}</div>
+				<div style="min-width:0"><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></div>
+				<div class="r">${it.amount ? `<b>${this.money(it.amount)} <small>${cur}</small></b>` : it.tag ? `<span class="dc-pl dc-nt">${esc(it.tag)}</span>` : ""}<em>${__(it.action)} ›</em></div></div>`;
+		}).join("");
+		return `<div class="dc-ch"><h3>${__("Needs attention")}</h3>${a && a.total ? `<span class="dc-pl dc-dn">${a.total}</span>` : ""}</div>
+			${rows || `<div class="dc-empty">✓ ${__("All clear. Nothing urgent today.")}</div>`}`;
+	}
+
+	pipeline(p, cur) {
+		const st = ["New", "Contacted", "Requirements", "Proposal Sent", "Negotiation"];
+		const cols = ["#A2B6C8", "#8FA2FF", "#536DFE", "#41DDCF", "#0E8A7F"];
+		const s = (p && p.stages) || {};
+		const mx = Math.max(...st.map((x) => (s[x] || {}).amt || 0), 1);
+		const rows = st.map((x, i) => {
+			const v = s[x] || { n: 0, amt: 0 };
+			return `<div class="dc-st" data-route='${JSON.stringify(["List", "Opportunity", { dc_stage: x, status: "Open" }])}'>
+				<div class="t"><span>${__(x)} <span>· ${v.n}</span></span><b>${this.money(v.amt, true)}</b></div>
+				<div class="dc-prog"><i style="--w:${(v.amt / mx) * 100}%;background:${cols[i]};--i:${i}"></i></div></div>`;
+		}).join("");
+		return `<div class="dc-ch"><h3>${__("Pipeline by stage")}</h3><a class="more" data-route='["List","Opportunity","Kanban","Sales Pipeline"]'>${__("Open board")} ›</a></div>${rows}`;
+	}
+
+	donut(list, cur) {
+		list = (list || []).sort((a, b) => b.value - a.value).slice(0, 5);
+		const cols = ["#536DFE", "#41DDCF", "#0D1422", "#8FA2FF", "#A2B6C8"];
+		const tot = list.reduce((s, x) => s + x.value, 0);
+		if (!tot) return `<div class="dc-ch"><h3>${__("Income by service")}</h3></div><div class="dc-empty">${__("Income will show after your first invoice this year")}</div>`;
+		const R = 38, C = 2 * Math.PI * R;
+		let acc = 0;
+		const arcs = list.map((x, i) => {
+			const f = x.value / tot, seg = Math.max(0, f * C - 2);
+			const a = `<circle class="dc-seg" cx="50" cy="50" r="${R}" fill="none" stroke="${cols[i]}" stroke-width="12"
+				stroke-dasharray="${seg} ${C}" stroke-dashoffset="${-acc * C}" style="--i:${i};--len:${seg}" transform="rotate(-90 50 50)"/>`;
+			acc += f; return a;
+		}).join("");
+		return `<div class="dc-ch"><h3>${__("Income by service")}</h3><span class="more">${moment().year()}</span></div>
+			<div class="dc-dn-w"><svg width="118" height="118" viewBox="0 0 100 100" style="flex:none">${arcs}
+				<text x="50" y="48" text-anchor="middle" font-size="12" font-weight="700" font-family="Space Grotesk" fill="var(--tx)">${this.money(tot, true)}</text>
+				<text x="50" y="60" text-anchor="middle" font-size="7" fill="var(--mu)">${cur}</text></svg>
+			<div class="dc-leg">${list.map((x, i) => `<div><span><i style="background:${cols[i]}"></i>${esc(x.name)}</span><b>${Math.round((x.value / tot) * 100)}%</b></div>`).join("")}</div></div>`;
+	}
+
+	activity(list, cur) {
+		const rows = (list || []).map((a, i) => {
+			const ini = (a.who || "?").split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
+			return `<div class="dc-li dc-slide" style="--i:${i}" data-route='${JSON.stringify(a.route)}'>
+				<div class="dc-av" style="width:28px;height:28px;font-size:10px">${esc(ini)}</div>
+				<div style="min-width:0"><b>${esc(a.who)}</b><span>${esc(a.what)} · ${moment(a.at).fromNow()}</span></div>
+				<div class="r">${a.amount ? `<span class="dc-chg dc-up">+${this.money(a.amount)}</span>` : a.tag ? `<span class="dc-pl dc-nt">${esc(a.tag)}</span>` : ""}</div></div>`;
+		}).join("");
+		return `<div class="dc-ch"><h3>${__("Recent activity")}</h3></div>${rows || `<div class="dc-empty">${__("Activity will appear here as you work")}</div>`}`;
+	}
+
+	timeline(u, today, cur) {
+		const ev = (u && u.events) || [];
+		const col = { cheque_in: "#0C8F63", cheque_out: "#E5484D", renewal: "#F5A524", invoice: "#536DFE" };
+		const t0 = moment(today);
+		const marks = ev.map((e, i) => {
+			const dd = moment(e.date).diff(t0, "days"), left = (dd / 30) * 100;
+			return `<span class="mk dc-pop" style="left:${left}%;background:${col[e.kind]};--i:${i}" title="${esc(moment(e.date).format("MMM D"))} · ${esc(e.label)} · ${this.money(e.amount)} ${cur}"></span>`;
+		}).join("");
+		const labs = [0, 7, 14, 21, 30].map((dd) => `<span class="lab" style="left:${(dd / 30) * 100}%">${dd ? t0.clone().add(dd, "days").format("MMM D") : __("Today")}</span>`).join("");
+		return `<span class="dc-tlbtn">${ico("cal")}${__("Next 30 days")}</span>
+			<div class="dc-tlz"><div class="ticks">${"<i></i>".repeat(30)}</div><span class="now"></span>${marks}${labs}</div>
+			<div class="dc-tlr"><b>${this.num("tl", (u && u.due_in) || 0, "money")} ${cur}</b><span>${__("{0} payments and renewals due", [ev.length])}</span></div>`;
+	}
+
+	// ---------- motion: one orchestrated entrance, then counters
+	animate(root) {
+		// let the browser paint the start state, then flip to the end state so CSS transitions run
+		requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("dc-go")));
+		const els = root.parentNode.parentNode.querySelectorAll(".dc-num");
+		els.forEach((el) => {
+			const from = flt(el.dataset.from), to = flt(el.dataset.to), f = el.dataset.fmt, pre = el.dataset.pre || "";
+			if (REDUCED || from === to) { el.textContent = pre + this.fmt(to, f); return; }
+			const card = el.closest("[style*='--d']");
+			const delay = this.first === false && from ? 0 : (card ? parseInt(getComputedStyle(card).getPropertyValue("--d")) || 0 : 0) * 70 + 150;
+			const dur = 1200, t0 = performance.now() + delay;
+			const ease = (t) => 1 - Math.pow(1 - t, 4);
+			const step = (now) => {
+				const t = Math.min(1, Math.max(0, (now - t0) / dur));
+				el.textContent = pre + this.fmt(from + (to - from) * ease(t), f);
+				if (t < 1) requestAnimationFrame(step);
+				else if (from !== to && from !== 0) { el.classList.add("dc-flash"); setTimeout(() => el.classList.remove("dc-flash"), 900); }
+			};
+			requestAnimationFrame(step);
+		});
 	}
 }
