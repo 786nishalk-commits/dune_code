@@ -70,32 +70,13 @@ class DCHome {
 
 	// ---------- static frame (shows instantly, before data arrives)
 	shell() {
-		const nav = [
-			["Overview", "home", null, "on"], ["Leads", "lead", ["List", "Lead"], "", "leads"],
-			["Pipeline", "pipe", ["List", "Opportunity", "Kanban", "Sales Pipeline"], "", "pipeline"],
-			["Projects", "proj", ["List", "Project"], "", "projects"], ["Clients", "client", ["List", "Customer"], "", "clients"],
-			["Support", "support", ["List", "Issue"], "", "support", "r"],
-		];
-		const money = [
-			["Renewals", "renew", ["List", "Service Renewal"], "", "renewals"], ["Cheques", "cheque", ["List", "Cheque Register"], "", "cheques"],
-			["Collections", "coll", ["query-report", "Accounts Receivable"], "", "collections"], ["Reports", "report", ["List", "Report"], ""],
-		];
-		const li = (n) => `<a class="${n[3]}" data-route='${n[2] ? JSON.stringify(n[2]) : ""}'>${ico(n[1])}${__(n[0])}${n[4] ? `<em class="${n[5] || ""}" data-count="${n[4]}"></em>` : ""}</a>`;
-		const initials = (frappe.session.user_fullname || "U").split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
 		return `<div class="dc-app">
-		<aside class="dc-side dc-in" style="--d:0">
-			<div class="dc-brand"><b>dune<span>code</span></b><span class="dc-tag">ERP</span></div>
-			<div class="dc-nav"><div class="dc-grp">${__("Work")}</div>${nav.map(li).join("")}
-			<div class="dc-grp">${__("Money")}</div>${money.map(li).join("")}</div>
-			<div class="dc-sys"><div class="h">${__("All systems normal")}<span class="dc-sys-t"></span></div>
-				<div class="bars">${"<i></i>".repeat(30)}</div><small class="dc-bk">${__("Checking backups…")}</small></div>
-			<div class="dc-me"><div class="dc-av">${esc(initials)}</div><div><b>${esc(frappe.session.user_fullname)}</b><span>${__("Owner")}</span></div></div>
-		</aside>
 		<main class="dc-main">
 			<div class="dc-top dc-in" style="--d:1">
-				<div class="dc-crumb">${__("Dune Code")} <span>/</span> <b>${__("Overview")}</b></div>
-				<a class="dc-search dc-press" data-act="search">${ico("search")}${__("Search clients, invoices, tickets…")}<kbd>Ctrl K</kbd></a>
+				<div class="dc-crumb"><b class="dc-hi"></b></div>
+				<a class="dc-search dc-press" data-act="search" style="margin-left:auto">${ico("search")}${__("Search clients, invoices, tickets…")}<kbd>Ctrl K</kbd></a>
 				<span class="dc-live"><i></i><span class="dc-live-t">${__("Live")}</span></span>
+				<a class="dc-demo dc-press" data-act="demo" style="display:none"></a>
 				<a class="dc-ib dc-press" data-act="refresh" title="${__("Refresh")}">${ico("refresh")}</a>
 				<a class="dc-ib dc-press" data-route='["List","Notification Log"]' title="${__("Notifications")}">${ico("bell")}</a>
 				<a class="dc-btn dc-press" data-route='["Form","Lead","new"]'>${ico("plus")}${__("New lead")}</a>
@@ -111,6 +92,7 @@ class DCHome {
 			if (r) { e.preventDefault(); me.route(JSON.parse(r)); }
 		});
 		this.$w.on("click", "[data-act=search]", () => frappe.searchdialog ? frappe.searchdialog.search.init_search("", "global_search") : $("#navbar-search").focus());
+		this.$w.on("click", "[data-act=demo]", (e) => { e.preventDefault(); this.demo(); });
 		this.$w.on("click", "[data-act=refresh]", (e) => { $(e.currentTarget).addClass("spin"); this.load(true); });
 		// soft ripple on any pressable thing
 		this.$w.on("pointerdown", ".dc-press, .dc-k, .dc-li", function (e) {
@@ -123,6 +105,26 @@ class DCHome {
 	}
 
 	stop() { clearInterval(this.timer); }
+
+	demo() {
+		const run = (method, msg) => frappe.xcall(method, {}, "POST", { freeze: true, freeze_message: msg }).then((r) => {
+			if (r.errors && r.errors.length) {
+				frappe.msgprint({ title: __("Sample data"), indicator: "orange", message: `${esc(r.message)}<br><br><small>${r.errors.map(esc).join("<br>")}</small>` });
+			} else {
+				frappe.show_alert({ message: r.message, indicator: r.ok ? "green" : "orange" }, 5);
+			}
+			this.prev = {};
+			this.first = true; // replay the opening animation with the new numbers
+			this.load();
+			window.dcShell && window.dcShell.refresh();
+		});
+		if (this.d && this.d.demo) {
+			frappe.confirm(__("Remove all sample records (clients, deals, invoices, payments, cheques, tickets)? Your own records are not touched."),
+				() => run("dune_code.demo.remove", __("Removing sample data…")));
+		} else {
+			run("dune_code.demo.load", __("Adding sample data… this takes about a minute"));
+		}
+	}
 
 	load(manual) {
 		this.stop();
@@ -143,16 +145,18 @@ class DCHome {
 		this.$w.find(".dc-crumb b").text(__("Overview"));
 		this.$w.find(".dc-live-t").text(__("Live") + " · " + moment(d.today).format("MMM D"));
 
-		// sidebar counts
-		Object.entries(d.counts || {}).forEach(([key, v]) => {
-			const $e = this.$w.find(`[data-count=${key}]`);
-			if (v == null) return $e.text("");
-			$e.html(key === "collections" ? this.num("c_" + key, v, "short") : v ? this.num("c_" + key, v) : "");
-		});
-		const sys = d.system || {};
-		this.$w.find(".dc-bk").text(sys.last_backup ? __("Last backup {0}", [moment(sys.last_backup).fromNow()]) : __("No backup found yet"));
-
-		const html = `
+		window.dcShell && window.dcShell.setCounts(Object.assign({}, d.counts, { system: d.system }));
+		const hr = moment().hour();
+		this.$w.find(".dc-hi").text(`${hr < 12 ? __("Good morning") : hr < 17 ? __("Good afternoon") : __("Good evening")}, ${(d.user || "").split(" ")[0]}`);
+		const $demo = this.$w.find("[data-act=demo]");
+		if (d.is_admin) {
+			$demo.show().toggleClass("on", !!d.demo)
+				.html(d.demo ? `<i class="dot"></i><span>${__("Sample data on")}</span> · ${__("Remove")}` : `<span>${__("Load sample data")}</span>`);
+		}
+		const empty = d.is_admin && !d.demo && !(k.collected && k.collected.value) && !(k.to_collect && k.to_collect.value) && !(k.pipeline && k.pipeline.deals);
+		const html = `${empty ? `<div class="dc-card dc-welcome dc-in" style="--d:1"><div><b>${__("Your system is ready but still empty")}</b>
+			<span>${__("Load sample clients, deals, invoices and cheques to see how everything looks. You can remove them with one click.")}</span></div>
+			<a class="dc-btn dc-press" data-act="demo">${__("Load sample data")}</a></div>` : ""}
 		<div class="dc-kpis">${this.kpis(k, cur)}</div>
 		<div class="dc-g1">
 			<div class="dc-card dc-in" style="--d:7">${this.mainChart(d.chart, cur)}</div>
@@ -324,7 +328,7 @@ class DCHome {
 		}).join("");
 		return `<div class="dc-ch"><h3>${__("Income by service")}</h3><span class="more">${moment().year()}</span></div>
 			<div class="dc-dn-w"><svg width="118" height="118" viewBox="0 0 100 100" style="flex:none">${arcs}
-				<text x="50" y="48" text-anchor="middle" font-size="12" font-weight="700" font-family="Space Grotesk" fill="var(--tx)">${this.money(tot, true)}</text>
+				<text x="50" y="48" text-anchor="middle" font-size="12" font-weight="700" font-family="Space Grotesk, Inter, sans-serif" fill="var(--tx)">${this.money(tot, true)}</text>
 				<text x="50" y="60" text-anchor="middle" font-size="7" fill="var(--mu)">${cur}</text></svg>
 			<div class="dc-leg">${list.map((x, i) => `<div><span><i style="background:${cols[i]}"></i>${esc(x.name)}</span><b>${Math.round((x.value / tot) * 100)}%</b></div>`).join("")}</div></div>`;
 	}

@@ -192,16 +192,10 @@ def get_overview():
 	ev.sort(key=lambda e: e["date"])
 	out["upcoming"] = {"events": ev, "due_in": sum(e["amount"] for e in ev if e["kind"] in ("cheque_in", "invoice", "renewal"))}
 
-	# ---------- Sidebar counts
-	c = out["counts"]
-	pairs = [("leads", "Lead", {"status": ["in", ["Lead", "Open", "Replied"]]}), ("pipeline", "Opportunity", {"status": "Open"}),
-		("projects", "Project", {"status": "Open"}), ("clients", "Customer", {"disabled": 0}), ("support", "Issue", {"status": "Open"}),
-		("renewals", "Service Renewal", {"status": ["in", ["Due Soon", "Expired"]]}), ("cheques", "Cheque Register", {"status": ["in", ["Pending", "Issued"]]})]
-	for key, dt, flt_ in pairs:
-		if _can(dt):
-			c[key] = _safe(lambda dt=dt, flt_=flt_: frappe.db.count(dt, flt_), None)
-	if "to_collect" in out["kpi"]:
-		c["collections"] = out["kpi"]["to_collect"]["value"]
+	out["counts"] = get_counts()
+	from dune_code.demo import has_demo
+	out["demo"] = has_demo()
+	out["is_admin"] = "System Manager" in frappe.get_roles()
 
 	# ---------- System card: last backup file time if visible
 	out["system"] = _safe(_backup_info, {})
@@ -219,3 +213,19 @@ def _backup_info():
 	from datetime import datetime
 	latest = max(files, key=os.path.getmtime)
 	return {"last_backup": datetime.fromtimestamp(os.path.getmtime(latest)).strftime("%Y-%m-%d %H:%M"), "count": len(files)}
+
+
+@frappe.whitelist()
+def get_counts():
+	"""Small numbers shown beside the sidebar links on every page."""
+	c = {}
+	pairs = [("leads", "Lead", {"status": ["in", ["Lead", "Open", "Replied"]]}), ("pipeline", "Opportunity", {"status": "Open"}),
+		("quotations", "Quotation", {"docstatus": 1, "status": "Open"}), ("projects", "Project", {"status": "Open"}),
+		("tasks", "Task", {"status": ["in", ["Open", "Working", "Overdue"]]}), ("support", "Issue", {"status": "Open"}),
+		("renewals", "Service Renewal", {"status": ["in", ["Due Soon", "Expired"]]}), ("cheques", "Cheque Register", {"status": ["in", ["Pending", "Issued"]]}),
+		("invoices", "Sales Invoice", {"docstatus": 1, "outstanding_amount": [">", 0]})]
+	for key, dt, f in pairs:
+		if _can(dt):
+			c[key] = _safe(lambda dt=dt, f=f: frappe.db.count(dt, f), None)
+	c["system"] = _safe(_backup_info, {})
+	return c
