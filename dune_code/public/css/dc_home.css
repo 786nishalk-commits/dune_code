@@ -86,7 +86,8 @@ body.dc-full .sticky-top,body.dc-full .body-sidebar-container,body.dc-full .page
 body.dc-full{overflow:hidden}
 .dc-body{display:flex;flex-direction:column;gap:12px}
 .dc-k .v small{font-size:11px;color:var(--mu);font-weight:500;font-family:Inter,sans-serif}
-.dc-num{font-variant-numeric:tabular-nums;transition:color .6s}
+.dc-num{font-variant-numeric:tabular-nums;transition:color .6s;will-change:contents}
+.dc-in,.dc-draw,.dc-mbars i,.dc-slide{will-change:transform,opacity}
 .dc-flash{color:var(--cyd)}
 .dc-mbars{display:flex;gap:2px;align-items:flex-end;height:26px;width:52px;flex:none}
 .dc-mbars i{flex:1;border-radius:2px;background:linear-gradient(var(--bl),var(--lb));transform-origin:bottom}
@@ -103,26 +104,26 @@ body.dc-full{overflow:hidden}
 @keyframes dcWidth{from{width:0}}
 @keyframes dcRing{from{stroke-dashoffset:var(--full)}}
 @keyframes dcSeg{from{stroke-dasharray:0 999}}
-@keyframes dcPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
-@keyframes dcPopX{0%{transform:translateX(-50%) scale(0)}70%{transform:translateX(-50%) scale(1.3)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes dcPop{from{transform:scale(0)}}
+@keyframes dcPopX{from{transform:translateX(-50%) scale(0)}}
 @keyframes dcSlide{from{opacity:0;transform:translateX(-8px)}}
 @keyframes dcNow{from{transform:scaleY(0)}}
 @keyframes dcSpin{to{transform:rotate(360deg)}}
 @keyframes dcRip{from{transform:translate(-50%,-50%) scale(0);opacity:.35}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @keyframes dcPulse{0%,100%{box-shadow:0 0 0 3px rgba(43,212,154,.2)}50%{box-shadow:0 0 0 6px rgba(43,212,154,0)}}
 
-.dc-side.dc-in,.dc-top.dc-in,.dc-first .dc-in{animation:dcIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*70ms)}
-.dc-first .dc-draw{stroke-dasharray:1;animation:dcDraw 1.1s cubic-bezier(.65,0,.35,1) .45s both}
-.dc-first .dc-draw.slow{animation-duration:1.6s;animation-delay:.6s}
+.dc-side.dc-in,.dc-top.dc-in,.dc-first .dc-in{animation:dcIn .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0)*50ms)}
+.dc-first .dc-draw{stroke-dasharray:1;animation:dcDraw 1.2s cubic-bezier(.45,0,.2,1) .4s both}
+.dc-first .dc-draw.slow{animation-duration:1.6s;animation-delay:.5s}
 .dc-first .dc-area{animation:dcFade .9s ease 1.1s both}
-.dc-first .dc-mbars i{animation:dcGrow .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--i)*45ms)}
-.dc-first .dc-prog i{animation:dcWidth .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.8s + var(--i)*90ms)}
-.dc-first .dc-arc{animation:dcRing 1.1s cubic-bezier(.2,.8,.2,1) .6s both}
-.dc-first .dc-seg{animation:dcSeg .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--i)*150ms)}
-.dc-first circle.dc-pop{transform-box:fill-box;transform-origin:center;animation:dcPop .45s ease 2.1s both}
-.dc-first .dc-tlz .mk{animation:dcPopX .45s ease both;animation-delay:calc(1.1s + var(--i)*80ms)}
-.dc-first .dc-tlz .now{transform-origin:bottom;animation:dcNow .5s ease 1s both}
-.dc-first .dc-slide{animation:dcSlide .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.7s + var(--i)*80ms)}
+.dc-first .dc-mbars i{animation:dcGrow .7s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(.4s + var(--i)*40ms),.8s)}
+.dc-first .dc-prog i{animation:dcWidth 1s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(.7s + var(--i)*80ms),1.1s)}
+.dc-first .dc-arc{animation:dcRing 1.2s cubic-bezier(.22,1,.36,1) .5s both}
+.dc-first .dc-seg{animation:dcSeg 1s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(.8s + var(--i)*120ms),1.3s)}
+.dc-first circle.dc-pop{transform-box:fill-box;transform-origin:center;animation:dcPop .5s cubic-bezier(.22,1,.36,1) 2.05s both}
+.dc-first .dc-tlz .mk{animation:dcPopX .5s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(1.1s + var(--i)*60ms),1.9s)}
+.dc-first .dc-tlz .now{transform-origin:bottom;animation:dcNow .6s cubic-bezier(.22,1,.36,1) 1s both}
+.dc-first .dc-slide{animation:dcSlide .6s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(.6s + var(--i)*70ms),1.2s)}
 .dc-live i{animation:dcPulse 2s ease-in-out infinite}
 
 /* ---------- buttons and cards answer the hand */

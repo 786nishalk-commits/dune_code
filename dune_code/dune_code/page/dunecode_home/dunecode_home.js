@@ -363,9 +363,10 @@ class DCHome {
 			const from = flt(el.dataset.from), to = flt(el.dataset.to), f = el.dataset.fmt, pre = el.dataset.pre || "";
 			if (REDUCED || from === to) { el.textContent = pre + this.fmt(to, f); return; }
 			const card = el.closest("[style*='--d']");
-			const delay = this.first === false && from ? 0 : (card ? parseInt(getComputedStyle(card).getPropertyValue("--d")) || 0 : 0) * 70 + 150;
-			const dur = 1200, t0 = performance.now() + delay;
-			const ease = (t) => 1 - Math.pow(1 - t, 4);
+			const delay = this.first === false && from ? 0 : (card ? parseInt(getComputedStyle(card).getPropertyValue("--d")) || 0 : 0) * 50 + 150;
+			// every counter finishes by 2.4s after open (refreshes: 1s), well inside the 3s budget
+			const dur = this.first === false && from ? 1000 : Math.min(1600, 2400 - delay), t0 = performance.now() + delay;
+			const ease = (t) => 1 - Math.pow(1 - t, 5);
 			const step = (now) => {
 				const t = Math.min(1, Math.max(0, (now - t0) / dur));
 				el.textContent = pre + this.fmt(from + (to - from) * ease(t), f);
