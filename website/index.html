@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dune Code · Websites, ERP, AI and social media for businesses in Qatar</title>
+<meta name="description" content="Dune Code builds websites, ERP software, AI assistants, social media, SEO and mobile apps for businesses in Qatar, in English and Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D1422;--cyan:#41DDCF;--teal:#14A396;--blue:#536DFE;--grey:#A2B6C8;--slate:#55657A;--line:#E2E8EF;--bg:#F7F9FB;--wa:#13A15A;
+ --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.18,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.h{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.wm{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.05em;text-decoration:none;color:var(--ink)}
+.wm i{font-style:normal;color:var(--teal)}
+.kick{font-size:13px;font-weight:600;color:var(--blue)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ink{background:var(--ink);color:#fff}
+.pill.wa{background:var(--wa);color:#fff}
+.pill.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px)}
+
+/* header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(16px,3.5vw,44px);background:rgba(247,249,251,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(226,232,239,.7)}
+header.top .wm{font-size:25px;line-height:1}
+header.top .wm small{display:block;font:500 9px/1 Inter;letter-spacing:.02em;color:var(--slate);margin-top:2px}
+header nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;color:var(--slate);transition:color .2s}
+header nav a:hover,header nav a.on{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:880px){header nav{display:none}header.top .pill{padding:10px 16px;font-size:14px}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);will-change:transform}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,249,251,.97) 0%,rgba(247,249,251,.9) 38%,rgba(247,249,251,.35) 70%,rgba(247,249,251,.15) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(247,249,251,0) 22%)}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;width:100%}
+.hero h1{font-size:clamp(42px,5.8vw,84px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .ln span{transform:none}
+.hero h1 .ln:nth-child(2) span{transition-delay:.08s}.hero h1 .ln:nth-child(3) span{transition-delay:.16s}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--slate);max-width:520px;margin:24px 0 30px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .fade{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+.ready .hero .fade{opacity:1;transform:none}
+.trust{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.trust div{font-size:13px;color:var(--slate)}
+.trust b{display:block;font-family:"Space Grotesk";font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:26px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35);opacity:0;transform:translateY(40px) scale(.97);transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.ready .glass{opacity:1;transform:none}
+.glass h2{font-size:26px}
+.glass>p{font-size:14px;color:var(--slate);margin:6px 0 16px;line-height:1.5}
+.svc-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:16px;padding:9px;cursor:pointer;transition:background .35s var(--ease)}
+.svc-row .th{width:46px;height:46px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-items:center}
+.svc-row .th svg{width:22px;height:22px}
+.svc-row b{display:block;font-size:15px;font-weight:600}
+.svc-row small{display:block;font-size:13px;color:var(--slate);margin-top:1px}
+.svc-row .ar{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--slate);transition:.35s var(--ease)}
+.svc-row:hover,.svc-row.hl{background:var(--ink);color:#fff}
+.svc-row:hover small,.svc-row.hl small{color:var(--grey)}
+.svc-row:hover .ar,.svc-row.hl .ar{background:var(--cyan);color:var(--ink);transform:translateX(3px)}
+.glass .foot{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--slate)}
+.mouse{width:18px;height:28px;border:1.6px solid var(--slate);border-radius:10px;position:relative}
+.mouse:after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--slate);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@media(max-width:960px){.hero .in{grid-template-columns:1fr}.hero{padding-top:96px}.hero .bg:after{background:linear-gradient(180deg,rgba(247,249,251,.96) 0%,rgba(247,249,251,.86) 55%,var(--bg) 100%)}}
+
+/* services scroll story */
+.svc{position:relative;height:720vh;overflow:clip}
+.svc .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:68px clamp(18px,4.5vw,56px) 0;max-width:1320px;margin:0 auto}
+.rail{position:absolute;left:clamp(6px,1.4vw,20px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
+.rail button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:.4s var(--ease);padding:0}
+.rail button.on{background:var(--blue);height:30px;border-radius:6px}
+.txts{position:relative;height:min(470px,62vh)}
+.txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.txt.on{pointer-events:auto}
+.txt .n{font-family:"Space Grotesk";font-weight:600;font-size:14px;color:var(--slate);display:flex;align-items:center;gap:12px}
+.txt .n:after{content:"";height:1px;width:60px;background:var(--line)}
+.txt h3{font-size:clamp(36px,4.4vw,62px);margin:16px 0 18px}
+.txt p{font-size:17px;line-height:1.6;color:var(--slate);max-width:460px}
+.txt ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:24px 0 28px;max-width:470px}
+.txt li{font-size:14px;font-weight:500;display:flex;gap:9px;align-items:flex-start}
+.txt li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230D1422' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.txt .sl{display:block;overflow:hidden}
+.txt .sl>*{display:block;transform:translateY(110%);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.txt.on .sl>*{transform:none;opacity:1}
+.txt.on .sl:nth-child(2)>*{transition-delay:.06s}.txt.on .sl:nth-child(3)>*{transition-delay:.12s}.txt.on .sl:nth-child(4)>*{transition-delay:.18s}.txt.on .sl:nth-child(5)>*{transition-delay:.24s}
+.txt.out .sl>*{transform:translateY(-110%);opacity:0;transition-duration:.45s}
+.txt .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--cyan);padding-bottom:3px;width:max-content}
+
+.stage{position:relative;width:100%;aspect-ratio:16/11;max-height:72vh;justify-self:center}
+.scene{position:absolute;inset:0;border-radius:26px;opacity:0;transform:translateY(60px) scale(.94) rotateX(8deg);filter:blur(6px);transition:opacity .7s var(--ease),transform 1s var(--ease),filter .7s;pointer-events:none;--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.scene.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.scene.gone{transform:translateY(-60px) scale(.94);}
+.ap{opacity:var(--k);transform:translateY(calc((1 - var(--k))*22px));--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.apx{opacity:var(--k);transform:translateX(calc((1 - var(--k))*-26px));--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+[style*="--a"]{--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.m.col{opacity:var(--k)}
+.card{background:#fff;border-radius:22px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35),0 0 0 1px rgba(13,20,34,.05);overflow:hidden}
+
+/* scene 1: website build */
+.br{position:absolute;inset:0 12% 6% 0}
+.br .bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--line);background:#F9FAFC}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#E2E6EC}
+.br .url{margin-left:14px;flex:1;max-width:260px;height:22px;border-radius:99px;background:#EEF1F5;font-size:11px;color:var(--slate);display:flex;align-items:center;padding:0 12px;gap:6px}
+.br .pg{position:absolute;inset:38px 0 0 0;padding:16px 20px;overflow:hidden}
+.mnav{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.mnav b{font-family:"Space Grotesk";letter-spacing:.2em;font-size:13px}
+.mnav span{display:flex;gap:14px;color:var(--slate)}
+.mhero{position:relative;margin-top:14px;height:46%;border-radius:14px;overflow:hidden;clip-path:inset(0 calc((1 - var(--k))*100%) 0 0 round 14px);transform:none;opacity:1}
+.mhero img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--k)*.25))}
+.mhero .cap{position:absolute;left:16px;bottom:14px;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:clamp(14px,1.8vw,24px);line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.mprods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mprods div{border-radius:12px;background:#F2F4F7;aspect-ratio:1.25;overflow:hidden;position:relative}
+.mprods img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.mprods em{position:absolute;right:6px;bottom:6px;background:var(--ink);color:#fff;font-style:normal;font-size:9px;font-weight:600;padding:3px 7px;border-radius:99px}
+.mph{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:9/18.5;border-radius:26px;background:var(--ink);padding:7px;box-shadow:0 30px 60px -20px rgba(13,20,34,.5);transform:translate(calc((1 - var(--k))*60%),calc((1 - var(--k))*30px)) rotate(calc((1 - var(--k))*10deg));opacity:var(--k)}
+.mph .sc{width:100%;height:100%;border-radius:20px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.mph .sc img{height:44%;object-fit:cover}
+.mph .sc b{font-family:"Space Grotesk";font-size:10px;letter-spacing:.18em;padding:8px 8px 4px}
+.mph .sc span{margin:4px 8px;height:7px;border-radius:4px;background:#EDF0F4}
+.mph .sc .bt{margin:auto 8px 10px;height:22px;border-radius:99px;background:var(--wa)}
+.chipf{position:absolute;left:-4%;top:58%;background:#fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:600;box-shadow:0 20px 40px -20px rgba(13,20,34,.45);display:flex;align-items:center;gap:8px}
+.chipf i{width:22px;height:22px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+
+/* scene 2: ERP */
+.erp{position:absolute;inset:0;display:grid;grid-template-columns:150px 1fr}
+.erp .sb{background:#F6F8FB;border-right:1px solid var(--line);padding:18px 14px;font-size:12px;color:var(--slate)}
+.erp .sb .wm{font-size:16px;display:block;margin-bottom:18px}
+.erp .sb div{padding:7px 9px;border-radius:9px;margin-bottom:3px}
+.erp .sb div.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px -4px rgba(13,20,34,.2)}
+.erp .mn{padding:18px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi small{font-size:10px;color:var(--slate);font-weight:600}
+.kpi b{display:block;font-family:"Space Grotesk";font-size:clamp(14px,1.5vw,20px);margin-top:3px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:10px;color:var(--teal);font-weight:600}
+.bars{border:1px solid var(--line);border-radius:14px;height:110px;padding:12px;display:flex;align-items:flex-end;gap:8px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;height:calc(var(--h)*var(--k)*1%);background:linear-gradient(180deg,var(--cyan),#2BC3B6);transition:none}
+.bars i:nth-child(even){background:linear-gradient(180deg,#7D90FF,var(--blue))}
+.rows{font-size:12px;overflow:hidden}
+.rows .r{display:grid;grid-template-columns:.7fr 1.4fr 1fr .9fr;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.rows .r.hd{color:var(--slate);font-size:10px;font-weight:600}
+.st8{justify-self:end;font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E4F7EE;color:#118A4E}
+.st8.p{background:#EBEEFF;color:var(--blue)}
+.stamp{position:absolute;right:6%;bottom:9%;border:3px solid var(--teal);color:var(--teal);font-family:"Space Grotesk";font-weight:700;font-size:20px;padding:6px 16px;border-radius:10px;transform:rotate(calc(-12deg + (1 - var(--k))*20deg)) scale(calc(2 - var(--k)));opacity:var(--k);background:rgba(255,255,255,.9)}
+
+/* scene 3: AI chat */
+.chat{position:absolute;inset:0 18%;background:#EFEAE2;display:flex;flex-direction:column}
+.chat .ch{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:13px}
+.chat .ch i{width:32px;height:32px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;color:var(--ink);font-style:normal;font-weight:800;font-family:Manrope;font-size:13px}
+.chat .ch small{display:block;color:var(--cyan);font-size:11px}
+.msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.m{max-width:78%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m.u{align-self:flex-end;background:#D7F8C4;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.m.b b{color:var(--teal)}
+.m .tm{display:block;font-size:9px;color:#7B8794;text-align:right;margin-top:3px}
+.m.ty{display:flex;gap:4px;padding:12px}
+.m.ty span{width:6px;height:6px;border-radius:50%;background:#A2B0BE;animation:dots 1s infinite}
+.m.ty span:nth-child(2){animation-delay:.15s}.m.ty span:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chat .ms{display:none}
+.m.col{max-height:calc(var(--k)*120px);padding-top:calc(var(--k)*9px);padding-bottom:calc(var(--k)*9px);overflow:hidden}
+.side{position:absolute;right:0;top:12%;width:22%;display:grid;gap:10px}
+.side div{background:#fff;border-radius:14px;padding:12px;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);font-size:11px;color:var(--slate)}
+.side b{display:block;font-family:"Space Grotesk";font-size:20px;color:var(--ink)}
+.lside{position:absolute;left:0;bottom:14%;width:20%;background:#fff;border-radius:14px;padding:12px;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);font-size:11px;color:var(--slate)}
+.lside b{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+
+/* scene 4: social */
+.soc{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.phn{background:var(--ink);border-radius:34px;padding:8px;box-shadow:0 30px 60px -24px rgba(13,20,34,.5);height:100%;max-width:280px;justify-self:end;width:100%}
+.phn .sc{background:#fff;border-radius:27px;height:100%;overflow:hidden;padding:14px 10px}
+.prof{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--slate)}
+.prof i{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--cyan),var(--blue),var(--cyan));padding:2px;flex:none}
+.prof i:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff url(img/p15.jpg) center/cover;border:2px solid #fff}
+.prof b{display:block;color:var(--ink);font-size:12px}
+.prof .fl{margin-left:auto;text-align:center}
+.prof .fl b{font-family:"Space Grotesk";font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}
+.pgrid div{aspect-ratio:1;border-radius:4px;overflow:hidden;opacity:var(--k);transform:scale(calc(.6 + var(--k)*.4)) rotate(calc((1 - var(--k))*-8deg));background:var(--c,#EDF0F4);display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:10px;text-align:center;padding:4px}
+.pgrid img{width:100%;height:100%;object-fit:cover}
+.cal{align-self:center;background:#fff;border-radius:22px;padding:16px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35),0 0 0 1px rgba(13,20,34,.05)}
+.cal h5{font-family:"Space Grotesk";font-size:15px;display:flex;justify-content:space-between}
+.cal h5 small{font-family:Inter;font-weight:500;color:var(--slate);font-size:11px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.days div{border-radius:9px;background:#F4F6F9;aspect-ratio:.8;padding:5px;font-size:9px;color:var(--slate);position:relative}
+.days div i{position:absolute;left:4px;right:4px;bottom:4px;height:calc(var(--k)*40%);border-radius:5px;background:var(--c,var(--cyan));opacity:var(--k)}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stats div{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:10px;color:var(--slate)}
+.stats b{display:block;font-family:"Space Grotesk";font-size:17px;color:var(--ink)}
+
+/* scene 5: SEO */
+.seo{position:absolute;inset:0;padding:22px}
+.sbox{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:14px;box-shadow:0 6px 20px -12px rgba(13,20,34,.3)}
+.sbox svg{width:16px;height:16px;color:var(--slate);flex:none}
+.sbox .cur{width:1.5px;height:16px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.res{position:relative;margin-top:14px;height:calc(100% - 140px)}
+.rs{position:absolute;left:0;right:34%;padding:8px 12px;border-radius:12px;transition:transform .9s var(--ease),background .5s,box-shadow .5s}
+.rs small{font-size:10px;color:var(--slate);display:block}
+.rs b{font-size:13px;color:#1A3FD0;font-weight:600;display:block;margin:2px 0}
+.rs span{display:block;height:6px;border-radius:3px;background:#EEF1F5;width:85%}
+.rs.me{background:#fff;box-shadow:0 20px 40px -20px rgba(13,20,34,.35),0 0 0 2px var(--cyan)}
+.rs.me b{color:var(--ink)}
+.rk{position:absolute;right:0;top:0;width:31%;border:1px solid var(--line);border-radius:16px;padding:12px}
+.rk small{font-size:10px;color:var(--slate);font-weight:600}
+.rk .big{font-family:"Space Grotesk";font-weight:700;font-size:44px;letter-spacing:-.04em;line-height:1}
+.rk svg{width:100%;height:70px;margin-top:8px;overflow:visible}
+.rk path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:calc(300 - var(--k)*300)}
+.rk .gp{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rk .gp span{font-size:10px;font-weight:600;padding:4px 8px;border-radius:99px;background:#E9FBF8;color:#0F877C}
+
+/* scene 6: app */
+.app{position:absolute;inset:0}
+.aph{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);aspect-ratio:9/18.5;background:var(--ink);border-radius:40px;padding:9px;box-shadow:0 40px 80px -30px rgba(13,20,34,.55)}
+.aph .sc{position:relative;height:100%;border-radius:32px;background:#fff;overflow:hidden}
+.scrs{position:absolute;inset:0;display:flex;width:300%;transform:translateX(calc(var(--s,0)*-33.333%));transition:transform .9s var(--io)}
+.scr{width:33.333%;height:100%;padding:34px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.scr h6{font-family:"Space Grotesk";font-size:15px}
+.scr .hi{height:36%;border-radius:16px;overflow:hidden}
+.scr .hi img{width:100%;height:100%;object-fit:cover}
+.scr .ln{height:9px;border-radius:5px;background:#EEF1F5}
+.scr .tile{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:10px}
+.scr .tile i{width:30px;height:30px;border-radius:9px;background:var(--c,var(--cyan));flex:none}
+.scr .tile b{display:block;font-size:11px}
+.card4{margin-top:auto;border-radius:16px;padding:14px;background:linear-gradient(135deg,var(--ink),#1D2B47);color:#fff;font-size:10px}
+.card4 b{display:block;font-family:"Space Grotesk";font-size:22px;margin:4px 0}
+.card4 .pts{height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.card4 .pts i{display:block;height:100%;width:70%;background:var(--cyan)}
+.notif{position:absolute;left:8px;right:8px;top:8px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px;display:flex;gap:9px;font-size:10px;box-shadow:0 10px 30px -10px rgba(13,20,34,.4);transform:translateY(calc((1 - var(--k))*-130%));opacity:var(--k);z-index:2}
+.notif i{width:28px;height:28px;border-radius:8px;background:var(--ink);flex:none;display:grid;place-items:center;color:var(--cyan);font-style:normal;font-family:Manrope;font-weight:800;font-size:11px}
+.notif b{display:block;font-size:11px}
+.badges{position:absolute;left:4%;top:24%;display:grid;gap:10px}
+.badges div,.rbadge{background:#fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:600;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);display:flex;align-items:center;gap:8px}
+.rbadge{position:absolute;right:4%;bottom:20%;flex-direction:column;align-items:flex-start;font-weight:500;color:var(--slate);font-size:11px}
+.rbadge b{font-family:"Space Grotesk";font-size:24px;color:var(--ink)}
+
+@media(max-width:900px){
+ .svc .st{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:8px;padding-top:80px}
+ .stage{aspect-ratio:auto;height:44svh;max-height:none;width:100%}
+ .txts{height:auto;min-height:40svh}
+ .txt{justify-content:flex-start;padding-top:10px}
+ .txt h3{font-size:30px;margin:8px 0 8px}.txt p{font-size:15px}
+ .txt ul{margin:14px 0 16px;gap:7px 12px}.txt li{font-size:13px}
+ .rail{display:none}
+ .erp{grid-template-columns:1fr}.erp .sb{display:none}
+ .kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(n+3){display:none}
+ .chat{inset:0 4%}.side,.lside,.badges,.rbadge{display:none}
+ .soc{grid-template-columns:1fr}.soc .cal{display:none}.phn{justify-self:center;max-width:220px}
+ .rs{right:0}.rk{display:none}
+ .br{inset:0 8% 0 0}.chipf{display:none}
+}
+
+/* process */
+section.proc{padding:120px 0 40px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,4.4vw,60px);max-width:760px}
+.sec-head p{max-width:420px;color:var(--slate);line-height:1.6}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps4:before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--line)}
+.steps4 .fill{position:absolute;left:0;top:21px;height:2px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.stp{position:relative}
+.stp i{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-family:"Space Grotesk";font-weight:700;transition:.5s var(--ease)}
+.stp.on i{background:var(--ink);border-color:var(--ink);color:var(--cyan)}
+.stp h4{font-family:"Space Grotesk";font-size:20px;margin:18px 0 8px;letter-spacing:-.02em}
+.stp p{font-size:14px;color:var(--slate);line-height:1.6}
+@media(max-width:800px){.steps4{grid-template-columns:1fr 1fr;row-gap:34px}.steps4:before,.steps4 .fill{display:none}}
+
+/* samples */
+section.samples{padding:110px 0 120px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1400px}
+@media(max-width:1000px){.sgrid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+.sample{cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.frame{border-radius:20px;background:#fff;box-shadow:0 50px 90px -50px rgba(13,20,34,.5),0 0 0 1px rgba(13,20,34,.06);overflow:hidden;transition:box-shadow .5s}
+.sample:hover .frame{box-shadow:0 60px 100px -45px rgba(13,20,34,.55),0 0 0 2px var(--cyan)}
+.frame .bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F7F8FA;border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#E0E4EA}
+.frame .url{margin:0 auto;font-size:11.5px;color:var(--slate);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 14px;display:flex;gap:6px;align-items:center}
+.frame .url svg{width:10px;height:10px}
+.frame .demo{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--blue);background:#EEF1FF;border-radius:99px;padding:3px 8px}
+.view{position:relative;aspect-ratio:4/3.3;overflow:hidden}
+.reel{position:absolute;left:0;right:0;top:0;height:200%;animation:reel 11s var(--io) infinite;animation-play-state:paused}
+.sample:hover .reel,.sample.play .reel{animation-play-state:running}
+@keyframes reel{0%,38%{transform:translateY(0)}50%,88%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.pane{position:relative;height:50%;overflow:hidden}
+.pane img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pane .sh{position:absolute;inset:0}
+/* clothing preview */
+.cl1{background:#F4F2EE}
+.cl1 .nv{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:9px;color:#6B655C;z-index:2}
+.cl1 .nv b{font-family:Georgia,serif;letter-spacing:.32em;font-size:13px;color:#26262A}
+.cl1 .mods{position:absolute;left:0;right:0;bottom:0;height:68%;display:flex;justify-content:center;align-items:flex-end}
+.cl1 .mods img{height:100%;width:auto;margin:0 -2%}
+.cl1 .t{position:absolute;left:16px;top:36px;font-family:Georgia,serif;font-size:20px;line-height:1.05;color:#26262A;z-index:2}
+.cl2{background:#F4F2EE;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.cl2 .it{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cl2 .it div{flex:1;background-size:cover;background-position:50% 30%}
+.cl2 .it span{font-size:9.5px;padding:6px 8px;display:flex;justify-content:space-between;color:#26262A}
+/* restaurant preview */
+.rs1 .sh{background:linear-gradient(180deg,rgba(20,12,6,.2),rgba(20,12,6,.7))}
+.rs1 .t{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-family:Georgia,serif;font-size:26px;line-height:1.05}
+.rs1 .t small{display:block;font:600 8px/1 Inter;letter-spacing:.3em;margin-bottom:10px;color:#F3D9A8}
+.rs1 .nv,.re1 .nv{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;font-size:9px;z-index:2}
+.rs1 .nv b{font-family:Georgia,serif;font-size:14px;letter-spacing:.04em}
+.rs1 .nv em,.re1 .nv em{font-style:normal;background:#D2801A;border-radius:99px;padding:4px 9px;font-weight:600}
+.rs2{background:#FBF7F0;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rs2 .it{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #EADFCF;display:flex;flex-direction:column}
+.rs2 .it div{flex:1;background-size:cover;background-position:center}
+.rs2 .it span{font-size:9.5px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;color:#231A12}
+.rs2 .it span i{font-style:normal;background:#F7F0E4;border-radius:99px;padding:1px 7px;font-weight:700}
+/* real estate preview */
+.re1 .sh{background:linear-gradient(180deg,rgba(8,18,24,.45),rgba(8,18,24,0) 50%,rgba(8,18,24,.35))}
+.re1 .nv b{letter-spacing:.16em;font-size:10px}
+.re1 .nv em{background:#B8955A}
+.re1 .t{position:absolute;left:16px;top:44px;color:#fff;font-family:Georgia,serif;font-size:24px;line-height:1.05}
+.re1 .sb{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px;display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px;font-size:9px;align-items:center}
+.re1 .sb span{background:#EEF1EF;border-radius:8px;padding:6px 8px;color:#66737A}
+.re1 .sb b{background:#1F5C63;color:#fff;border-radius:8px;padding:6px 10px}
+.re2{background:#F5F6F4;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.re2 .it{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #DFE3E1;display:flex;flex-direction:column}
+.re2 .it div{flex:1;background-size:cover;background-position:center}
+.re2 .it span{font-size:9.5px;padding:6px 8px;color:#132028}
+.re2 .it span b{display:block;font-size:11px}
+.sinfo{padding:20px 4px 0}
+.sinfo .ty{font-size:13px;font-weight:600;color:var(--blue)}
+.sinfo h3{font-family:"Space Grotesk";font-size:24px;letter-spacing:-.02em;margin:6px 0 8px}
+.sinfo p{font-size:14px;color:var(--slate);line-height:1.55}
+.sinfo .feats{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.sinfo .feats span{font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px}
+.sinfo .open{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.sinfo .open i{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:.4s var(--ease)}
+.sample:hover .open i{background:var(--cyan);color:var(--ink);transform:translateX(4px)}
+
+/* viewer */
+.vw{position:fixed;inset:0;z-index:200;display:none;background:#fff;flex-direction:column}
+.vw.show{display:flex}
+.vw.anim{transition:clip-path .9s var(--io)}
+.vbar{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 clamp(10px,2vw,22px);background:var(--ink);color:#fff}
+.vbar .back{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:99px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.vbar .back svg{width:16px;height:16px}
+.vbar .vurl{flex:1;display:flex;justify-content:center}
+.vbar .vurl span{font-size:13px;color:var(--grey);background:rgba(255,255,255,.08);border-radius:99px;padding:6px 16px}
+.vbar .wm{color:#fff;font-size:18px}
+.vbar .pill{padding:9px 16px;font-size:14px}
+.vframe{flex:1;border:0;width:100%;background:#fff}
+@media(max-width:700px){.vbar .vurl,.vbar .by{display:none}.vbar{justify-content:space-between}}
+
+/* plans */
+section.plans{padding:40px 0 110px}
+.pgrid4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
+@media(max-width:1000px){.pgrid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pgrid4{grid-template-columns:1fr}}
+.plan{padding:28px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.plan:last-child{border-right:0}
+.plan.hot{background:var(--ink);color:#fff}
+.plan .lv{font-size:13px;font-weight:600;color:var(--blue)}
+.plan.hot .lv{color:var(--cyan)}
+.plan h3{font-family:"Space Grotesk";font-size:26px;letter-spacing:-.02em;margin:8px 0 8px}
+.plan>p{font-size:14px;color:var(--slate);line-height:1.5;min-height:63px}
+.plan.hot>p{color:var(--grey)}
+.plan ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px;font-size:14px}
+.plan li{display:flex;gap:9px}
+.plan li:before{content:"✓";color:var(--teal);font-weight:700}
+.plan.hot li:before{color:var(--cyan)}
+.plan .pill{margin-top:auto}
+.plan.hot .pill{background:#fff;color:var(--ink)}
+.note{font-size:14px;color:var(--slate);margin-top:18px}
+
+/* contact */
+section.contact{padding:110px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.cgrid h2{font-size:clamp(36px,4.6vw,62px)}
+.cgrid .lead{color:var(--slate);line-height:1.6;margin:18px 0 28px;max-width:460px;font-size:17px}
+.clist a{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;border-top:1px solid var(--line);text-decoration:none}
+.clist a:last-child{border-bottom:1px solid var(--line)}
+.clist small{display:block;font-size:12px;font-weight:600;color:var(--slate)}
+.clist b{font-family:"Space Grotesk";font-size:22px;letter-spacing:-.01em}
+form.qb{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 40px 80px -50px rgba(13,20,34,.3)}
+form.qb label{display:grid;gap:7px;font-size:13px;font-weight:600}
+form.qb .full{grid-column:1/-1}
+form.qb input,form.qb select,form.qb textarea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:#FBFCFD;font-weight:400;width:100%}
+form.qb textarea{min-height:90px;resize:vertical}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:block!important;cursor:pointer;position:relative}
+.chk input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px}
+.chk span{display:block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;transition:.25s;background:#fff}
+.chk input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+form.qb .pill{grid-column:1/-1;padding:16px;font-size:16px}
+form.qb small{grid-column:1/-1;font-size:12px;color:var(--slate);text-align:center}
+@media(max-width:560px){form.qb{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#fff;padding:60px 0 34px}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .wm{color:#fff;font-size:30px}
+footer .wm i{color:var(--cyan)}
+footer p{color:var(--grey);margin-top:12px;max-width:380px;line-height:1.6;font-size:14px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap;font-weight:600}
+footer nav a{text-decoration:none}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #1E2A3F;font-size:13px;color:var(--grey)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(19,161,90,.6);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span,.glass,.hero .fade{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wm" href="#top" aria-label="Dune Code home">dune<i>code</i><small>Beyond Code.</small></a>
+  <nav><a href="#services" data-s="services">Services</a><a href="#samples" data-s="samples">Sample websites</a><a href="#plans" data-s="plans">Plans</a><a href="#contact" data-s="contact">Contact</a></nav>
+  <a class="pill wa" href="https://wa.me/97430203754?text=Hi%20Dune%20Code%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="prog" id="prog"></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="bg"><img id="heroBg" src="img/p25.jpg" alt=""></div>
+  <div class="wrap in">
+    <div>
+      <p class="kick fade">Digital services for businesses in Qatar</p>
+      <h1 class="h" style="margin-top:16px"><span class="ln"><span>We build the</span></span><span class="ln"><span>digital side of</span></span><span class="ln"><span><em>your business.</em></span></span></h1>
+      <p class="lead fade">Websites, ERP software, AI assistants, social media, SEO and apps, in English and Arabic. One team in Doha that builds it, connects it and looks after it.</p>
+      <div class="btns fade"><a class="pill ink" href="#services">See what we do</a><a class="pill line" href="#samples">Try a sample website</a></div>
+      <div class="trust fade"><div><b>6</b>services, one team</div><div><b>EN + AR</b>on every project</div><div><b>Doha</b>local support</div></div>
+    </div>
+    <div class="glass" id="glass">
+      <h2 class="h">What are you looking for?</h2>
+      <p>Pick a service and scroll. Each one shows you how it works for your business.</p>
+      <div id="rows"></div>
+      <div class="foot"><span class="mouse"></span>Scroll to see every service in action</div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services" aria-label="Our services">
+  <div class="st">
+    <div class="rail" id="rail"></div>
+    <div class="txts" id="txts"></div>
+    <div class="stage" id="stage">
+
+      <!-- 1 website -->
+      <div class="scene" data-i="0">
+        <div class="card br">
+          <div class="bar"><i></i><i></i><i></i><div class="url">🔒 yourbrand.qa</div></div>
+          <div class="pg">
+            <div class="mnav ap" style="--a:0"><b>YOURBRAND</b><span><em>Shop</em><em>About</em><em>العربية</em></span></div>
+            <div class="mhero" style="--a:.1;--k:clamp(0,(var(--t,0) - .1)*3.5,1)"><img src="img/p02.jpg" alt=""><div class="cap ap" style="--a:.32">New season,<br>in store and online.</div></div>
+            <div class="mprods">
+              <div class="ap" style="--a:.42"><img src="img/look1.jpg" alt=""><em>QAR 420</em></div>
+              <div class="ap" style="--a:.48"><img src="img/look2.jpg" alt=""><em>QAR 890</em></div>
+              <div class="ap" style="--a:.54"><img src="img/look4.jpg" alt=""><em>QAR 760</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="chipf ap" style="--a:.62"><i>✓</i>Order received on WhatsApp</div>
+        <div class="mph" style="--k:clamp(0,(var(--t,0) - .68)*4,1)"><div class="sc"><img src="img/p02.jpg" alt=""><b>YOURBRAND</b><span></span><span style="width:60%"></span><span style="width:75%"></span><i class="bt"></i></div></div>
+      </div>
+
+      <!-- 2 ERP -->
+      <div class="scene" data-i="1">
+        <div class="card erp" style="position:absolute;inset:0">
+          <div class="sb"><span class="wm">dune<i>code</i></span><div class="on">Dashboard</div><div>Sales</div><div>Purchasing</div><div>Inventory</div><div>Accounts</div><div>HR &amp; payroll</div><div>Branches</div></div>
+          <div class="mn">
+            <div class="kpis">
+              <div class="kpi ap" style="--a:0"><small>Sales today</small><b data-count="48250" data-pre="QAR ">QAR 0</b><em>▲ 12% vs yesterday</em></div>
+              <div class="kpi ap" style="--a:.05"><small>Orders</small><b data-count="126">0</b><em>▲ 9 this hour</em></div>
+              <div class="kpi ap" style="--a:.1"><small>Low stock</small><b data-count="9">0</b><em style="color:#D9822B">reorder ready</em></div>
+              <div class="kpi ap" style="--a:.15"><small>Staff in</small><b data-count="24">0</b><em>2 on leave</em></div>
+            </div>
+            <div class="bars" style="--a:.15;--k:clamp(0,(var(--t,0) - .15)*2.5,1)"><i style="--h:42"></i><i style="--h:58"></i><i style="--h:50"></i><i style="--h:74"></i><i style="--h:62"></i><i style="--h:88"></i><i style="--h:70"></i><i style="--h:94"></i><i style="--h:66"></i><i style="--h:80"></i></div>
+            <div class="rows">
+              <div class="r hd"><span>Invoice</span><span>Customer</span><span>Amount</span><span style="justify-self:end">Status</span></div>
+              <div class="r apx" style="--a:.45"><span>INV-1042</span><span>Al Noor Trading</span><span>QAR 12,400</span><span class="st8">Paid</span></div>
+              <div class="r apx" style="--a:.52"><span>INV-1041</span><span>Pearl Cafe</span><span>QAR 3,860</span><span class="st8 p">Sent</span></div>
+              <div class="r apx" style="--a:.59"><span>INV-1040</span><span>Lusail Motors</span><span>QAR 27,150</span><span class="st8">Paid</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stamp" style="--k:clamp(0,(var(--t,0) - .72)*5,1)">PAID</div>
+      </div>
+
+      <!-- 3 AI -->
+      <div class="scene" data-i="2">
+        <div class="card chat">
+          <div class="ch"><i>dc</i><div>Your Store Assistant<small>online · replies instantly</small></div></div>
+          <div class="msgs">
+            <div class="m u col" style="--a:.02">Hi, do you have the sand blazer in size M?<span class="tm">02:14</span></div>
+            <div class="m b col" style="--a:.16">Yes, <b>3 left in size M</b> at QAR 649. Want me to keep one for you?<span class="tm">02:14</span></div>
+            <div class="m u col" style="--a:.3">Yes. Can you deliver to Lusail tomorrow?<span class="tm">02:15</span></div>
+            <div class="m b col" style="--a:.44">Done. Order <b>#1043</b> arrives tomorrow 4–7 pm. Pay by card or cash on delivery.<span class="tm">02:15</span></div>
+            <div class="m u col" style="--a:.58">شكراً 🙏<span class="tm">02:16</span></div>
+            <div class="m b col" style="--a:.68">العفو! سنرسل لك رسالة عند خروج الطلب للتوصيل.<span class="tm">02:16</span></div>
+          </div>
+        </div>
+        <div class="side"><div class="ap" style="--a:.3"><b data-count="214">0</b>chats answered tonight</div><div class="ap" style="--a:.5"><b>8 sec</b>average reply</div></div>
+        <div class="lside ap" style="--a:.76"><b>Handed to staff</b>Questions it can't answer go straight to your team.</div>
+      </div>
+
+      <!-- 4 Social -->
+      <div class="scene" data-i="3">
+        <div class="soc">
+          <div class="phn"><div class="sc">
+            <div class="prof"><i></i><div><b>yourcafe.doha</b>Cafe · Msheireb</div><div class="fl"><b data-count="12480">0</b>followers</div></div>
+            <div class="pgrid">
+              <div style="--a:.04"><img src="img/p15.jpg" alt=""></div><div style="--a:.1;--c:#536DFE">NEW<br>MENU</div><div style="--a:.16"><img src="img/p04.jpg" alt=""></div>
+              <div style="--a:.22;--c:#41DDCF;color:#0D1422">Ramadan<br>hours</div><div style="--a:.28"><img src="img/p06.jpg" alt=""></div><div style="--a:.34"><img src="img/p11.jpg" alt=""></div>
+              <div style="--a:.4"><img src="img/p02.jpg" alt=""></div><div style="--a:.46;--c:#0D1422">20% OFF<br>Fri</div><div style="--a:.52"><img src="img/p05.jpg" alt=""></div>
+            </div>
+          </div></div>
+          <div class="cal ap" style="--a:.05">
+            <h5>This week <small>12 posts scheduled</small></h5>
+            <div class="days">
+              <div>Sun<i style="--a:.12"></i></div><div>Mon<i style="--a:.2;--c:#536DFE"></i></div><div>Tue<i style="--a:.28"></i></div><div>Wed<i style="--a:.36;--c:#536DFE"></i></div><div>Thu<i style="--a:.44"></i></div><div>Fri<i style="--a:.52;--c:#0D1422"></i></div><div>Sat<i style="--a:.6"></i></div>
+            </div>
+            <div class="stats"><div class="ap" style="--a:.6"><b data-count="38" data-suf="k">0</b>reach</div><div class="ap" style="--a:.66"><b data-count="4.6" data-suf="%" data-dec="1">0</b>engagement</div><div class="ap" style="--a:.72"><b data-count="61">0</b>messages</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 SEO -->
+      <div class="scene" data-i="4">
+        <div class="card seo">
+          <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="seoQ"></span><span class="cur"></span></div>
+          <div class="res" id="seoRes">
+            <div class="rs" data-r="0"><small>doha-guide.com</small><b>15 cafes worth the drive</b><span></span></div>
+            <div class="rs" data-r="1"><small>maps.example</small><b>Cafes near Msheireb</b><span></span></div>
+            <div class="rs" data-r="2"><small>foodblog.qa</small><b>Where Doha drinks coffee</b><span></span></div>
+            <div class="rs" data-r="3"><small>reviews.example</small><b>Top rated coffee, Doha</b><span></span></div>
+            <div class="rs me" data-r="4"><small>yourcafe.qa</small><b>Your Cafe · specialty coffee in Msheireb</b><span></span></div>
+          </div>
+          <div class="rk ap" style="--a:.05"><small>Google position</small><div class="big" id="seoRank">#5</div>
+            <svg viewBox="0 0 200 70" style="--k:clamp(0,(var(--t,0) - .2)*1.6,1)"><path d="M0 62 C30 60 40 50 60 48 S100 40 120 30 S170 12 200 6"/></svg>
+            <div class="gp"><span>Fast site</span><span>Google profile</span><span>Arabic pages</span></div></div>
+        </div>
+      </div>
+
+      <!-- 6 App -->
+      <div class="scene" data-i="5">
+        <div class="app">
+          <div class="aph"><div class="sc">
+            <div class="notif" style="--k:clamp(0,(var(--t,0) - .7)*5,1)"><i>dc</i><div><b>Your order is ready</b>Pick it up at the Pearl branch</div></div>
+            <div class="scrs" id="appScr">
+              <div class="scr"><h6>Good evening, Sara</h6><div class="hi"><img src="img/p04.jpg" alt=""></div><div class="tile"><i></i><div><b>Order again</b>Spanish latte, croissant</div></div><div class="tile"><i style="--c:#536DFE"></i><div><b>Book a table</b>Tonight, 8 pm</div></div><div class="ln" style="width:70%"></div></div>
+              <div class="scr"><h6>Menu</h6><div class="tile"><i style="--c:#F3D9A8"></i><div><b>Spanish latte</b>QAR 26</div></div><div class="tile"><i style="--c:#D7F8C4"></i><div><b>Matcha</b>QAR 24</div></div><div class="tile"><i style="--c:#EBEEFF"></i><div><b>Date cake</b>QAR 32</div></div><div class="tile"><i></i><div><b>Croissant</b>QAR 18</div></div><div class="ln"></div></div>
+              <div class="scr"><h6>Rewards</h6><div class="hi"><img src="img/p15.jpg" alt=""></div><div class="card4">Your points<b>1,240</b><div class="pts"><i></i></div><div style="margin-top:6px">260 more for a free drink</div></div></div>
+            </div>
+          </div></div>
+          <div class="badges"><div class="ap" style="--a:.1">iPhone + Android</div><div class="ap" style="--a:.2">Linked to your ERP</div></div>
+          <div class="rbadge ap" style="--a:.55"><b>4.8 ★</b>App Store rating</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">From first message to launch in four steps.</h2><p>You talk to the people who build your project. No call centres, no handovers.</p></div>
+    <div class="steps4" id="steps4"><div class="fill"></div>
+      <div class="stp"><i>1</i><h4>Talk</h4><p>One WhatsApp chat or a visit. We learn how your business runs today.</p></div>
+      <div class="stp"><i>2</i><h4>Design</h4><p>You see drafts of the screens and choose the direction before we build.</p></div>
+      <div class="stp"><i>3</i><h4>Build</h4><p>We build, connect your payments, WhatsApp and data, and test on real phones.</p></div>
+      <div class="stp"><i>4</i><h4>Launch and care</h4><p>We go live, train your team and stay on for updates and support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="samples" id="samples">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">Sample websites. Open one and use it.</h2><p>Three demo businesses we built to show what your site could do. Add to the bag, book a table, search for a home. Everything works.</p></div>
+    <div class="sgrid">
+
+      <article class="sample rv" data-src="samples/clothing.html" data-url="sahra.qa" tabindex="0" aria-label="Open the clothing store sample">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>sahra.qa</div><span class="demo">DEMO</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane cl1"><div class="nv"><span>New in · Women · Men</span><b>SAHRA</b><span>Bag 0</span></div><div class="t">Six looks.<br>One season.</div><div class="mods"><img src="samples/img/look1.jpg" alt=""><img src="samples/img/look4.jpg" alt=""><img src="samples/img/look2.jpg" alt=""></div></div>
+            <div class="pane cl2"><div class="it"><div style="background-image:url(samples/img/look5.jpg)"></div><span>Utility Bomber<b>1,480</b></span></div><div class="it"><div style="background-image:url(samples/img/look6.jpg)"></div><span>Charcoal Suiting<b>1,740</b></span></div><div class="it"><div style="background-image:url(samples/img/look3.jpg)"></div><span>Weekend Knit<b>1,190</b></span></div><div class="it"><div style="background-image:url(samples/img/look4.jpg)"></div><span>Majlis Evening<b>2,200</b></span></div></div>
+          </div></div></div>
+        <div class="sinfo"><div class="ty">Clothing and retail</div><h3>SAHRA</h3><p>A fashion store with a model line-up, a scroll runway and a phone store you can shop.</p><div class="feats"><span>Shop the look</span><span>Runway scroll</span><span>Mobile store</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+      </article>
+
+      <article class="sample rv" data-src="samples/restaurant.html" data-url="zaafran.qa" tabindex="0" aria-label="Open the restaurant sample" style="transition-delay:.1s">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>zaafran.qa</div><span class="demo">DEMO</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane rs1"><img class="full" src="samples/img/p06.jpg" alt=""><div class="sh"></div><div class="nv"><b>Zaafran</b><em>Reserve</em></div><div class="t"><small>MSHEIREB · OPEN DAILY</small>Fire, saffron<br>and slow evenings.</div></div>
+            <div class="pane rs2"><div class="it"><div style="background-image:url(samples/img/p01.jpg)"></div><span>Lamb chops <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/p12.jpg)"></div><span>Hummus <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/p13.jpg)"></div><span>Signature plate <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/p15.jpg)"></div><span>Spanish latte <i>+</i></span></div></div>
+          </div></div></div>
+        <div class="sinfo"><div class="ty">Restaurant and cafe</div><h3>Zaafran Kitchen</h3><p>A spinning signature plate, a menu you can order from and table booking sent to WhatsApp.</p><div class="feats"><span>Menu and order</span><span>Table booking</span><span>WhatsApp</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+      </article>
+
+      <article class="sample rv" data-src="samples/realestate.html" data-url="pearlkeys.qa" tabindex="0" aria-label="Open the real estate sample" style="transition-delay:.2s">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>pearlkeys.qa</div><span class="demo">DEMO</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane re1"><img class="full" src="samples/img/p08.jpg" alt=""><div class="sh"></div><div class="nv"><b>PEARL KEYS</b><em>Find a home</em></div><div class="t">Find the home<br>you'll come back to.</div><div class="sb"><b style="background:#fff;color:#132028">Buy</b><span>The Pearl</span><span>Villa · 3+</span><b>Search</b></div></div>
+            <div class="pane re2"><div class="it"><div style="background-image:url(samples/img/p25.jpg)"></div><span><b>QAR 2,350,000</b>Sea-view apartment</span></div><div class="it"><div style="background-image:url(samples/img/p24.jpg)"></div><span><b>QAR 9,800,000</b>Sky penthouse</span></div><div class="it"><div style="background-image:url(samples/img/p26.jpg)"></div><span><b>QAR 21,000 / mo</b>Family townhouse</span></div><div class="it"><div style="background-image:url(samples/img/p11.jpg)"></div><span><b>QAR 16,500 / mo</b>Serviced residence</span></div></div>
+          </div></div></div>
+        <div class="sinfo"><div class="ty">Real estate</div><h3>Pearl Keys</h3><p>Live property search, a photo gallery for every home, a payment calculator and viewing requests.</p><div class="feats"><span>Live filters</span><span>Gallery</span><span>Payment calculator</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">Four website levels. The animation grows with the plan.</h2><p>Every level is mobile-first, bilingual and built to bring you enquiries. Tell us what you need and we'll send an exact quote.</p></div>
+    <div class="pgrid4 rv">
+      <div class="plan"><div class="lv">Level 1</div><h3>Starter</h3><p>A clean one-page site so customers can find you and call.</p><ul><li>One page, your logo and colours</li><li>WhatsApp and call buttons</li><li>Google Maps and enquiry form</li><li>English or Arabic</li></ul><a class="pill ink" href="#contact" data-plan="Starter">Get exact quote</a></div>
+      <div class="plan"><div class="lv">Level 2</div><h3>Business</h3><p>A full company site with your services, gallery and offers.</p><ul><li>Up to 8 pages</li><li>Photo galleries and offers</li><li>Scroll animations</li><li>English and Arabic</li></ul><a class="pill ink" href="#contact" data-plan="Business">Get exact quote</a></div>
+      <div class="plan hot"><div class="lv">Level 3 · most chosen</div><h3>Online store</h3><p>Sell online with orders to WhatsApp and a simple dashboard.</p><ul><li>Products, bag and checkout</li><li>Orders to WhatsApp and dashboard</li><li>Product animations and zoom</li><li>English and Arabic store</li></ul><a class="pill" href="#contact" data-plan="Online store">Get exact quote</a></div>
+      <div class="plan"><div class="lv">Level 4</div><h3>Premium</h3><p>Signature motion like our samples, built around your brand.</p><ul><li>Scroll stories and 3D scenes</li><li>Product spinners and try-on</li><li>Custom motion design</li><li>Priority support</li></ul><a class="pill ink" href="#contact" data-plan="Premium">Get exact quote</a></div>
+    </div>
+    <p class="note rv">ERP software, AI assistants, social media, SEO and apps are quoted to your business. Ask us on WhatsApp.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <p class="kick">Get your quote</p>
+      <h2 class="h" style="margin-top:12px">One message is enough to start.</h2>
+      <p class="lead">Fill this in and it opens WhatsApp with your request written out. Or reach Muhammed Nishal from our sales team directly.</p>
+      <div class="clist">
+        <a href="https://wa.me/97430203754" target="_blank" rel="noopener"><span><small>WhatsApp or call</small><b>+974 3020 3754</b></span><span>→</span></a>
+        <a href="mailto:sales@dunecode.qa"><span><small>Email</small><b>sales@dunecode.qa</b></span><span>→</span></a>
+        <a href="https://www.dunecode.qa"><span><small>Website</small><b>www.dunecode.qa</b></span><span>→</span></a>
+      </div>
+    </div>
+    <form class="qb rv" id="qb">
+      <label class="full">Your name<input id="qName" placeholder="e.g. Ahmed" autocomplete="name"></label>
+      <div class="full" style="display:grid;gap:8px"><span style="font-size:13px;font-weight:600">I need</span>
+        <div class="chk" id="qNeed">
+          <label><input type="checkbox" value="Website" checked><span>Website</span></label><label><input type="checkbox" value="ERP software"><span>ERP software</span></label><label><input type="checkbox" value="AI assistant"><span>AI assistant</span></label><label><input type="checkbox" value="Social media"><span>Social media</span></label><label><input type="checkbox" value="SEO"><span>SEO</span></label><label><input type="checkbox" value="Mobile app"><span>Mobile app</span></label>
+        </div></div>
+      <label>Business type<select id="qType"><option>Clothing / retail</option><option>Restaurant / cafe</option><option>Real estate</option><option>Trading / wholesale</option><option>Services</option><option>Other</option></select></label>
+      <label>Website level<select id="qPlan"><option>Not sure yet</option><option>Starter</option><option>Business</option><option>Online store</option><option>Premium</option></select></label>
+      <label class="full">Anything else?<textarea id="qMsg" placeholder="Tell us about your business and timeline"></textarea></label>
+      <button class="pill wa" type="submit">Send on WhatsApp</button>
+      <small>Opens WhatsApp to +974 3020 3754 with your request ready to send.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid"><div><a class="wm" href="#top">dune<i>code</i></a><p>Websites, ERP software, AI, social media, SEO and apps for businesses in Qatar, in English and Arabic.</p></div>
+      <nav><a href="#services">Services</a><a href="#samples">Sample websites</a><a href="#plans">Plans</a><a href="#contact">Contact</a></nav></div>
+    <div class="fbot"><span>© 2026 Dune Code · Beyond Code. Doha, Qatar.</span><span>Businesses in the samples are demos.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/97430203754" target="_blank" rel="noopener" aria-label="Chat with Dune Code on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Sample website">
+  <div class="vbar"><button class="back" id="vBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back to Dune Code</button>
+    <div class="vurl"><span id="vUrl">sahra.qa · demo</span></div>
+    <span class="by wm" style="font-size:16px">dune<i style="color:var(--cyan)">code</i></span>
+    <a class="pill wa" id="vWa" target="_blank" rel="noopener" href="#">I want a site like this</a></div>
+  <iframe class="vframe" id="vFrame" title="Sample website" src="about:blank"></iframe>
+</div>
+
+<script>
+(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const mob=()=>innerWidth<900;
+requestAnimationFrame(()=>document.documentElement.classList.add('ready'));
+
+const S=[
+ {n:'Website creation',s:'Sites and online stores',c:'#E6FAF7',ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',h:'Websites that sell while you sleep.',p:'Company sites and online stores designed for phones first, in English and Arabic, with orders and enquiries straight to your WhatsApp.',l:['English and Arabic','Orders to WhatsApp','Fast on every phone','Online payments'],w:'a website'},
+ {n:'ERP software',s:'Sales, stock, accounts, HR',c:'#EEF1FF',ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',h:'Your whole business on one screen.',p:'Sales, purchasing, stock, invoices, accounts and payroll for every branch, live on your laptop and phone. Set up and trained by us.',l:['Multi-branch stock','Invoices and quotations','Accounts and reports','HR and payroll'],w:'ERP software'},
+ {n:'AI assistants',s:'WhatsApp replies, day and night',c:'#E6FAF7',ic:'<path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',h:'It answers customers at 2 am.',p:'An assistant on WhatsApp and your website that knows your products, prices and stock, takes orders and passes hard questions to your staff.',l:['Knows your stock','English and Arabic','Takes orders','Hands over to staff'],w:'an AI assistant'},
+ {n:'Social media management',s:'Content, posting, reports',c:'#EEF1FF',ic:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',h:'Your content week, planned.',p:'We plan, design and post for Instagram, TikTok and Facebook. You approve from your phone and get a clear report every month.',l:['Monthly content plan','Design and captions','Posting and replies','Monthly report'],w:'social media management'},
+ {n:'SEO and Google',s:'Be found in Doha searches',c:'#E6FAF7',ic:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',h:'Be first when Doha searches.',p:'We make your site fast, set up your Google Business profile and write pages for what people in Qatar actually search for.',l:['Google Business profile','Arabic keywords','Speed and technical SEO','Monthly ranking report'],w:'SEO'},
+ {n:'Mobile apps',s:'iPhone and Android',c:'#EEF1FF',ic:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',h:'Your business on their home screen.',p:'Ordering, booking and loyalty apps for iPhone and Android, linked to your ERP so stock and orders stay in sync.',l:['iPhone and Android','Push notifications','Loyalty points','Linked to your ERP'],w:'a mobile app'}
+];
+/* hero rows */
+const rows=$('#rows');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='svc-row';b.innerHTML=`<span class="th" style="background:${s.c}"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1422" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></span><span><b>${s.n}</b><small>${s.s}</small></span><span class="ar">→</span>`;b.addEventListener('click',()=>goSvc(i));rows.appendChild(b)});
+/* text + rail */
+const txts=$('#txts'),rail=$('#rail');
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='txt';d.innerHTML=`<div class="sl"><div class="n">${String(i+1).padStart(2,'0')} / 06 · ${s.n}</div></div><div class="sl"><h3 class="h">${s.h}</h3></div><div class="sl"><p>${s.p}</p></div><div class="sl"><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="sl"><a class="go" href="https://wa.me/97430203754?text=${encodeURIComponent('Hi Dune Code, I want to ask about '+s.w+'.')}" target="_blank" rel="noopener">Ask about ${s.n.toLowerCase()} →</a></div>`;txts.appendChild(d);
+ const r=document.createElement('button');r.setAttribute('aria-label',s.n);r.addEventListener('click',()=>goSvc(i));rail.appendChild(r)});
+const svc=$('#services'),scenes=$$('.scene'),tx=$$('.txt'),rb=$$('#rail button'),hrows=$$('.svc-row');
+function goSvc(i){const top=svc.offsetTop,span=svc.offsetHeight-innerHeight;scrollTo({top:top+span*((i+.42)/6),behavior:R?'auto':'smooth'})}
+
+/* counters */
+function counters(sc,t){sc.querySelectorAll('[data-count]').forEach(el=>{const v=+el.dataset.count,dec=+(el.dataset.dec||0),k=clamp(t*1.6);const n=v*(1-Math.pow(1-k,3));el.textContent=(el.dataset.pre||'')+(dec?n.toFixed(dec):Math.round(n).toLocaleString('en-US'))+(el.dataset.suf||'')})}
+/* SEO */
+const seoQ='best coffee in Msheireb',seoRows=$$('#seoRes .rs');
+function seo(t){$('#seoQ').textContent=seoQ.slice(0,Math.round(clamp(t/.22)*seoQ.length));const rank=4-Math.round(clamp((t-.3)/.45)*4);$('#seoRank').textContent='#'+(rank+1);
+ const gap=mob()?54:58;let o=0;seoRows.forEach(r=>{let pos;if(r.classList.contains('me'))pos=rank;else{const base=+r.dataset.r;pos=base>=rank?base+1:base;if(pos>4)pos=4}r.style.transform=`translateY(${pos*gap}px)`;r.style.opacity=clamp((t-.18-+r.dataset.r*.03)*8)})}
+/* app screens */
+function app(t){$('#appScr').style.setProperty('--s',t<.3?0:t<.55?1:2)}
+
+let p=0,tgt=0,act=-1,last=performance.now();
+function measure(){const r=svc.getBoundingClientRect();tgt=clamp(-r.top/(svc.offsetHeight-innerHeight))}
+addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;p+=(tgt-p)*(R?1:1-Math.pow(.002,dt));
+ const f=p*6,i=Math.min(5,Math.floor(f)),lt=clamp(f-i);
+ if(i!==act){scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('gone',k<i)});tx.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('out',k<i)});rb.forEach((b,k)=>b.classList.toggle('on',k===i));act=i}
+ const sc=scenes[i],local=clamp(lt*1.35);sc.style.setProperty('--t',local.toFixed(4));counters(sc,local);
+ if(i===4)seo(local);if(i===5)app(local);
+ /* header progress + hero */
+ const dh=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${scrollY/dh})`;
+ if(!R){const y=scrollY,H=innerHeight;$('#heroBg').style.transform=`scale(${1.08+y/H*.08}) translateY(${y*.15}px)`;$('#glass').style.translate=`0 ${-y*.12}px`}
+ const rr=svc.getBoundingClientRect(),inSvc=rr.top<innerHeight*.5&&rr.bottom>innerHeight*.5;hrows.forEach((b,k)=>b.classList.toggle('hl',inSvc&&k===i));
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* nav active */
+const secs=['services','samples','plans','contact'].map(id=>document.getElementById(id));
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('header nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>nio.observe(s));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+/* process line */
+const st4=$('#steps4'),stps=$$('.stp');
+addEventListener('scroll',()=>{const r=st4.getBoundingClientRect(),k=clamp((innerHeight*.85-r.top)/(innerHeight*.6));st4.style.setProperty('--p',k);stps.forEach((s,j)=>s.classList.toggle('on',k>=j/3-.01))},{passive:true});
+/* sample previews: play on phones when in view, tilt on desktop */
+const samples=$$('.sample');
+const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting&&matchMedia('(hover:none)').matches)),{threshold:.5});samples.forEach(s=>pio.observe(s));
+samples.forEach(s=>{
+ if(!R)s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform=`rotateY(${x*8}deg) rotateX(${-y*6}deg) translateY(-6px)`});
+ s.addEventListener('pointerleave',()=>s.style.transform='');
+ s.addEventListener('click',()=>openV(s));s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openV(s)}})});
+/* viewer */
+const vw=$('#vw'),vf=$('#vFrame');let from=null;
+const inset=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 20px)`;
+function openV(s){from=s.querySelector('.frame');const r=from.getBoundingClientRect();
+ $('#vUrl').textContent=s.dataset.url+' · demo';$('#vWa').href='https://wa.me/97430203754?text='+encodeURIComponent('Hi Dune Code, I saw the '+s.dataset.url+' sample and I want a website like it.');
+ vf.src=s.dataset.src;vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');void vw.offsetWidth;
+ vw.classList.add('anim');vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';setTimeout(()=>{vw.classList.remove('anim');vw.style.clipPath='none';$('#vBack').focus()},R?0:950)}
+function closeV(){if(!vw.classList.contains('show'))return;const r=from.getBoundingClientRect();vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';void vw.offsetWidth;vw.classList.add('anim');vw.style.clipPath=inset(r);
+ setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');vf.src='about:blank';from.closest('.sample').focus({preventScroll:true})},R?0:900)}
+$('#vBack').addEventListener('click',closeV);addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+addEventListener('message',e=>{if(e.data==='dc-close')closeV()});
+/* plans -> quote */
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#qPlan').value=a.dataset.plan;const w=$('#qNeed input[value=Website]');w.checked=true}));
+$('#qb').addEventListener('submit',e=>{e.preventDefault();const need=$$('#qNeed input:checked').map(i=>i.value).join(', ')||'Not sure yet';
+ const t=`Hi Dune Code, I'd like a quote.\nName: ${$('#qName').value||'-'}\nI need: ${need}\nBusiness: ${$('#qType').value}\nWebsite level: ${$('#qPlan').value}\n${$('#qMsg').value?'Details: '+$('#qMsg').value:''}`;
+ window.open('https://wa.me/97430203754?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>
