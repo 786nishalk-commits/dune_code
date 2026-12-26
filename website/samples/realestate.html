@@ -189,7 +189,7 @@ function openP(x){curP=x;$('#gal').innerHTML=x.i.map(i=>`<img src="img/${i}.jpg"
  $('#dLoc').textContent=x.a+', Doha · '+x.ty;$('#dT').textContent=x.t;$('#dF').innerHTML=`<span><b>${x.b}</b> beds</span><span><b>${x.ba}</b> baths</span><span><b>${x.s}</b> m²</span>`;
  $('#dP').innerHTML=fmt(x.p)+(x.m==='rent'?' <small style="font-size:14px;color:var(--mute);font-weight:500">/ month</small>':'');$('#dD').textContent=x.d;
  $('#calc').style.display=x.m==='buy'?'block':'none';calc();
- $('#book').href='https://wa.me/97430203754?text='+encodeURIComponent(`Hi, I'd like to view "${x.t}" in ${x.a} (${fmt(x.p)}${x.m==='rent'?'/month':''}). Pearl Keys demo.`);
+ $('#book').href='https://wa.me/97455991172?text='+encodeURIComponent(`Hi, I'd like to view "${x.t}" in ${x.a} (${fmt(x.p)}${x.m==='rent'?'/month':''}). Pearl Keys demo.`);
  $('#dr').classList.add('on');$('#dr').setAttribute('aria-hidden','false');document.body.classList.add('lock');$('#dr .pn').scrollTop=0;$('#drX').focus()}
 function closeP(){$('#dr').classList.remove('on');$('#dr').setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
 $('#drX').addEventListener('click',closeP);$('#drBk').addEventListener('click',closeP);addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});

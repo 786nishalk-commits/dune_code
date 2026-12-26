@@ -199,7 +199,7 @@ $$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button')
 const dt=new Date(Date.now()+864e5);$('#rDate').value=dt.toISOString().slice(0,10);
 $('#resForm').addEventListener('submit',e=>{e.preventDefault();let t=`Hi, I'd like to book a table at Zaafran Kitchen (demo).\nName: ${$('#rName').value||'-'}\nDate: ${$('#rDate').value}  Time: ${$('#rTime').value}\nGuests: ${$('#rGuests').value}  Seating: ${$('#rSeat').value}`;
  const items=D.filter(d=>qty[d.id]);if(items.length)t+='\nPre-order: '+items.map(d=>qty[d.id]+' x '+d.n).join(', ')+'\nTotal: QAR '+items.reduce((s,d)=>s+qty[d.id]*d.p,0);
- window.open('https://wa.me/97430203754?text='+encodeURIComponent(t),'_blank','noopener')});
+ window.open('https://wa.me/97455991172?text='+encodeURIComponent(t),'_blank','noopener')});
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});$$('.rv').forEach(el=>io.observe(el));
 /* scroll scenes */
