@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dune Code · Websites, ERP, AI and social media for businesses in Qatar</title>
 <meta name="description" content="Dune Code builds websites, ERP software, AI assistants, social media, SEO and mobile apps for businesses in Qatar, in English and Arabic.">
-<link rel="canonical" href="https://dunecode.qa/"><meta property="og:title" content="Dune Code · Websites, ERP, AI and social media in Qatar"><meta property="og:description" content="Try our sample websites and a working ERP demo."><meta property="og:image" content="https://dunecode.qa/img/erp-retail.webp"><meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://dunecode.qa/"><meta property="og:title" content="Dune Code · Websites, ERP, AI and social media in Qatar"><meta property="og:description" content="Try our sample websites and a working ERP demo."><meta property="og:image" content="https://dunecode.qa/og.png"><meta property="og:url" content="https://dunecode.qa/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0D1422">
 <style>
-:root{--ink:#0D1422;--cyan:#41DDCF;--teal:#14A396;--blue:#536DFE;--grey:#A2B6C8;--slate:#55657A;--line:#E2E8EF;--bg:#F7F9FB;--wa:#13A15A;
+:root{--ink:#0D1422;--cyan:#41DDCF;--teal:#14A396;--blue:#536DFE;--grey:#A2B6C8;--slate:#55657A;--line:#E2E8EF;--bg:#F7F9FB;--wa:#0E8148;
  --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.18,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -41,6 +39,7 @@ header nav a:hover,header nav a.on{color:var(--ink)}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));transform-origin:0 50%;transform:scaleX(0)}
 @media(max-width:880px){header.top .pill{padding:10px 16px;font-size:14px}}
 
+.skip{position:fixed;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px}.skip:focus{top:10px}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
 .hero .bg{position:absolute;inset:0;overflow:hidden}
@@ -188,7 +187,7 @@ header nav a:hover,header nav a.on{color:var(--ink)}
 .phn .sc{background:#fff;border-radius:27px;height:100%;overflow:hidden;padding:14px 10px}
 .prof{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--slate)}
 .prof i{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--cyan),var(--blue),var(--cyan));padding:2px;flex:none}
-.prof i:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff url(img/p15.jpg) center/cover;border:2px solid #fff}
+.prof i:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff url(img/p15.webp) center/cover;border:2px solid #fff}
 .prof b{display:block;color:var(--ink);font-size:12px}
 .prof .fl{margin-left:auto;text-align:center}
 .prof .fl b{font-family:"Space Grotesk";font-size:15px}
@@ -293,7 +292,7 @@ section.samples{padding:110px 0 60px}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:#E0E4EA}
 .frame .url{margin:0 auto;font-size:11.5px;color:var(--slate);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 14px;display:flex;gap:6px;align-items:center}
 .frame .url svg{width:10px;height:10px}
-.frame .demo{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--blue);background:#EEF1FF;border-radius:99px;padding:3px 8px}
+.frame .demo{font-size:9px;font-weight:700;letter-spacing:.08em;color:#3B50D6;background:#EEF1FF;border-radius:99px;padding:3px 8px}
 .view{position:relative;aspect-ratio:4/3.3;overflow:hidden}
 .reel{position:absolute;left:0;right:0;top:0;height:200%;animation:reel 11s var(--io) infinite;animation-play-state:paused}
 .sample:hover .reel,.sample.play .reel{animation-play-state:running}
@@ -441,8 +440,10 @@ footer nav a{text-decoration:none}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span,.glass,.hero .fade{transform:none;opacity:1}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Dune Code","slogan":"Beyond Code.","url":"https://dunecode.qa/","image":"https://dunecode.qa/og.png","telephone":"+97455991172","email":"sales@dunecode.qa","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"},"areaServed":"QA","availableLanguage":["en","ar"]}</script>
 </head>
 <body>
+<a class="skip" href="#services">Skip to content</a>
 <header class="top">
   <a class="wm" href="#top" aria-label="Dune Code home">dune<i>code</i><small>Beyond Code.</small></a>
   <nav><a href="#services" data-s="services">Services</a><a href="#samples" data-s="samples">Sample websites</a><a href="#erp" data-s="erp">ERP demo</a><a href="#plans" data-s="plans">Plans</a><a href="blog/index.html">Blog</a><a href="#contact" data-s="contact">Contact</a></nav>
@@ -451,8 +452,9 @@ footer nav a{text-decoration:none}
   <div class="prog" id="prog"></div>
 </header>
 
+<main>
 <section class="hero" id="top">
-  <div class="bg"><img id="heroBg" src="img/p25.jpg" alt=""></div>
+  <div class="bg"><img id="heroBg" src="img/p25.webp" alt=""></div>
   <div class="wrap in">
     <div>
       <p class="kick fade">Digital services for businesses in Qatar</p>
@@ -482,16 +484,16 @@ footer nav a{text-decoration:none}
           <div class="bar"><i></i><i></i><i></i><div class="url">🔒 yourbrand.qa</div></div>
           <div class="pg">
             <div class="mnav ap" style="--a:0"><b>YOURBRAND</b><span><em>Shop</em><em>About</em><em>العربية</em></span></div>
-            <div class="mhero" style="--a:.1;--k:clamp(0,(var(--t,0) - .1)*3.5,1)"><img src="img/p02.jpg" alt=""><div class="cap ap" style="--a:.32">New season,<br>in store and online.</div></div>
+            <div class="mhero" style="--a:.1;--k:clamp(0,(var(--t,0) - .1)*3.5,1)"><img loading="lazy" src="img/p02.webp" alt=""><div class="cap ap" style="--a:.32">New season,<br>in store and online.</div></div>
             <div class="mprods">
-              <div class="ap" style="--a:.42"><img src="img/look1.jpg" alt=""><em>QAR 420</em></div>
-              <div class="ap" style="--a:.48"><img src="img/look2.jpg" alt=""><em>QAR 890</em></div>
-              <div class="ap" style="--a:.54"><img src="img/look4.jpg" alt=""><em>QAR 760</em></div>
+              <div class="ap" style="--a:.42"><img loading="lazy" src="img/look1.webp" alt=""><em>QAR 420</em></div>
+              <div class="ap" style="--a:.48"><img loading="lazy" src="img/look2.webp" alt=""><em>QAR 890</em></div>
+              <div class="ap" style="--a:.54"><img loading="lazy" src="img/look4.webp" alt=""><em>QAR 760</em></div>
             </div>
           </div>
         </div>
         <div class="chipf ap" style="--a:.62"><i>✓</i>Order received on WhatsApp</div>
-        <div class="mph" style="--k:clamp(0,(var(--t,0) - .68)*4,1)"><div class="sc"><img src="img/p02.jpg" alt=""><b>YOURBRAND</b><span></span><span style="width:60%"></span><span style="width:75%"></span><i class="bt"></i></div></div>
+        <div class="mph" style="--k:clamp(0,(var(--t,0) - .68)*4,1)"><div class="sc"><img loading="lazy" src="img/p02.webp" alt=""><b>YOURBRAND</b><span></span><span style="width:60%"></span><span style="width:75%"></span><i class="bt"></i></div></div>
       </div>
 
       <!-- 2 ERP -->
@@ -540,9 +542,9 @@ footer nav a{text-decoration:none}
           <div class="phn"><div class="sc">
             <div class="prof"><i></i><div><b>yourcafe.doha</b>Cafe · Msheireb</div><div class="fl"><b data-count="12480">0</b>followers</div></div>
             <div class="pgrid">
-              <div style="--a:.04"><img src="img/p15.jpg" alt=""></div><div style="--a:.1;--c:#536DFE">NEW<br>MENU</div><div style="--a:.16"><img src="img/p04.jpg" alt=""></div>
-              <div style="--a:.22;--c:#41DDCF;color:#0D1422">Ramadan<br>hours</div><div style="--a:.28"><img src="img/p06.jpg" alt=""></div><div style="--a:.34"><img src="img/p11.jpg" alt=""></div>
-              <div style="--a:.4"><img src="img/p02.jpg" alt=""></div><div style="--a:.46;--c:#0D1422">20% OFF<br>Fri</div><div style="--a:.52"><img src="img/p05.jpg" alt=""></div>
+              <div style="--a:.04"><img loading="lazy" src="img/p15.webp" alt=""></div><div style="--a:.1;--c:#536DFE">NEW<br>MENU</div><div style="--a:.16"><img loading="lazy" src="img/p04.webp" alt=""></div>
+              <div style="--a:.22;--c:#41DDCF;color:#0D1422">Ramadan<br>hours</div><div style="--a:.28"><img loading="lazy" src="img/p06.webp" alt=""></div><div style="--a:.34"><img loading="lazy" src="img/p11.webp" alt=""></div>
+              <div style="--a:.4"><img loading="lazy" src="img/p02.webp" alt=""></div><div style="--a:.46;--c:#0D1422">20% OFF<br>Fri</div><div style="--a:.52"><img loading="lazy" src="img/p05.webp" alt=""></div>
             </div>
           </div></div>
           <div class="cal ap" style="--a:.05">
@@ -578,9 +580,9 @@ footer nav a{text-decoration:none}
           <div class="aph"><div class="sc">
             <div class="notif" style="--k:clamp(0,(var(--t,0) - .7)*5,1)"><i>dc</i><div><b>Your order is ready</b>Pick it up at the Pearl branch</div></div>
             <div class="scrs" id="appScr">
-              <div class="scr"><h6>Good evening, Sara</h6><div class="hi"><img src="img/p04.jpg" alt=""></div><div class="tile"><i></i><div><b>Order again</b>Spanish latte, croissant</div></div><div class="tile"><i style="--c:#536DFE"></i><div><b>Book a table</b>Tonight, 8 pm</div></div><div class="ln" style="width:70%"></div></div>
+              <div class="scr"><h6>Good evening, Sara</h6><div class="hi"><img loading="lazy" src="img/p04.webp" alt=""></div><div class="tile"><i></i><div><b>Order again</b>Spanish latte, croissant</div></div><div class="tile"><i style="--c:#536DFE"></i><div><b>Book a table</b>Tonight, 8 pm</div></div><div class="ln" style="width:70%"></div></div>
               <div class="scr"><h6>Menu</h6><div class="tile"><i style="--c:#F3D9A8"></i><div><b>Spanish latte</b>QAR 26</div></div><div class="tile"><i style="--c:#D7F8C4"></i><div><b>Matcha</b>QAR 24</div></div><div class="tile"><i style="--c:#EBEEFF"></i><div><b>Date cake</b>QAR 32</div></div><div class="tile"><i></i><div><b>Croissant</b>QAR 18</div></div><div class="ln"></div></div>
-              <div class="scr"><h6>Rewards</h6><div class="hi"><img src="img/p15.jpg" alt=""></div><div class="card4">Your points<b>1,240</b><div class="pts"><i></i></div><div style="margin-top:6px">260 more for a free drink</div></div></div>
+              <div class="scr"><h6>Rewards</h6><div class="hi"><img loading="lazy" src="img/p15.webp" alt=""></div><div class="card4">Your points<b>1,240</b><div class="pts"><i></i></div><div style="margin-top:6px">260 more for a free drink</div></div></div>
             </div>
           </div></div>
           <div class="badges"><div class="ap" style="--a:.1">iPhone + Android</div><div class="ap" style="--a:.2">Linked to your ERP</div></div>
@@ -612,8 +614,8 @@ footer nav a{text-decoration:none}
       <article class="sample rv" data-src="samples/clothing.html" data-url="sahra.qa" tabindex="0" aria-label="Open the clothing store sample">
         <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>sahra.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
-            <div class="pane cl1"><div class="nv"><span>New in · Women · Men</span><b>SAHRA</b><span>Bag 0</span></div><div class="t">Six looks.<br>One season.</div><div class="mods"><img src="samples/img/look1.jpg" alt=""><img src="samples/img/look4.jpg" alt=""><img src="samples/img/look2.jpg" alt=""></div></div>
-            <div class="pane cl2"><div class="it"><div style="background-image:url(samples/img/look5.jpg)"></div><span>Utility Bomber<b>1,480</b></span></div><div class="it"><div style="background-image:url(samples/img/look6.jpg)"></div><span>Charcoal Suiting<b>1,740</b></span></div><div class="it"><div style="background-image:url(samples/img/look3.jpg)"></div><span>Weekend Knit<b>1,190</b></span></div><div class="it"><div style="background-image:url(samples/img/look4.jpg)"></div><span>Majlis Evening<b>2,200</b></span></div></div>
+            <div class="pane cl1"><div class="nv"><span>New in · Women · Men</span><b>SAHRA</b><span>Bag 0</span></div><div class="t">Six looks.<br>One season.</div><div class="mods"><img src="samples/img/look1.webp" alt=""><img src="samples/img/look4.webp" alt=""><img src="samples/img/look2.webp" alt=""></div></div>
+            <div class="pane cl2"><div class="it"><div style="background-image:url(samples/img/look5.webp)"></div><span>Utility Bomber<b>1,480</b></span></div><div class="it"><div style="background-image:url(samples/img/look6.webp)"></div><span>Charcoal Suiting<b>1,740</b></span></div><div class="it"><div style="background-image:url(samples/img/look3.webp)"></div><span>Weekend Knit<b>1,190</b></span></div><div class="it"><div style="background-image:url(samples/img/look4.webp)"></div><span>Majlis Evening<b>2,200</b></span></div></div>
           </div></div></div><div class="mini"><img src="img/m-clothing.webp" alt="Clothing sample on a phone" loading="lazy"></div></div>
         <div class="sinfo"><div class="ty">Clothing and retail</div><h3>SAHRA</h3><p>A fashion store with a model line-up, a scroll runway and a phone store you can shop.</p><div class="feats"><span>Shop the look</span><span>Runway scroll</span><span>Mobile store</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
@@ -622,7 +624,7 @@ footer nav a{text-decoration:none}
         <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>saffronsmoke.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
             <div class="pane rs1"><div class="nv"><b>Saffron &amp; Smoke</b><em>Your order</em></div><div class="t">Every layer,<br>exactly where<br>it belongs.</div><img src="samples/img/b/final.webp" alt=""></div>
-            <div class="pane rs2"><div class="it"><div style="background-image:url(samples/img/crispy.jpg)"></div><span>Crispy chicken <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/roll.jpg)"></div><span>Chicken roll <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/loaded.jpg)"></div><span>Loaded fries <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/chicken.jpg)"></div><span>Chicken bucket <i>+</i></span></div></div>
+            <div class="pane rs2"><div class="it"><div style="background-image:url(samples/img/crispy.webp)"></div><span>Crispy chicken <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/roll.webp)"></div><span>Chicken roll <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/loaded.webp)"></div><span>Loaded fries <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/chicken.webp)"></div><span>Chicken bucket <i>+</i></span></div></div>
           </div></div></div><div class="mini"><img src="img/m-restaurant.webp" alt="Restaurant sample on a phone" loading="lazy"></div></div>
         <div class="sinfo"><div class="ty">Restaurant and cafe</div><h3>Saffron &amp; Smoke</h3><p>A burger that builds itself as you scroll, a burger builder, online ordering and table booking.</p><div class="feats"><span>Burger animation</span><span>Build your own</span><span>Order tracking</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
@@ -630,8 +632,8 @@ footer nav a{text-decoration:none}
       <article class="sample rv" data-src="samples/realestate.html" data-url="pearlkeys.qa" tabindex="0" aria-label="Open the real estate sample" style="transition-delay:.2s">
         <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>pearlkeys.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
-            <div class="pane re1"><img class="full" src="samples/img/p08.jpg" alt=""><div class="sh"></div><div class="nv"><b>PEARL KEYS</b><em>Find a home</em></div><div class="t">Find the home<br>you'll come back to.</div><div class="sb"><b style="background:#fff;color:#132028">Buy</b><span>The Pearl</span><span>Villa · 3+</span><b>Search</b></div></div>
-            <div class="pane re2"><div class="it"><div style="background-image:url(samples/img/p25.jpg)"></div><span><b>QAR 2,350,000</b>Sea-view apartment</span></div><div class="it"><div style="background-image:url(samples/img/p24.jpg)"></div><span><b>QAR 9,800,000</b>Sky penthouse</span></div><div class="it"><div style="background-image:url(samples/img/p26.jpg)"></div><span><b>QAR 21,000 / mo</b>Family townhouse</span></div><div class="it"><div style="background-image:url(samples/img/p11.jpg)"></div><span><b>QAR 16,500 / mo</b>Serviced residence</span></div></div>
+            <div class="pane re1"><img class="full" src="samples/img/p08.webp" alt=""><div class="sh"></div><div class="nv"><b>PEARL KEYS</b><em>Find a home</em></div><div class="t">Find the home<br>you'll come back to.</div><div class="sb"><b style="background:#fff;color:#132028">Buy</b><span>The Pearl</span><span>Villa · 3+</span><b>Search</b></div></div>
+            <div class="pane re2"><div class="it"><div style="background-image:url(samples/img/p25.webp)"></div><span><b>QAR 2,350,000</b>Sea-view apartment</span></div><div class="it"><div style="background-image:url(samples/img/p24.webp)"></div><span><b>QAR 9,800,000</b>Sky penthouse</span></div><div class="it"><div style="background-image:url(samples/img/p26.webp)"></div><span><b>QAR 21,000 / mo</b>Family townhouse</span></div><div class="it"><div style="background-image:url(samples/img/p11.webp)"></div><span><b>QAR 16,500 / mo</b>Serviced residence</span></div></div>
           </div></div></div><div class="mini"><img src="img/m-realestate.webp" alt="Realestate sample on a phone" loading="lazy"></div></div>
         <div class="sinfo"><div class="ty">Real estate</div><h3>Pearl Keys</h3><p>Live property search, a photo gallery for every home, a payment calculator and viewing requests.</p><div class="feats"><span>Live filters</span><span>Gallery</span><span>Payment calculator</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
@@ -667,7 +669,7 @@ footer nav a{text-decoration:none}
   </div>
 </section>
 
-<section class="blogx"><div class="wrap"><div class="sec-head rv"><h2 class="h">From the blog</h2><a class="pill line" href="blog/index.html">All articles</a></div><div class="bx rv"><a href="blog/business-website-qatar.html"><img src="img/p02.jpg" alt="" loading="lazy"><b>What a business website in Qatar needs before it goes live</b><span>A short checklist, and what most sites forget.</span></a><a href="blog/spreadsheets-or-erp.html"><img src="img/p05.jpg" alt="" loading="lazy"><b>Spreadsheets or ERP: how to know when it is time to switch</b><span>Six signs your business has outgrown Excel.</span></a><a href="blog/restaurant-pos-guide.html"><img src="samples/img/loaded.jpg" alt="" loading="lazy"><b>From table to kitchen to bill: choosing a restaurant system</b><span>What to test before you buy one.</span></a></div></div></section>
+<section class="blogx"><div class="wrap"><div class="sec-head rv"><h2 class="h">From the blog</h2><a class="pill line" href="blog/index.html">All articles</a></div><div class="bx rv"><a href="blog/business-website-qatar.html"><img src="img/p02.webp" alt="" loading="lazy"><b>What a business website in Qatar needs before it goes live</b><span>A short checklist, and what most sites forget.</span></a><a href="blog/spreadsheets-or-erp.html"><img src="img/p05.webp" alt="" loading="lazy"><b>Spreadsheets or ERP: how to know when it is time to switch</b><span>Six signs your business has outgrown Excel.</span></a><a href="blog/restaurant-pos-guide.html"><img src="samples/img/loaded.webp" alt="" loading="lazy"><b>From table to kitchen to bill: choosing a restaurant system</b><span>What to test before you buy one.</span></a></div></div></section>
 
 <section class="contact" id="contact">
   <div class="wrap cgrid">
@@ -696,11 +698,12 @@ footer nav a{text-decoration:none}
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="fgrid"><div><a class="wm" href="#top">dune<i>code</i></a><p>Websites, ERP software, AI, social media, SEO and apps for businesses in Qatar, in English and Arabic.</p></div>
       <nav><a href="#services">Services</a><a href="#samples">Sample websites</a><a href="#erp">ERP demo</a><a href="#plans">Plans</a><a href="blog/index.html">Blog</a><a href="#contact">Contact</a></nav></div>
-    <div class="fbot"><span>© 2026 Dune Code · Beyond Code. Doha, Qatar.</span><span>Businesses in the samples are demos.</span></div>
+    <div class="fbot"><span>© 2026 Dune Code · Beyond Code. Doha, Qatar.</span><span>Businesses in the samples are demos. <a href="privacy.html">Privacy</a></span></div>
   </div>
 </footer>
 
@@ -795,7 +798,7 @@ function openV(s,phone){$('#vQr').src='img/qr/'+(s.dataset.kind==='erp'?'erp':s.
 function closeV(){if(!vw.classList.contains('show'))return;const r=from.getBoundingClientRect();vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';void vw.offsetWidth;vw.classList.add('anim');vw.style.clipPath=inset(r);
  setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');vf.src='about:blank';from.closest('.sample').focus({preventScroll:true})},R?0:900)}
 $('#vBack').addEventListener('click',closeV);addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
-addEventListener('message',e=>{if(e.data==='dc-close')closeV()});
+addEventListener('message',e=>{if(e.data==='dc-close'&&e.source===vf.contentWindow)closeV()});
 /* plans -> quote */
 $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#qPlan').value=a.dataset.plan;const w=$('#qNeed input[value=Website]');w.checked=true}));
 $('#qb').addEventListener('submit',e=>{e.preventDefault();const need=$$('#qNeed input:checked').map(i=>i.value).join(', ')||'Not sure yet';

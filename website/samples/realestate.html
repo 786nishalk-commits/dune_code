@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pearl Keys · Sample real estate website by Dune Code</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<title>Pearl Keys · Sample real estate website by Dune Code</title><meta name="robots" content="noindex"><meta name="description" content="Sample real estate website by Dune Code: property search, galleries and payment calculator.">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0D1422">
 <style>
-:root{--bg:#F5F6F4;--ink:#132028;--sea:#1F5C63;--gold:#B8955A;--mute:#66737A;--line:#DFE3E1;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#F5F6F4;--ink:#132028;--sea:#1F5C63;--gold:#8A6A33;--mute:#5A666D;--line:#DFE3E1;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -110,7 +108,7 @@ footer{padding:30px clamp(18px,5vw,70px) 100px;display:flex;justify-content:spac
 <nav class="top" id="nav"><div class="logo"><i>P</i>Pearl Keys</div><div class="links"><a href="#list">Properties</a><a href="#areas">Areas</a><a href="#list">Off-plan</a></div><a class="cta" href="#list">Find a home</a></nav>
 
 <section class="hero" id="hero"><div class="st">
-  <img class="bg" id="hbg" src="img/p08.jpg" alt="Modern villa with a pool at dusk">
+  <img class="bg" id="hbg" src="img/p08.webp" alt="Modern villa with a pool at dusk">
   <div class="sh"></div>
   <div class="tx" id="htx"><div class="k">Homes in Qatar · Buy and rent</div><h1 class="pf">Find the home<br>you'll come back to.</h1><p>Villas, apartments and off-plan projects across Doha, The Pearl and Lusail, each with a real tour and a straight price.</p></div>
   <form class="search" id="search">
@@ -169,7 +167,7 @@ function cards(){const A=$('#fArea').value,T=$('#fType').value,B=+$('#fBed').val
  grid.innerHTML='';
  if(!L.length){grid.innerHTML='<div class="empty">No homes match these filters. Try another area or fewer bedrooms.</div>';return}
  L.forEach((x,k)=>{const c=document.createElement('article');c.className='card';c.tabIndex=0;
-  c.innerHTML=`<div class="im"><img src="img/${x.i[0]}.jpg" alt="${x.t}" loading="lazy">${x.tag?`<span class="tag ${x.gold?'gold':''}">${x.tag}</span>`:''}</div><div class="bd"><div class="pr">${fmt(x.p)}${x.m==='rent'?' <small>/ month</small>':''}</div><h3>${x.t}</h3><div class="loc">${x.a}, Doha</div><div class="facts"><span><b>${x.b}</b> beds</span><span><b>${x.ba}</b> baths</span><span><b>${x.s}</b> m²</span></div></div>`;
+  c.innerHTML=`<div class="im"><img src="img/${x.i[0]}.webp" alt="${x.t}" loading="lazy">${x.tag?`<span class="tag ${x.gold?'gold':''}">${x.tag}</span>`:''}</div><div class="bd"><div class="pr">${fmt(x.p)}${x.m==='rent'?' <small>/ month</small>':''}</div><h3>${x.t}</h3><div class="loc">${x.a}, Doha</div><div class="facts"><span><b>${x.b}</b> beds</span><span><b>${x.ba}</b> baths</span><span><b>${x.s}</b> m²</span></div></div>`;
   c.addEventListener('click',()=>openP(x));c.addEventListener('keydown',e=>{if(e.key==='Enter')openP(x)});grid.appendChild(c);
   if(!R)c.animate([{opacity:0,transform:'translateY(30px) scale(.98)'},{opacity:1,transform:'none'}],{duration:600,delay:k*70,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})}
 $$('#mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));cards()}));
@@ -184,7 +182,7 @@ let curP=null;
 function setImg(k){const g=$('#gal');[...g.children].forEach((im,i)=>{im.style.opacity=i===k?1:0;im.style.transform=i===k?'scale(1)':'scale(1.06)'});$$('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===k))}
 function calc(){if(!curP)return;const dp=+$('#dp').value,tm=+$('#tm').value;$('#dpV').textContent=dp+'%';$('#tmV').textContent=tm+' years';
  const L=curP.p*(1-dp/100),r=.05/12,n=tm*12,m=L*r/(1-Math.pow(1+r,-n));$('#mo').innerHTML=fmt(Math.round(m))+' <small>/ month</small>'}
-function openP(x){curP=x;$('#gal').innerHTML=x.i.map(i=>`<img src="img/${i}.jpg" alt="">`).join('');$('#thumbs').innerHTML=x.i.map((i,k)=>`<button aria-label="Photo ${k+1}"><img src="img/${i}.jpg" alt=""></button>`).join('');
+function openP(x){curP=x;$('#gal').innerHTML=x.i.map(i=>`<img src="img/${i}.webp" alt="">`).join('');$('#thumbs').innerHTML=x.i.map((i,k)=>`<button aria-label="Photo ${k+1}"><img src="img/${i}.webp" alt=""></button>`).join('');
  $$('#thumbs button').forEach((b,k)=>b.addEventListener('click',()=>setImg(k)));setImg(0);
  $('#dLoc').textContent=x.a+', Doha · '+x.ty;$('#dT').textContent=x.t;$('#dF').innerHTML=`<span><b>${x.b}</b> beds</span><span><b>${x.ba}</b> baths</span><span><b>${x.s}</b> m²</span>`;
  $('#dP').innerHTML=fmt(x.p)+(x.m==='rent'?' <small style="font-size:14px;color:var(--mute);font-weight:500">/ month</small>':'');$('#dD').textContent=x.d;
