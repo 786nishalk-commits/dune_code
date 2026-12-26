@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://dunecode.qa/</loc></url>
-<url><loc>https://dunecode.qa/erp/</loc></url>
+<url><loc>https://dunecode.qa/ar/</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/business-website-qatar.html</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/clinic-appointments.html</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/found-on-google-doha.html</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/restaurant-pos-guide.html</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/spreadsheets-or-erp.html</loc></url>
+<url><loc>https://dunecode.qa/ar/blog/whatsapp-ai-assistant.html</loc></url>
+<url><loc>https://dunecode.qa/ar/erp/</loc></url>
+<url><loc>https://dunecode.qa/ar/privacy.html</loc></url>
 <url><loc>https://dunecode.qa/blog/</loc></url>
 <url><loc>https://dunecode.qa/blog/business-website-qatar.html</loc></url>
 <url><loc>https://dunecode.qa/blog/clinic-appointments.html</loc></url>
@@ -9,5 +18,6 @@
 <url><loc>https://dunecode.qa/blog/restaurant-pos-guide.html</loc></url>
 <url><loc>https://dunecode.qa/blog/spreadsheets-or-erp.html</loc></url>
 <url><loc>https://dunecode.qa/blog/whatsapp-ai-assistant.html</loc></url>
+<url><loc>https://dunecode.qa/erp/</loc></url>
 <url><loc>https://dunecode.qa/privacy.html</loc></url>
 </urlset>

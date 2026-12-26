@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dune Code · Websites, ERP, AI and social media for businesses in Qatar</title>
+<title>Dune Code · Websites, ERP, AI and social media for businesses in Qatar</title><link rel="alternate" hreflang="en" href="https://dunecode.qa/"><link rel="alternate" hreflang="ar" href="https://dunecode.qa/ar/"><link rel="alternate" hreflang="x-default" href="https://dunecode.qa/">
 <meta name="description" content="Dune Code builds websites, ERP software, AI assistants, social media, SEO and mobile apps for businesses in Qatar, in English and Arabic.">
 <link rel="canonical" href="https://dunecode.qa/"><meta property="og:title" content="Dune Code · Websites, ERP, AI and social media in Qatar"><meta property="og:description" content="Try our sample websites and a working ERP demo."><meta property="og:image" content="https://dunecode.qa/og.png"><meta property="og:url" content="https://dunecode.qa/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0D1422">
@@ -357,7 +357,7 @@ section.samples{padding:110px 0 60px}
 .opens{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.phb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer}.phb:hover{border-color:var(--ink)}@media(max-width:860px){.phb{display:none}.sample .mini{right:8px}}
 /* erp + blog */
 .mnu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;cursor:pointer}.mnu svg{width:20px;height:20px}
-@media(max-width:880px){.mnu{display:grid}header.top .pill{margin-left:auto}header.top{gap:10px}header.top nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:18px;box-shadow:0 30px 40px -30px rgba(13,20,34,.4);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s var(--ease)}header.top nav.op{opacity:1;visibility:visible;transform:none}header.top nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}header.top nav a:last-child{border:0}}
+@media(max-width:880px){.mnu{display:grid}header.top .lang{margin-left:auto}header.top{gap:8px}header.top nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:18px;box-shadow:0 30px 40px -30px rgba(13,20,34,.4);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s var(--ease)}header.top nav.op{opacity:1;visibility:visible;transform:none}header.top nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}header.top nav a:last-child{border:0}}
 .vbar button,.vbar .pill{white-space:nowrap}
 section.erpx{padding:110px 0 120px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:54px 34px;perspective:1600px}.eg .frame img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:0 0}.ei{padding:20px 4px 0}.ei h3{font:700 26px/1.1 "Space Grotesk";letter-spacing:-.03em}.ei p{color:var(--slate);line-height:1.55;margin:8px 0 16px;max-width:46ch}
 @media(max-width:760px){.eg{grid-template-columns:1fr;gap:44px}}
@@ -439,6 +439,7 @@ footer nav a{text-decoration:none}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span,.glass,.hero .fade{transform:none;opacity:1}}
+.lang{font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:inherit;text-decoration:none;padding:8px 6px;white-space:nowrap}.lang:hover{text-decoration:underline}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Dune Code","slogan":"Beyond Code.","url":"https://dunecode.qa/","image":"https://dunecode.qa/og.png","telephone":"+97455991172","email":"sales@dunecode.qa","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"},"areaServed":"QA","availableLanguage":["en","ar"]}</script>
 </head>
@@ -447,6 +448,7 @@ footer nav a{text-decoration:none}
 <header class="top">
   <a class="wm" href="#top" aria-label="Dune Code home">dune<i>code</i><small>Beyond Code.</small></a>
   <nav><a href="#services" data-s="services">Services</a><a href="#samples" data-s="samples">Sample websites</a><a href="#erp" data-s="erp">ERP demo</a><a href="#plans" data-s="plans">Plans</a><a href="blog/index.html">Blog</a><a href="#contact" data-s="contact">Contact</a></nav>
+  <a class="lang" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
   <a class="pill wa" href="https://wa.me/97455991172?text=Hi%20Dune%20Code%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
   <button class="mnu" id="mnu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   <div class="prog" id="prog"></div>
@@ -791,14 +793,17 @@ const inset=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px
 function fit(){const st=$('#vSt'),a=st.clientHeight-36,ih=Math.max(640,Math.min(844,a/.86)),k=Math.min(1,a/(ih+24));vw.style.setProperty('--ih',ih+'px');vw.style.setProperty('--ps',k);vw.style.setProperty('--pw',414*k+'px');vw.style.setProperty('--phh',(ih+24)*k+'px')}
 function mode(m){vw.classList.toggle('mob',m);if(m)fit();[...$('#vSw').children].forEach(b=>b.classList.toggle('on',(b.dataset.m==='m')===m))}
 $('#vSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m==='m')});addEventListener('resize',()=>{if(innerWidth<=860)mode(false);else if(vw.classList.contains('mob'))fit()});
+let hl=0;/* load the sample without adding browser history, so Back closes the viewer */
+const goF=u=>{try{vf.contentWindow.location.replace(u==='about:blank'?u:new URL(u,location.href).href)}catch(e){vf.src=u}};
+const shutV=()=>{if(history.state&&history.state.dcv&&history.length===hl)history.back();else closeV()};addEventListener('popstate',e=>{if(!(e.state&&e.state.dcv))closeV()});
 function openV(s,phone){$('#vQr').src='img/qr/'+(s.dataset.kind==='erp'?'erp':s.dataset.src.match(/samples\/(\w+)/)[1])+'.svg';from=s.querySelector('.frame');const r=from.getBoundingClientRect();
  const E=s.dataset.kind==='erp';$('#vUrl').textContent=E?'Dune Code ERP · demo':s.dataset.url+' · demo';$('#vWa').textContent=E?'I want this system':'I want a site like this';$('#vWa').href='https://wa.me/97455991172?text='+encodeURIComponent(E?'Hi Dune Code, I tried the ERP demo and I want to talk about my business.':'Hi Dune Code, I saw the '+s.dataset.url+' sample and I want a website like it.');
- vf.src=s.dataset.src;vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');mode(!!phone&&innerWidth>860);void vw.offsetWidth;
+ try{history.pushState({dcv:1},'')}catch(e){}hl=history.length;goF(s.dataset.src);vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');mode(!!phone&&innerWidth>860);void vw.offsetWidth;
  vw.classList.add('anim');vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';setTimeout(()=>{vw.classList.remove('anim');vw.style.clipPath='none';$('#vBack').focus()},R?0:950)}
 function closeV(){if(!vw.classList.contains('show'))return;const r=from.getBoundingClientRect();vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';void vw.offsetWidth;vw.classList.add('anim');vw.style.clipPath=inset(r);
- setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');vf.src='about:blank';from.closest('.sample').focus({preventScroll:true})},R?0:900)}
-$('#vBack').addEventListener('click',closeV);addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
-addEventListener('message',e=>{if(e.data==='dc-close'&&e.source===vf.contentWindow)closeV()});
+ setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');goF('about:blank');from.closest('.sample').focus({preventScroll:true})},R?0:900)}
+$('#vBack').addEventListener('click',shutV);addEventListener('keydown',e=>{if(e.key==='Escape'&&vw.classList.contains('show'))shutV()});
+addEventListener('message',e=>{if(e.data==='dc-close'&&e.source===vf.contentWindow)shutV()});
 /* plans -> quote */
 $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#qPlan').value=a.dataset.plan;const w=$('#qNeed input[value=Website]');w.checked=true}));
 $('#qb').addEventListener('submit',e=>{e.preventDefault();const need=$$('#qNeed input:checked').map(i=>i.value).join(', ')||'Not sure yet';

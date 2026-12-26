@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dune Code · مواقع وأنظمة ERP وذكاء اصطناعي للشركات في قطر</title><link rel="alternate" hreflang="en" href="https://dunecode.qa/ar/"><link rel="alternate" hreflang="ar" href="https://dunecode.qa/ar/ar/"><link rel="alternate" hreflang="x-default" href="https://dunecode.qa/ar/">
+<meta name="description" content="تبني Dune Code المواقع وأنظمة ERP والمساعد الذكي وتدير حسابات التواصل وتحسّن الظهور في جوجل وتطوّر التطبيقات للشركات في قطر، بالعربية والإنجليزية.">
+<link rel="canonical" href="https://dunecode.qa/ar/"><meta property="og:title" content="Dune Code · مواقع وأنظمة ERP وذكاء اصطناعي في قطر"><meta property="og:description" content="جرّب نماذج مواقعنا ونظام ERP يعمل فعلاً."><meta property="og:image" content="https://dunecode.qa/og.png"><meta property="og:url" content="https://dunecode.qa/ar/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0D1422">
+<style>
+:root{--ink:#0D1422;--cyan:#41DDCF;--teal:#14A396;--blue:#536DFE;--grey:#A2B6C8;--slate:#55657A;--line:#E2E8EF;--bg:#F7F9FB;--wa:#0E8148;
+ --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.18,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.h{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.wm{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.05em;text-decoration:none;color:var(--ink)}
+.wm i{font-style:normal;color:var(--teal)}
+.kick{font-size:13px;font-weight:600;color:var(--blue)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ink{background:var(--ink);color:#fff}
+.pill.wa{background:var(--wa);color:#fff}
+.pill.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px)}
+
+/* header */
+header.top{position:fixed;top:0;right:0;left:0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(16px,3.5vw,44px);background:rgba(247,249,251,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(226,232,239,.7)}
+header.top .wm{font-size:25px;line-height:1}
+header.top .wm small{display:block;font:500 9px/1 Inter;letter-spacing:.02em;color:var(--slate);margin-top:2px}
+header nav{display:flex;gap:24px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;color:var(--slate);transition:color .2s}
+header nav a:hover,header nav a.on{color:var(--ink)}
+.prog{position:absolute;right:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(-90deg,var(--cyan),var(--blue));transform-origin:100% 50%;transform:scaleX(0)}
+@media(max-width:880px){header.top .pill{padding:10px 16px;font-size:14px}}
+
+.skip{position:fixed;right:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px}.skip:focus{top:10px}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.08);will-change:transform}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(-90deg,rgba(247,249,251,.97) 0%,rgba(247,249,251,.9) 38%,rgba(247,249,251,.35) 70%,rgba(247,249,251,.15) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(247,249,251,0) 22%)}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;width:100%}
+.hero h1{font-size:clamp(42px,5.8vw,84px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .ln span{transform:none}
+.hero h1 .ln:nth-child(2) span{transition-delay:.08s}.hero h1 .ln:nth-child(3) span{transition-delay:.16s}
+.hero h1 em{font-style:normal;background:linear-gradient(-90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--slate);max-width:520px;margin:24px 0 30px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .fade{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+.ready .hero .fade{opacity:1;transform:none}
+.trust{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.trust div{font-size:13px;color:var(--slate)}
+.trust b{display:block;font-family:"Space Grotesk";font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:26px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35);opacity:0;transform:translateY(40px) scale(.97);transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.ready .glass{opacity:1;transform:none}
+.glass h2{font-size:26px}
+.glass>p{font-size:14px;color:var(--slate);margin:6px 0 16px;line-height:1.5}
+.svc-row{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:none;border:0;border-radius:16px;padding:9px;cursor:pointer;transition:background .35s var(--ease)}
+.svc-row .th{width:46px;height:46px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-items:center}
+.svc-row .th svg{width:22px;height:22px}
+.svc-row b{display:block;font-size:15px;font-weight:600}
+.svc-row small{display:block;font-size:13px;color:var(--slate);margin-top:1px}
+.svc-row .ar{margin-right:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--slate);transition:.35s var(--ease)}
+.svc-row:hover,.svc-row.hl{background:var(--ink);color:#fff}
+.svc-row:hover small,.svc-row.hl small{color:var(--grey)}
+.svc-row:hover .ar,.svc-row.hl .ar{background:var(--cyan);color:var(--ink);transform:translateX(-3px)}
+.glass .foot{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--slate)}
+.mouse{width:18px;height:28px;border:1.6px solid var(--slate);border-radius:10px;position:relative}
+.mouse:after{content:"";position:absolute;right:50%;top:5px;width:3px;height:6px;margin-right:-1.5px;border-radius:2px;background:var(--slate);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@media(max-width:960px){.hero .in{grid-template-columns:1fr}.hero{padding-top:96px}.hero .bg:after{background:linear-gradient(-180deg,rgba(247,249,251,.96) 0%,rgba(247,249,251,.86) 55%,var(--bg) 100%)}}
+
+/* services scroll story */
+.svc{position:relative;height:720vh;overflow:clip}
+.svc .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:68px clamp(18px,4.5vw,56px) 0;max-width:1320px;margin:0 auto}
+.rail{position:absolute;right:clamp(6px,1.4vw,20px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
+.rail button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:.4s var(--ease);padding:0}
+.rail button.on{background:var(--blue);height:30px;border-radius:6px}
+.txts{position:relative;height:calc(100svh - 84px);max-height:640px}
+.txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.txt.on{pointer-events:auto}
+.txt .n{font-family:"Space Grotesk";font-weight:600;font-size:14px;color:var(--slate);display:flex;align-items:center;gap:12px}
+.txt .n:after{content:"";height:1px;width:60px;background:var(--line)}
+.txt h3{font-size:clamp(30px,min(4.4vw,8vh),62px);margin:clamp(6px,1.6vh,16px) 0 clamp(6px,1.8vh,18px)}
+.txt p{font-size:clamp(15px,2.3vh,17px);line-height:1.55;color:var(--slate);max-width:460px}
+.txt ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:clamp(10px,2.6vh,24px) 0 clamp(12px,3vh,28px);max-width:470px}
+.txt li{font-size:14px;font-weight:500;display:flex;gap:9px;align-items:flex-start}
+.txt li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230D1422' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.txt .sl{display:block;overflow:hidden;flex:none;padding-bottom:.14em;margin-bottom:-.14em}
+.txt .sl>*{transform:translateY(110%);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.txt.on .sl>*{transform:none;opacity:1}
+.txt.on .sl:nth-child(2)>*{transition-delay:.06s}.txt.on .sl:nth-child(3)>*{transition-delay:.12s}.txt.on .sl:nth-child(4)>*{transition-delay:.18s}.txt.on .sl:nth-child(5)>*{transition-delay:.24s}
+.txt.out .sl>*{transform:translateY(-110%);opacity:0;transition-duration:.45s}
+.txt .gos{display:flex;gap:22px;flex-wrap:wrap}.txt .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--cyan);padding-bottom:3px;width:max-content}
+
+.stage{position:relative;width:100%;aspect-ratio:16/11;max-height:72vh;justify-self:center}
+.scene{position:absolute;inset:0;border-radius:26px;opacity:0;transform:translateY(60px) scale(.94) rotateX(8deg);filter:blur(6px);transition:opacity .7s var(--ease),transform 1s var(--ease),filter .7s;pointer-events:none;--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.scene.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.scene.gone{transform:translateY(-60px) scale(.94);}
+.ap{opacity:var(--k);transform:translateY(calc((1 - var(--k))*22px));--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.apx{opacity:var(--k);transform:translateX(calc(-1*((1 - var(--k))*-26px)));--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+[style*="--a"]{--k:clamp(0,(var(--t,0) - var(--a,0))*6,1)}
+.m.col{opacity:var(--k)}
+.card{background:#fff;border-radius:22px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35),0 0 0 1px rgba(13,20,34,.05);overflow:hidden}
+
+/* scene 1: website build */
+.br{position:absolute;inset:0 0 6% 12%}
+.br .bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--line);background:#F9FAFC}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#E2E6EC}
+.br .url{margin-right:14px;flex:1;max-width:260px;height:22px;border-radius:99px;background:#EEF1F5;font-size:11px;color:var(--slate);display:flex;align-items:center;padding:0 12px;gap:6px}
+.br .pg{position:absolute;inset:38px 0 0 0;padding:16px 20px;overflow:hidden}
+.mnav{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.mnav b{font-family:"Space Grotesk";letter-spacing:.2em;font-size:13px}
+.mnav span{display:flex;gap:14px;color:var(--slate)}
+.mhero{position:relative;margin-top:14px;height:46%;border-radius:14px;overflow:hidden;clip-path:inset(0 0 0 calc((1 - var(--k))*100%) round 14px);transform:none;opacity:1}
+.mhero img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--k)*.25))}
+.mhero .cap{position:absolute;right:16px;bottom:14px;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:clamp(14px,1.8vw,24px);line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.mprods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mprods div{border-radius:12px;background:#F2F4F7;aspect-ratio:1.25;overflow:hidden;position:relative}
+.mprods img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.mprods em{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-style:normal;font-size:9px;font-weight:600;padding:3px 7px;border-radius:99px}
+.mph{position:absolute;left:0;bottom:0;width:27%;aspect-ratio:9/18.5;border-radius:26px;background:var(--ink);padding:7px;box-shadow:0 30px 60px -20px rgba(13,20,34,.5);transform:translate(calc(-1*((1 - var(--k))*60%)),calc((1 - var(--k))*30px)) rotate(calc(-1*((1 - var(--k))*10deg)));opacity:var(--k)}
+.mph .sc{width:100%;height:100%;border-radius:20px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.mph .sc img{height:44%;object-fit:cover}
+.mph .sc b{font-family:"Space Grotesk";font-size:10px;letter-spacing:.18em;padding:8px 8px 4px}
+.mph .sc span{margin:4px 8px;height:7px;border-radius:4px;background:#EDF0F4}
+.mph .sc .bt{margin:auto 8px 10px;height:22px;border-radius:99px;background:var(--wa)}
+.chipf{position:absolute;right:-4%;top:58%;background:#fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:600;box-shadow:0 20px 40px -20px rgba(13,20,34,.45);display:flex;align-items:center;gap:8px}
+.chipf i{width:22px;height:22px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+
+/* scene 2: ERP */
+.erp{position:absolute;inset:0;display:grid;grid-template-columns:150px 1fr}
+.erp .sb{background:#F6F8FB;border-left:1px solid var(--line);padding:18px 14px;font-size:12px;color:var(--slate)}
+.erp .sb .wm{font-size:16px;display:block;margin-bottom:18px}
+.erp .sb div{padding:7px 9px;border-radius:9px;margin-bottom:3px}
+.erp .sb div.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px -4px rgba(13,20,34,.2)}
+.erp .mn{padding:18px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi small{font-size:10px;color:var(--slate);font-weight:600}
+.kpi b{display:block;font-family:"Space Grotesk";font-size:clamp(14px,1.5vw,20px);margin-top:3px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:10px;color:var(--teal);font-weight:600}
+.bars{border:1px solid var(--line);border-radius:14px;height:110px;padding:12px;display:flex;align-items:flex-end;gap:8px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;height:calc(var(--h)*var(--k)*1%);background:linear-gradient(-180deg,var(--cyan),#2BC3B6);transition:none}
+.bars i:nth-child(even){background:linear-gradient(-180deg,#7D90FF,var(--blue))}
+.rows{font-size:12px;overflow:hidden}
+.rows .r{display:grid;grid-template-columns:.7fr 1.4fr 1fr .9fr;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.rows .r.hd{color:var(--slate);font-size:10px;font-weight:600}
+.st8{justify-self:end;font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E4F7EE;color:#118A4E}
+.st8.p{background:#EBEEFF;color:var(--blue)}
+.stamp{position:absolute;left:6%;bottom:9%;border:3px solid var(--teal);color:var(--teal);font-family:"Space Grotesk";font-weight:700;font-size:20px;padding:6px 16px;border-radius:10px;transform:rotate(calc(-1*(-12deg + (1 - var(--k))*20deg))) scale(calc(2 - var(--k)));opacity:var(--k);background:rgba(255,255,255,.9)}
+
+/* scene 3: AI chat */
+.chat{position:absolute;inset:0 18%;background:#EFEAE2;display:flex;flex-direction:column}
+.chat .ch{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:13px}
+.chat .ch i{width:32px;height:32px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;color:var(--ink);font-style:normal;font-weight:800;font-family:Manrope;font-size:13px}
+.chat .ch small{display:block;color:var(--cyan);font-size:11px}
+.msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.m{max-width:78%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m.u{align-self:flex-end;background:#D7F8C4;border-bottom-left-radius:4px}
+.m.b{align-self:flex-start;background:#fff;border-bottom-right-radius:4px}
+.m.b b{color:var(--teal)}
+.m .tm{display:block;font-size:9px;color:#7B8794;text-align:left;margin-top:3px}
+.m.ty{display:flex;gap:4px;padding:12px}
+.m.ty span{width:6px;height:6px;border-radius:50%;background:#A2B0BE;animation:dots 1s infinite}
+.m.ty span:nth-child(2){animation-delay:.15s}.m.ty span:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chat .ms{display:none}.msgs .m{flex:none}
+.m.col{max-height:calc(var(--k)*120px);padding-top:calc(var(--k)*9px);padding-bottom:calc(var(--k)*9px);overflow:hidden}
+.side{position:absolute;left:0;top:12%;width:22%;display:grid;gap:10px}
+.side div{background:#fff;border-radius:14px;padding:12px;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);font-size:11px;color:var(--slate)}
+.side b{display:block;font-family:"Space Grotesk";font-size:20px;color:var(--ink)}
+.lside{position:absolute;right:0;bottom:14%;width:20%;background:#fff;border-radius:14px;padding:12px;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);font-size:11px;color:var(--slate)}
+.lside b{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+
+/* scene 4: social */
+.soc{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.phn{background:var(--ink);border-radius:34px;padding:8px;box-shadow:0 30px 60px -24px rgba(13,20,34,.5);height:100%;max-width:280px;justify-self:end;width:100%}
+.phn .sc{background:#fff;border-radius:27px;height:100%;overflow:hidden;padding:14px 10px}
+.prof{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--slate)}
+.prof i{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--cyan),var(--blue),var(--cyan));padding:2px;flex:none}
+.prof i:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff url(../img/p15.webp) center/cover;border:2px solid #fff}
+.prof b{display:block;color:var(--ink);font-size:12px}
+.prof .fl{margin-right:auto;text-align:center}
+.prof .fl b{font-family:"Space Grotesk";font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}
+.pgrid div{aspect-ratio:1;border-radius:4px;overflow:hidden;opacity:var(--k);transform:scale(calc(.6 + var(--k)*.4)) rotate(calc(-1*((1 - var(--k))*-8deg)));background:var(--c,#EDF0F4);display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:10px;text-align:center;padding:4px}
+.pgrid img{width:100%;height:100%;object-fit:cover}
+.cal{align-self:center;background:#fff;border-radius:22px;padding:16px;box-shadow:0 40px 80px -40px rgba(13,20,34,.35),0 0 0 1px rgba(13,20,34,.05)}
+.cal h5{font-family:"Space Grotesk";font-size:15px;display:flex;justify-content:space-between}
+.cal h5 small{font-family:Inter;font-weight:500;color:var(--slate);font-size:11px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.days div{border-radius:9px;background:#F4F6F9;aspect-ratio:.8;padding:5px;font-size:9px;color:var(--slate);position:relative}
+.days div i{position:absolute;right:4px;left:4px;bottom:4px;height:calc(var(--k)*40%);border-radius:5px;background:var(--c,var(--cyan));opacity:var(--k)}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stats div{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:10px;color:var(--slate)}
+.stats b{display:block;font-family:"Space Grotesk";font-size:17px;color:var(--ink)}
+
+/* scene 5: SEO */
+.seo{position:absolute;inset:0;padding:22px}
+.sbox{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:14px;box-shadow:0 6px 20px -12px rgba(13,20,34,.3)}
+.sbox svg{width:16px;height:16px;color:var(--slate);flex:none}
+.sbox .cur{width:1.5px;height:16px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.res{position:relative;margin-top:14px;height:calc(100% - 140px)}
+.rs{position:absolute;right:0;left:34%;padding:8px 12px;border-radius:12px;transition:transform .9s var(--ease),background .5s,box-shadow .5s}
+.rs small{font-size:10px;color:var(--slate);display:block}
+.rs b{font-size:13px;color:#1A3FD0;font-weight:600;display:block;margin:2px 0}
+.rs span{display:block;height:6px;border-radius:3px;background:#EEF1F5;width:85%}
+.rs.me{background:#fff;box-shadow:0 20px 40px -20px rgba(13,20,34,.35),0 0 0 2px var(--cyan)}
+.rs.me b{color:var(--ink)}
+.rk{position:absolute;left:0;top:12px;width:31%;border:1px solid var(--line);border-radius:16px;padding:12px}
+.rk small{font-size:10px;color:var(--slate);font-weight:600}
+.rk .big{font-family:"Space Grotesk";font-weight:700;font-size:44px;letter-spacing:-.04em;line-height:1}
+.rk svg{width:100%;height:70px;margin-top:8px;overflow:visible}
+.rk path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:calc(300 - var(--k)*300)}
+.rk .gp{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rk .gp span{font-size:10px;font-weight:600;padding:4px 8px;border-radius:99px;background:#E9FBF8;color:#0F877C}
+
+/* scene 6: app */
+.app{position:absolute;inset:0}
+.aph{position:absolute;right:50%;top:0;bottom:0;transform:translateX(50%);aspect-ratio:9/18.5;background:var(--ink);border-radius:40px;padding:9px;box-shadow:0 40px 80px -30px rgba(13,20,34,.55)}
+.aph .sc{position:relative;height:100%;border-radius:32px;background:#fff;overflow:hidden}
+.scrs{position:absolute;inset:0;display:flex;width:300%;transform:translateX(calc(-1*(var(--s,0)*-33.333%)));transition:transform .9s var(--io)}
+.scr{width:33.333%;height:100%;padding:34px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.scr h6{font-family:"Space Grotesk";font-size:15px}
+.scr .hi{height:36%;border-radius:16px;overflow:hidden}
+.scr .hi img{width:100%;height:100%;object-fit:cover}
+.scr .ln{height:9px;border-radius:5px;background:#EEF1F5}
+.scr .tile{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:10px}
+.scr .tile i{width:30px;height:30px;border-radius:9px;background:var(--c,var(--cyan));flex:none}
+.scr .tile b{display:block;font-size:11px}
+.card4{margin-top:auto;border-radius:16px;padding:14px;background:linear-gradient(-135deg,var(--ink),#1D2B47);color:#fff;font-size:10px}
+.card4 b{display:block;font-family:"Space Grotesk";font-size:22px;margin:4px 0}
+.card4 .pts{height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.card4 .pts i{display:block;height:100%;width:70%;background:var(--cyan)}
+.notif{position:absolute;right:8px;left:8px;top:8px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px;display:flex;gap:9px;font-size:10px;box-shadow:0 10px 30px -10px rgba(13,20,34,.4);transform:translateY(calc((1 - var(--k))*-130%));opacity:var(--k);z-index:2}
+.notif i{width:28px;height:28px;border-radius:8px;background:var(--ink);flex:none;display:grid;place-items:center;color:var(--cyan);font-style:normal;font-family:Manrope;font-weight:800;font-size:11px}
+.notif b{display:block;font-size:11px}
+.badges{position:absolute;right:4%;top:24%;display:grid;gap:10px}
+.badges div,.rbadge{background:#fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:600;box-shadow:0 20px 40px -24px rgba(13,20,34,.4);display:flex;align-items:center;gap:8px}
+.rbadge{position:absolute;left:4%;bottom:20%;flex-direction:column;align-items:flex-start;font-weight:500;color:var(--slate);font-size:11px}
+.rbadge b{font-family:"Space Grotesk";font-size:24px;color:var(--ink)}
+
+@media(max-width:900px){
+ .svc .st{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:8px;padding-top:80px}
+ .stage{aspect-ratio:auto;height:44svh;max-height:none;width:100%}
+ .txts{height:auto;min-height:40svh}
+ .txt{justify-content:flex-start;padding-top:10px}
+ .txt h3{font-size:30px;margin:8px 0 8px}.txt p{font-size:15px}
+ .txt ul{margin:14px 0 16px;gap:7px 12px}.txt li{font-size:13px}
+ .rail{display:none}
+ .erp{grid-template-columns:1fr}.erp .sb{display:none}
+ .kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(n+3){display:none}
+ .chat{inset:0 4%}.side,.lside,.badges,.rbadge{display:none}
+ .soc{grid-template-columns:1fr}.soc .cal{display:none}.phn{justify-self:center;max-width:220px}
+ .rs{left:0}.rk{display:none}
+ .br{inset:0 0 0 8%}.chipf{display:none}
+}
+
+/* process */
+section.proc{padding:120px 0 40px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,4.4vw,60px);max-width:760px}
+.sec-head p{max-width:420px;color:var(--slate);line-height:1.6}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps4:before{content:"";position:absolute;right:0;left:0;top:21px;height:2px;background:var(--line)}
+.steps4 .fill{position:absolute;right:0;top:21px;height:2px;width:100%;background:linear-gradient(-90deg,var(--cyan),var(--blue));transform-origin:100% 50%;transform:scaleX(var(--p,0))}
+.stp{position:relative}
+.stp i{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-family:"Space Grotesk";font-weight:700;transition:.5s var(--ease)}
+.stp.on i{background:var(--ink);border-color:var(--ink);color:var(--cyan)}
+.stp h4{font-family:"Space Grotesk";font-size:20px;margin:18px 0 8px;letter-spacing:-.02em}
+.stp p{font-size:14px;color:var(--slate);line-height:1.6}
+@media(max-width:800px){.steps4{grid-template-columns:1fr 1fr;row-gap:34px}.steps4:before,.steps4 .fill{display:none}}
+
+/* samples */
+section.samples{padding:110px 0 60px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1400px}
+@media(max-width:1000px){.sgrid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+.sample{cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.frame{border-radius:20px;background:#fff;box-shadow:0 50px 90px -50px rgba(13,20,34,.5),0 0 0 1px rgba(13,20,34,.06);overflow:hidden;transition:box-shadow .5s}
+.sample:hover .frame{box-shadow:0 60px 100px -45px rgba(13,20,34,.55),0 0 0 2px var(--cyan)}
+.frame .bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F7F8FA;border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#E0E4EA}
+.frame .url{margin:0 auto;font-size:11.5px;color:var(--slate);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 14px;display:flex;gap:6px;align-items:center}
+.frame .url svg{width:10px;height:10px}
+.frame .demo{font-size:9px;font-weight:700;letter-spacing:.08em;color:#3B50D6;background:#EEF1FF;border-radius:99px;padding:3px 8px}
+.view{position:relative;aspect-ratio:4/3.3;overflow:hidden}
+.reel{position:absolute;right:0;left:0;top:0;height:200%;animation:reel 11s var(--io) infinite;animation-play-state:paused}
+.sample:hover .reel,.sample.play .reel{animation-play-state:running}
+@keyframes reel{0%,38%{transform:translateY(0)}50%,88%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.pane{position:relative;height:50%;overflow:hidden}
+.pane img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pane .sh{position:absolute;inset:0}
+/* clothing preview */
+.cl1{background:#F4F2EE}
+.cl1 .nv{position:absolute;right:0;left:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:9px;color:#6B655C;z-index:2}
+.cl1 .nv b{font-family:Georgia,serif;letter-spacing:.32em;font-size:13px;color:#26262A}
+.cl1 .mods{position:absolute;right:0;left:0;bottom:0;height:68%;display:flex;justify-content:center;align-items:flex-end}
+.cl1 .mods img{height:100%;width:auto;margin:0 -2%}
+.cl1 .t{position:absolute;right:16px;top:36px;font-family:Georgia,serif;font-size:20px;line-height:1.05;color:#26262A;z-index:2}
+.cl2{background:#F4F2EE;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.cl2 .it{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cl2 .it div{flex:1;background-size:cover;background-position:50% 30%}
+.cl2 .it span{font-size:9.5px;padding:6px 8px;display:flex;justify-content:space-between;color:#26262A}
+/* restaurant preview */
+.rs1{background:radial-gradient(60% 70% at 28% 62%,#FFE3BF,#FFF8EF)}.rs1 .t{position:absolute;right:16px;top:44px;color:#1B120B;font:800 21px/1.05 Manrope;letter-spacing:-.04em;z-index:2}.rs1>img{position:absolute;left:2%;bottom:4%;width:66%}
+.rs1 .nv,.re1 .nv{position:absolute;right:0;left:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;font-size:9px;z-index:2}
+.rs1 .nv{color:#1B120B}.rs1 .nv b{font:800 13px Manrope;letter-spacing:-.03em}
+.rs1 .nv em,.re1 .nv em{color:#fff;font-style:normal;background:#D9480F;border-radius:99px;padding:4px 9px;font-weight:600}
+.rs2{background:#FBF7F0;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rs2 .it{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #EADFCF;display:flex;flex-direction:column}
+.rs2 .it div{flex:1;background-size:cover;background-position:center}
+.rs2 .it span{font-size:9.5px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;color:#231A12}
+.rs2 .it span i{font-style:normal;background:#F7F0E4;border-radius:99px;padding:1px 7px;font-weight:700}
+/* real estate preview */
+.re1 .sh{background:linear-gradient(-180deg,rgba(8,18,24,.45),rgba(8,18,24,0) 50%,rgba(8,18,24,.35))}
+.re1 .nv b{letter-spacing:.16em;font-size:10px}
+.re1 .nv em{background:#B8955A}
+.re1 .t{position:absolute;right:16px;top:44px;color:#fff;font-family:Georgia,serif;font-size:24px;line-height:1.05}
+.re1 .sb{position:absolute;right:14px;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px;display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px;font-size:9px;align-items:center}
+.re1 .sb span{background:#EEF1EF;border-radius:8px;padding:6px 8px;color:#66737A}
+.re1 .sb b{background:#1F5C63;color:#fff;border-radius:8px;padding:6px 10px}
+.re2{background:#F5F6F4;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.re2 .it{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #DFE3E1;display:flex;flex-direction:column}
+.re2 .it div{flex:1;background-size:cover;background-position:center}
+.re2 .it span{font-size:9.5px;padding:6px 8px;color:#132028}
+.re2 .it span b{display:block;font-size:11px}
+.sinfo{padding:20px 4px 0}
+.sinfo .ty{font-size:13px;font-weight:600;color:var(--blue)}
+.sinfo h3{font-family:"Space Grotesk";font-size:24px;letter-spacing:-.02em;margin:6px 0 8px}
+.sinfo p{font-size:14px;color:var(--slate);line-height:1.55}
+.sinfo .feats{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.sinfo .feats span{font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px}
+.sinfo .open{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.sinfo .open i{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:.4s var(--ease)}
+.sample:hover .open i{background:var(--cyan);color:var(--ink);transform:translateX(-4px)}
+
+/* phone view in the viewer */
+.vsw{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}.vsw button{border:0;background:none;color:#fff;border-radius:99px;padding:7px 15px;font-weight:600;font-size:14px;cursor:pointer}.vsw .on{background:#fff;color:var(--ink)}
+.vst{flex:1;min-height:0;display:flex;position:relative;background:#E9EEF4}.vtx{display:none}.vph{flex:1;display:flex;min-width:0}
+.vw.mob .vst{justify-content:center;align-items:center;gap:clamp(30px,7vw,110px)}.vw.mob .vtx{display:block;max-width:330px}.vtx h2{font-size:clamp(28px,3vw,42px)}.vtx p{color:var(--slate);line-height:1.6;margin:14px 0 22px}.vqr{display:flex;gap:16px;align-items:center;font-size:14px;line-height:1.5;color:var(--slate)}.vqr img{border-radius:12px;flex:none}
+.vw.mob .vph{flex:none;width:var(--pw);height:var(--phh);position:relative}.vw.mob .vframe{position:absolute;right:0;top:0;flex:none;box-sizing:content-box;width:390px;height:var(--ih);border:12px solid var(--ink);border-radius:52px;transform:scale(var(--ps));transform-origin:100% 0;box-shadow:0 50px 90px -40px rgba(13,20,34,.6);animation:phin .6s var(--ease)}
+@keyframes phin{from{opacity:0;translate:0 40px}}
+@media(max-width:860px){.vsw{display:none}}
+/* phone beside each sample card */
+.sample .mini{position:absolute;left:-10px;top:0;width:25%;z-index:3;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 26px 44px -18px rgba(13,20,34,.6);transition:transform .5s var(--ease);background:var(--ink)}.sample .mini img{width:100%;aspect-ratio:390/800;object-fit:cover;object-position:50% 0;border-radius:14px}.sample:hover .mini{transform:translateY(-8px)}
+.fw{position:relative}.fw .mini{top:auto;bottom:-22px}
+.opens{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.phb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer}.phb:hover{border-color:var(--ink)}@media(max-width:860px){.phb{display:none}.sample .mini{left:8px}}
+/* erp + blog */
+.mnu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;cursor:pointer}.mnu svg{width:20px;height:20px}
+@media(max-width:880px){.mnu{display:grid}header.top .lang{margin-right:auto}header.top{gap:8px}header.top nav{display:flex;flex-direction:column;gap:0;position:absolute;right:0;left:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:18px;box-shadow:0 30px 40px -30px rgba(13,20,34,.4);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s var(--ease)}header.top nav.op{opacity:1;visibility:visible;transform:none}header.top nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}header.top nav a:last-child{border:0}}
+.vbar button,.vbar .pill{white-space:nowrap}
+section.erpx{padding:110px 0 120px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:54px 34px;perspective:1600px}.eg .frame img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:100% 0}.ei{padding:20px 4px 0}.ei h3{font:700 26px/1.1 "Space Grotesk";letter-spacing:-.03em}.ei p{color:var(--slate);line-height:1.55;margin:8px 0 16px;max-width:46ch}
+@media(max-width:760px){.eg{grid-template-columns:1fr;gap:44px}}
+section.blogx{padding:20px 0 30px}.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.bx a{text-decoration:none}.bx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-bottom:16px}.bx b{display:block;font:700 20px/1.2 "Space Grotesk";letter-spacing:-.02em;text-wrap:balance}.bx span{display:block;color:var(--slate);font-size:15px;margin-top:8px}.bx a:hover b{color:var(--blue)}
+@media(max-width:900px){.bx{grid-template-columns:1fr;gap:34px}}
+@media(max-width:1060px){header nav{gap:16px;font-size:14px}}
+
+/* viewer */
+.vw{position:fixed;inset:0;z-index:200;display:none;background:#fff;flex-direction:column}
+.vw.show{display:flex}
+.vw.anim{transition:clip-path .9s var(--io)}
+.vbar{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 clamp(10px,2vw,22px);background:var(--ink);color:#fff}
+.vbar .back{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:99px;padding:9px 12px 9px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.vbar .back svg{width:16px;height:16px}
+.vbar .vurl{flex:1;display:flex;justify-content:center}
+.vbar .vurl span{font-size:13px;color:var(--grey);background:rgba(255,255,255,.08);border-radius:99px;padding:6px 16px}
+.vbar .wm{color:#fff;font-size:18px}
+.vbar .pill{padding:9px 16px;font-size:14px}
+.vframe{flex:1;border:0;width:100%;background:#fff}
+@media(max-width:700px){.vbar .vurl,.vbar .by{display:none}.vbar{justify-content:space-between}}
+
+/* plans */
+section.plans{padding:40px 0 110px}
+.pgrid4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
+@media(max-width:1000px){.pgrid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pgrid4{grid-template-columns:1fr}}
+.plan{padding:28px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.plan:last-child{border-left:0}
+.plan.hot{background:var(--ink);color:#fff}
+.plan .lv{font-size:13px;font-weight:600;color:var(--blue)}
+.plan.hot .lv{color:var(--cyan)}
+.plan h3{font-family:"Space Grotesk";font-size:26px;letter-spacing:-.02em;margin:8px 0 8px}
+.plan>p{font-size:14px;color:var(--slate);line-height:1.5;min-height:63px}
+.plan.hot>p{color:var(--grey)}
+.plan ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px;font-size:14px}
+.plan li{display:flex;gap:9px}
+.plan li:before{content:"✓";color:var(--teal);font-weight:700}
+.plan.hot li:before{color:var(--cyan)}
+.plan .pill{margin-top:auto}
+.plan.hot .pill{background:#fff;color:var(--ink)}
+.note{font-size:14px;color:var(--slate);margin-top:18px}
+
+/* contact */
+section.contact{padding:110px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.cgrid h2{font-size:clamp(36px,4.6vw,62px)}
+.cgrid .lead{color:var(--slate);line-height:1.6;margin:18px 0 28px;max-width:460px;font-size:17px}
+.clist a{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;border-top:1px solid var(--line);text-decoration:none}
+.clist a:last-child{border-bottom:1px solid var(--line)}
+.clist small{display:block;font-size:12px;font-weight:600;color:var(--slate)}
+.clist b{font-family:"Space Grotesk";font-size:22px;letter-spacing:-.01em}
+form.qb{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 40px 80px -50px rgba(13,20,34,.3)}
+form.qb label{display:grid;gap:7px;font-size:13px;font-weight:600}
+form.qb .full{grid-column:1/-1}
+form.qb input,form.qb select,form.qb textarea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:#FBFCFD;font-weight:400;width:100%}
+form.qb textarea{min-height:90px;resize:vertical}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:block!important;cursor:pointer;position:relative}
+.chk input{position:absolute;right:0;top:0;opacity:0;width:1px;height:1px}
+.chk span{display:block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;transition:.25s;background:#fff}
+.chk input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+form.qb .pill{grid-column:1/-1;padding:16px;font-size:16px}
+form.qb small{grid-column:1/-1;font-size:12px;color:var(--slate);text-align:center}
+@media(max-width:560px){form.qb{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#fff;padding:60px 0 34px}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .wm{color:#fff;font-size:30px}
+footer .wm i{color:var(--cyan)}
+footer p{color:var(--grey);margin-top:12px;max-width:380px;line-height:1.6;font-size:14px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap;font-weight:600}
+footer nav a{text-decoration:none}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #1E2A3F;font-size:13px;color:var(--grey)}
+.fab{position:fixed;left:18px;bottom:18px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(19,161,90,.6);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span,.glass,.hero .fade{transform:none;opacity:1}}
+.lang{font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:inherit;text-decoration:none;padding:8px 6px;white-space:nowrap}.lang:hover{text-decoration:underline}
+
+html[lang=ar] *{letter-spacing:0!important}html[lang=ar] .wm{letter-spacing:-.05em!important;direction:ltr;unicode-bidi:isolate}html[lang=ar] .wm *{letter-spacing:inherit!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .h{line-height:1.28!important}
+
+.scrs{transform:translateX(calc(var(--s,0)*33.333%))!important}.prog,.steps4 .fill{transform-origin:100% 50%!important}
+.hero .bg img{object-position:30% 50%;scale:-1 1}.svc-row .ar,.sinfo .open i{font-size:0}.svc-row .ar:after,.sinfo .open i:after{content:"←";font-size:16px}
+.vbar .back svg{transform:scaleX(-1)}.br,.stage .url,.rk svg{direction:ltr}.br .mnav,.br .cap{direction:rtl}.hero h1 .ln{padding-bottom:.18em}.txt .sl{padding-bottom:.3em;margin-bottom:-.3em}
+.clist b,.vurl,.frame .url{direction:ltr;unicode-bidi:isolate}.hero h1{font-size:clamp(38px,5vw,72px)}.txt h3{font-size:clamp(28px,min(3.8vw,7vh),52px)!important}
+.cl1 .t,.re1 .t,.cl1 .nv b{font-family:'Cormorant Garamond',serif!important}.wm small{direction:rtl;letter-spacing:0!important}.m b{unicode-bidi:plaintext}@media(max-width:900px){.prof .fl b{font-size:12px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Dune Code","slogan":"Beyond Code.","url":"https://dunecode.qa/","image":"https://dunecode.qa/og.png","telephone":"+97455991172","email":"sales@dunecode.qa","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"},"areaServed":"QA","availableLanguage":["en","ar"]}</script>
+</head>
+<body>
+<a class="skip" href="#services">انتقل إلى المحتوى</a>
+<header class="top">
+  <a class="wm" href="#top" aria-label="الصفحة الرئيسية">dune<i>code</i><small>أبعد من البرمجة.</small></a>
+  <nav><a href="#services" data-s="services">خدماتنا</a><a href="#samples" data-s="samples">نماذج المواقع</a><a href="#erp" data-s="erp">تجربة نظام ERP</a><a href="#plans" data-s="plans">الباقات</a><a href="blog/index.html">المدونة</a><a href="#contact" data-s="contact">تواصل معنا</a></nav>
+  <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
+  <a class="pill wa" href="https://wa.me/97455991172?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Dune%20Code%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">واتساب</a>
+  <button class="mnu" id="mnu" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="bg"><img id="heroBg" src="../img/p25.webp" alt=""></div>
+  <div class="wrap in">
+    <div>
+      <p class="kick fade">خدمات رقمية للشركات في قطر</p>
+      <h1 class="h" style="margin-top:16px"><span class="ln"><span>نبني الجانب</span></span><span class="ln"><span>الرقمي</span></span><span class="ln"><span><em>لأعمالك.</em></span></span></h1>
+      <p class="lead fade">مواقع إلكترونية وأنظمة ERP ومساعدات ذكاء اصطناعي وإدارة حسابات التواصل وتحسين الظهور في جوجل وتطبيقات، بالعربية والإنجليزية. فريق واحد في الدوحة يبني ويربط ويتابع.</p>
+      <div class="btns fade"><a class="pill ink" href="#services">اكتشف خدماتنا</a><a class="pill line" href="#samples">جرّب موقعاً نموذجياً</a></div>
+      <div class="trust fade"><div><b>6</b>خدمات، فريق واحد</div><div><b>عربي + EN</b>في كل مشروع</div><div><b>الدوحة</b>دعم محلي</div></div>
+    </div>
+    <div class="glass" id="glass">
+      <h2 class="h">عمّ تبحث؟</h2>
+      <p>اختر خدمة ثم مرّر للأسفل، وسترى كيف تعمل كل واحدة في نشاطك.</p>
+      <div id="rows"></div>
+      <div class="foot"><span class="mouse"></span>مرّر لترى كل خدمة وهي تعمل</div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="services" aria-label="خدماتنا">
+  <div class="st">
+    <div class="rail" id="rail"></div>
+    <div class="txts" id="txts"></div>
+    <div class="stage" id="stage">
+
+      <!-- 1 website -->
+      <div class="scene" data-i="0">
+        <div class="card br">
+          <div class="bar"><i></i><i></i><i></i><div class="url">🔒 yourbrand.qa</div></div>
+          <div class="pg">
+            <div class="mnav ap" style="--a:0"><b>علامتك</b><span><em>المتجر</em><em>من نحن</em><em>العربية</em></span></div>
+            <div class="mhero" style="--a:.1;--k:clamp(0,(var(--t,0) - .1)*3.5,1)"><img loading="lazy" src="../img/p02.webp" alt=""><div class="cap ap" style="--a:.32">الموسم الجديد،<br>في المتجر وأونلاين.</div></div>
+            <div class="mprods">
+              <div class="ap" style="--a:.42"><img loading="lazy" src="../img/look1.webp" alt=""><em>420 ر.ق</em></div>
+              <div class="ap" style="--a:.48"><img loading="lazy" src="../img/look2.webp" alt=""><em>890 ر.ق</em></div>
+              <div class="ap" style="--a:.54"><img loading="lazy" src="../img/look4.webp" alt=""><em>760 ر.ق</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="chipf ap" style="--a:.62"><i>✓</i>وصل الطلب على واتساب</div>
+        <div class="mph" style="--k:clamp(0,(var(--t,0) - .68)*4,1)"><div class="sc"><img loading="lazy" src="../img/p02.webp" alt=""><b>علامتك</b><span></span><span style="width:60%"></span><span style="width:75%"></span><i class="bt"></i></div></div>
+      </div>
+
+      <!-- 2 ERP -->
+      <div class="scene" data-i="1">
+        <div class="card erp" style="position:absolute;inset:0">
+          <div class="sb"><span class="wm">dune<i>code</i></span><div class="on">لوحة المتابعة</div><div>المبيعات</div><div>المشتريات</div><div>المخزون</div><div>الحسابات</div><div>الموظفون والرواتب</div><div>الفروع</div></div>
+          <div class="mn">
+            <div class="kpis">
+              <div class="kpi ap" style="--a:0"><small>مبيعات اليوم</small><b data-count="48250" data-suf=" ر.ق">0 ر.ق</b><em>▲ 12% عن أمس</em></div>
+              <div class="kpi ap" style="--a:.05"><small>الطلبات</small><b data-count="126">0</b><em>▲ 9 هذه الساعة</em></div>
+              <div class="kpi ap" style="--a:.1"><small>مخزون منخفض</small><b data-count="9">0</b><em style="color:#D9822B">جاهز لإعادة الطلب</em></div>
+              <div class="kpi ap" style="--a:.15"><small>الحضور</small><b data-count="24">0</b><em>2 في إجازة</em></div>
+            </div>
+            <div class="bars" style="--a:.15;--k:clamp(0,(var(--t,0) - .15)*2.5,1)"><i style="--h:42"></i><i style="--h:58"></i><i style="--h:50"></i><i style="--h:74"></i><i style="--h:62"></i><i style="--h:88"></i><i style="--h:70"></i><i style="--h:94"></i><i style="--h:66"></i><i style="--h:80"></i></div>
+            <div class="rows">
+              <div class="r hd"><span>الفاتورة</span><span>العميل</span><span>المبلغ</span><span style="justify-self:end">الحالة</span></div>
+              <div class="r apx" style="--a:.45"><span>INV-1042</span><span>النور للتجارة</span><span>12,400 ر.ق</span><span class="st8">مدفوعة</span></div>
+              <div class="r apx" style="--a:.52"><span>INV-1041</span><span>مقهى اللؤلؤة</span><span>3,860 ر.ق</span><span class="st8 p">مُرسلة</span></div>
+              <div class="r apx" style="--a:.59"><span>INV-1040</span><span>لوسيل للسيارات</span><span>27,150 ر.ق</span><span class="st8">مدفوعة</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stamp" style="--k:clamp(0,(var(--t,0) - .72)*5,1)">مدفوعة</div>
+      </div>
+
+      <!-- 3 AI -->
+      <div class="scene" data-i="2">
+        <div class="card chat">
+          <div class="ch"><i>dc</i><div>مساعد متجرك<small>متصل · يرد فوراً</small></div></div>
+          <div class="msgs">
+            <div class="m u col" style="--a:.02">مرحباً، هل يتوفر البليزر الرملي مقاس M؟<span class="tm">02:14</span></div>
+            <div class="m b col" style="--a:.16">نعم، <b>بقي 3 قطع مقاس M</b> بسعر 649 ر.ق. هل أحجز لك واحدة؟<span class="tm">02:14</span></div>
+            <div class="m u col" style="--a:.3">نعم. هل يمكنكم التوصيل إلى لوسيل غداً؟<span class="tm">02:15</span></div>
+            <div class="m b col" style="--a:.44">تم. الطلب <b>#1043</b> يصلك غداً بين 4 و7 مساءً. الدفع بالبطاقة أو نقداً عند الاستلام.<span class="tm">02:15</span></div>
+            <div class="m u col" style="--a:.58">شكراً 🙏<span class="tm">02:16</span></div>
+            <div class="m b col" style="--a:.68">العفو! سنرسل لك رسالة عند خروج الطلب للتوصيل.<span class="tm">02:16</span></div>
+          </div>
+        </div>
+        <div class="side"><div class="ap" style="--a:.3"><b data-count="214">0</b>محادثة تجريبية الليلة</div><div class="ap" style="--a:.5"><b>24/7</b>العربية والإنجليزية</div></div>
+        <div class="lside ap" style="--a:.76"><b>تحويل إلى الموظف</b>الأسئلة التي لا يعرف إجابتها تذهب مباشرة إلى فريقك.</div>
+      </div>
+
+      <!-- 4 Social -->
+      <div class="scene" data-i="3">
+        <div class="soc">
+          <div class="phn"><div class="sc">
+            <div class="prof"><i></i><div><b>yourcafe.doha</b>مقهى · مشيرب</div><div class="fl"><b data-count="12480">0</b>متابع</div></div>
+            <div class="pgrid">
+              <div style="--a:.04"><img loading="lazy" src="../img/p15.webp" alt=""></div><div style="--a:.1;--c:#536DFE">قائمة<br>جديدة</div><div style="--a:.16"><img loading="lazy" src="../img/p04.webp" alt=""></div>
+              <div style="--a:.22;--c:#41DDCF;color:#0D1422">مواعيد<br>رمضان</div><div style="--a:.28"><img loading="lazy" src="../img/p06.webp" alt=""></div><div style="--a:.34"><img loading="lazy" src="../img/p11.webp" alt=""></div>
+              <div style="--a:.4"><img loading="lazy" src="../img/p02.webp" alt=""></div><div style="--a:.46;--c:#0D1422">خصم 20%<br>الجمعة</div><div style="--a:.52"><img loading="lazy" src="../img/p05.webp" alt=""></div>
+            </div>
+          </div></div>
+          <div class="cal ap" style="--a:.05">
+            <h5>هذا الأسبوع <small>12 منشوراً مجدولاً</small></h5>
+            <div class="days">
+              <div>الأحد<i style="--a:.12"></i></div><div>الاثنين<i style="--a:.2;--c:#536DFE"></i></div><div>الثلاثاء<i style="--a:.28"></i></div><div>الأربعاء<i style="--a:.36;--c:#536DFE"></i></div><div>الخميس<i style="--a:.44"></i></div><div>الجمعة<i style="--a:.52;--c:#0D1422"></i></div><div>السبت<i style="--a:.6"></i></div>
+            </div>
+            <div class="stats"><div class="ap" style="--a:.6"><b data-count="38" data-suf="k">0</b>وصول</div><div class="ap" style="--a:.66"><b data-count="4.6" data-suf="%" data-dec="1">0</b>تفاعل</div><div class="ap" style="--a:.72"><b data-count="61">0</b>رسائل</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 SEO -->
+      <div class="scene" data-i="4">
+        <div class="card seo">
+          <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="seoQ"></span><span class="cur"></span></div>
+          <div class="res" id="seoRes">
+            <div class="rs" data-r="0"><small>doha-guide.com</small><b>15 مقهى يستحق المشوار</b><span></span></div>
+            <div class="rs" data-r="1"><small>maps.example</small><b>مقاهٍ قرب مشيرب</b><span></span></div>
+            <div class="rs" data-r="2"><small>foodblog.qa</small><b>أين تشرب الدوحة قهوتها</b><span></span></div>
+            <div class="rs" data-r="3"><small>reviews.example</small><b>أفضل قهوة في الدوحة</b><span></span></div>
+            <div class="rs me" data-r="4"><small>yourcafe.qa</small><b>مقهاك · قهوة مختصة في مشيرب</b><span></span></div>
+          </div>
+          <div class="rk ap" style="--a:.05"><small>الترتيب في جوجل</small><div class="big" id="seoRank">#5</div>
+            <svg viewBox="0 0 200 70" style="--k:clamp(0,(var(--t,0) - .2)*1.6,1)"><path d="M0 62 C30 60 40 50 60 48 S100 40 120 30 S170 12 200 6"/></svg>
+            <div class="gp"><span>موقع سريع</span><span>ملف جوجل</span><span>صفحات عربية</span></div></div>
+        </div>
+      </div>
+
+      <!-- 6 App -->
+      <div class="scene" data-i="5">
+        <div class="app">
+          <div class="aph"><div class="sc">
+            <div class="notif" style="--k:clamp(0,(var(--t,0) - .7)*5,1)"><i>dc</i><div><b>طلبك جاهز</b>استلمه من فرع اللؤلؤة</div></div>
+            <div class="scrs" id="appScr">
+              <div class="scr"><h6>مساء الخير يا سارة</h6><div class="hi"><img loading="lazy" src="../img/p04.webp" alt=""></div><div class="tile"><i></i><div><b>اطلب مجدداً</b>سبانش لاتيه وكرواسون</div></div><div class="tile"><i style="--c:#536DFE"></i><div><b>احجز طاولة</b>الليلة، 8 مساءً</div></div><div class="ln" style="width:70%"></div></div>
+              <div class="scr"><h6>القائمة</h6><div class="tile"><i style="--c:#F3D9A8"></i><div><b>سبانش لاتيه</b>26 ر.ق</div></div><div class="tile"><i style="--c:#D7F8C4"></i><div><b>ماتشا</b>24 ر.ق</div></div><div class="tile"><i style="--c:#EBEEFF"></i><div><b>كيكة التمر</b>32 ر.ق</div></div><div class="tile"><i></i><div><b>كرواسون</b>18 ر.ق</div></div><div class="ln"></div></div>
+              <div class="scr"><h6>المكافآت</h6><div class="hi"><img loading="lazy" src="../img/p15.webp" alt=""></div><div class="card4">نقاطك<b>1,240</b><div class="pts"><i></i></div><div style="margin-top:6px">260 نقطة إضافية لمشروب مجاني</div></div></div>
+            </div>
+          </div></div>
+          <div class="badges"><div class="ap" style="--a:.1">آيفون وأندرويد</div><div class="ap" style="--a:.2">مرتبط بنظام ERP</div></div>
+          <div class="rbadge ap" style="--a:.55"><b>ضغطة واحدة</b>لإعادة الطلب</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">من أول رسالة إلى الإطلاق في أربع خطوات.</h2><p>تتحدث مباشرة مع من يبني مشروعك. لا مراكز اتصال ولا تنقّل بين الموظفين.</p></div>
+    <div class="steps4" id="steps4"><div class="fill"></div>
+      <div class="stp"><i>1</i><h4>نتحدث</h4><p>محادثة على واتساب أو زيارة نفهم فيها كيف يعمل نشاطك اليوم.</p></div>
+      <div class="stp"><i>2</i><h4>نصمم</h4><p>ترى نماذج أولية للشاشات وتختار الاتجاه قبل أن نبدأ البناء.</p></div>
+      <div class="stp"><i>3</i><h4>نبني</h4><p>نبني ونربط الدفع وواتساب وبياناتك، ونختبر على هواتف حقيقية.</p></div>
+      <div class="stp"><i>4</i><h4>نطلق ونتابع</h4><p>نطلق المشروع وندرّب فريقك ونبقى معك للتحديثات والدعم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="samples" id="samples">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">نماذج مواقع. افتح واحداً واستخدمه.</h2><p>ثلاثة أنشطة تجريبية بنيناها لنريك ما يمكن أن يفعله موقعك. املأ الحقيبة، ركّب برجرك، ابحث عن منزل. كل شيء يعمل.</p></div>
+    <div class="sgrid">
+
+      <article class="sample rv" data-src="samples/clothing.html" data-url="sahra.qa" tabindex="0" aria-label="افتح نموذج متجر الأزياء">
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>sahra.qa</div><span class="demo">تجريبي</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane cl1"><div class="nv"><span>وصل حديثاً · نساء · رجال</span><b>صحرا</b><span>الحقيبة 0</span></div><div class="t">ست إطلالات.<br>موسم واحد.</div><div class="mods"><img src="../samples/img/look1.webp" alt=""><img src="../samples/img/look4.webp" alt=""><img src="../samples/img/look2.webp" alt=""></div></div>
+            <div class="pane cl2"><div class="it"><div style="background-image:url(../samples/img/look5.webp)"></div><span>بومبر عملي<b>1,480</b></span></div><div class="it"><div style="background-image:url(../samples/img/look6.webp)"></div><span>بدلة فحمية<b>1,740</b></span></div><div class="it"><div style="background-image:url(../samples/img/look3.webp)"></div><span>تريكو العطلة<b>1,190</b></span></div><div class="it"><div style="background-image:url(../samples/img/look4.webp)"></div><span>أمسية المجلس<b>2,200</b></span></div></div>
+          </div></div></div><div class="mini"><img src="../img/ar-m-clothing.webp" alt="نموذج الأزياء على الهاتف" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">الأزياء والتجزئة</div><h3>صحرا</h3><p>متجر أزياء بصف من العارضين ومنصة عرض تتحرك مع التمرير ومتجر على الهاتف يمكنك التسوق منه.</p><div class="feats"><span>تسوّق الإطلالة</span><span>منصة عرض متحركة</span><span>متجر على الهاتف</span></div><div class="opens"><button class="open" tabindex="-1">افتح النموذج <i>→</i></button><button class="phb">شاهده على الهاتف</button></div></div>
+      </article>
+
+      <article class="sample rv" data-src="samples/restaurant.html" data-url="saffronsmoke.qa" tabindex="0" aria-label="افتح نموذج المطعم" style="transition-delay:.1s">
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>saffronsmoke.qa</div><span class="demo">تجريبي</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane rs1"><div class="nv"><b>زعفران ودخان</b><em>طلبك</em></div><div class="t">كل طبقة،<br>في مكانها<br>تماماً.</div><img src="../samples/img/b/final.webp" alt=""></div>
+            <div class="pane rs2"><div class="it"><div style="background-image:url(../samples/img/crispy.webp)"></div><span>دجاج مقرمش <i>+</i></span></div><div class="it"><div style="background-image:url(../samples/img/roll.webp)"></div><span>رول الدجاج <i>+</i></span></div><div class="it"><div style="background-image:url(../samples/img/loaded.webp)"></div><span>بطاطس محمّلة <i>+</i></span></div><div class="it"><div style="background-image:url(../samples/img/chicken.webp)"></div><span>سلة الدجاج <i>+</i></span></div></div>
+          </div></div></div><div class="mini"><img src="../img/ar-m-restaurant.webp" alt="نموذج المطعم على الهاتف" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">المطاعم والمقاهي</div><h3>زعفران ودخان</h3><p>برجر يتركّب أمامك مع التمرير، وأداة لتركيب برجرك بنفسك، وطلب أونلاين وحجز طاولات.</p><div class="feats"><span>برجر متحرك</span><span>ركّب بنفسك</span><span>تتبع الطلب</span></div><div class="opens"><button class="open" tabindex="-1">افتح النموذج <i>→</i></button><button class="phb">شاهده على الهاتف</button></div></div>
+      </article>
+
+      <article class="sample rv" data-src="samples/realestate.html" data-url="pearlkeys.qa" tabindex="0" aria-label="افتح نموذج العقارات" style="transition-delay:.2s">
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>pearlkeys.qa</div><span class="demo">تجريبي</span></div>
+          <div class="view"><div class="reel">
+            <div class="pane re1"><img class="full" src="../samples/img/p08.webp" alt=""><div class="sh"></div><div class="nv"><b>مفاتيح اللؤلؤة</b><em>ابحث عن منزل</em></div><div class="t">اعثر على المنزل<br>الذي تشتاق إليه.</div><div class="sb"><b style="background:#fff;color:#132028">شراء</b><span>اللؤلؤة</span><span>فيلا · 3+</span><b>بحث</b></div></div>
+            <div class="pane re2"><div class="it"><div style="background-image:url(../samples/img/p25.webp)"></div><span><b>2,350,000 ر.ق</b>شقة بإطلالة بحرية</span></div><div class="it"><div style="background-image:url(../samples/img/p24.webp)"></div><span><b>9,800,000 ر.ق</b>بنتهاوس في الأعالي</span></div><div class="it"><div style="background-image:url(../samples/img/p26.webp)"></div><span><b>21,000 ر.ق شهرياً</b>تاون هاوس عائلي</span></div><div class="it"><div style="background-image:url(../samples/img/p11.webp)"></div><span><b>16,500 ر.ق شهرياً</b>سكن فندقي</span></div></div>
+          </div></div></div><div class="mini"><img src="../img/ar-m-realestate.webp" alt="نموذج العقارات على الهاتف" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">العقارات</div><h3>مفاتيح اللؤلؤة</h3><p>بحث مباشر عن العقارات ومعرض صور لكل منزل وحاسبة أقساط وطلبات معاينة.</p><div class="feats"><span>تصفية مباشرة</span><span>معرض صور</span><span>حاسبة أقساط</span></div><div class="opens"><button class="open" tabindex="-1">افتح النموذج <i>→</i></button><button class="phb">شاهده على الهاتف</button></div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="erpx" id="erp"><div class="wrap">
+  <div class="sec-head rv"><h2 class="h">نظام ERP واحد لأربعة أنشطة. جرّبها كلها.</h2><p>بِع منتجاً، أرسل طلباً إلى المطبخ، احجز موعداً مع طبيب أو أنشئ عرض سعر. كل نموذج يعمل فعلاً.</p></div>
+  <div class="eg">
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#retail" data-url="erp.dunecode.qa" tabindex="0" aria-label="افتح نموذج المتاجر ونقاط البيع"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">المتاجر ونقاط البيع</div><span class="demo">تجريبي</span></div><img src="../img/ar-erp-retail.webp" alt="شاشة المتاجر ونقاط البيع في النظام" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>المتاجر ونقاط البيع</h3><p>بِع بلمسة أو بمسح الباركود، واستلم نقداً أو بالبطاقة، واطبع الإيصال. والمخزون يتحدّث تلقائياً.</p></div><div class="opens"><span class="pill ink">افتح نقطة البيع</span><button class="phb">شاهده على الهاتف</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#restaurant" data-url="erp.dunecode.qa" tabindex="0" aria-label="افتح نموذج المطاعم"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">المطاعم</div><span class="demo">تجريبي</span></div><img src="../img/ar-erp-restaurant.webp" alt="شاشة المطاعم في النظام" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>المطاعم</h3><p>مخطط الطاولات وأخذ الطلبات وشاشة المطبخ والحجوزات وتقسيم الفاتورة.</p></div><div class="opens"><span class="pill ink">افتح نظام المطعم</span><button class="phb">شاهده على الهاتف</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#clinic" data-url="erp.dunecode.qa" tabindex="0" aria-label="افتح نموذج المستشفيات والعيادات"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">المستشفيات والعيادات</div><span class="demo">تجريبي</span></div><img src="../img/ar-erp-clinic.webp" alt="شاشة المستشفيات والعيادات في النظام" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>المستشفيات والعيادات</h3><p>الأطباء وجدول المواعيد وقائمة الاستقبال وملفات المرضى والفواتير.</p></div><div class="opens"><span class="pill ink">افتح نظام العيادة</span><button class="phb">شاهده على الهاتف</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#trading" data-url="erp.dunecode.qa" tabindex="0" aria-label="افتح نموذج التجارة والمقاولات"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">التجارة والمقاولات</div><span class="demo">تجريبي</span></div><img src="../img/ar-erp-trading.webp" alt="شاشة التجارة والمقاولات في النظام" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>التجارة والمقاولات</h3><p>عروض أسعار تتحول إلى فواتير، ومدفوعات، وعملاء متأخرون، ومخزون المواد.</p></div><div class="opens"><span class="pill ink">افتح نظام التجارة</span><button class="phb">شاهده على الهاتف</button></div></div></article>
+  </div>
+  </div></section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h">أربعة مستويات للمواقع، وتزداد الحركة مع كل باقة.</h2><p>كل باقة مصممة للهاتف أولاً وبلغتين وهدفها أن تجلب لك العملاء. أخبرنا بما تحتاجه وسنرسل لك سعراً دقيقاً.</p></div>
+    <div class="pgrid4 rv">
+      <div class="plan"><div class="lv">المستوى 1</div><h3>البداية</h3><p>موقع أنيق من صفحة واحدة ليجدك العملاء ويتصلوا بك.</p><ul><li>صفحة واحدة بشعارك وألوانك</li><li>أزرار واتساب والاتصال</li><li>خرائط جوجل ونموذج استفسار</li><li>العربية أو الإنجليزية</li></ul><a class="pill ink" href="#contact" data-plan="البداية">اطلب السعر الدقيق</a></div>
+      <div class="plan"><div class="lv">المستوى 2</div><h3>الأعمال</h3><p>موقع متكامل لشركتك يعرض خدماتك وصورك وعروضك.</p><ul><li>حتى 8 صفحات</li><li>معارض صور وعروض</li><li>حركات مع التمرير</li><li>العربية والإنجليزية</li></ul><a class="pill ink" href="#contact" data-plan="الأعمال">اطلب السعر الدقيق</a></div>
+      <div class="plan hot"><div class="lv">المستوى 3 · اختيارنا للمتاجر</div><h3>متجر إلكتروني</h3><p>بِع أونلاين مع وصول الطلبات إلى واتساب ولوحة متابعة بسيطة.</p><ul><li>منتجات وحقيبة تسوق ودفع</li><li>الطلبات على واتساب ولوحة المتابعة</li><li>حركات وتكبير للمنتجات</li><li>متجر بالعربية والإنجليزية</li></ul><a class="pill" href="#contact" data-plan="متجر إلكتروني">اطلب السعر الدقيق</a></div>
+      <div class="plan"><div class="lv">المستوى 4</div><h3>بريميوم</h3><p>حركة مميزة مثل نماذجنا، مبنية حول علامتك.</p><ul><li>قصص متحركة ومشاهد ثلاثية الأبعاد</li><li>تدوير المنتجات وتجربتها</li><li>تصميم حركة خاص بك</li><li>دعم بأولوية</li></ul><a class="pill ink" href="#contact" data-plan="بريميوم">اطلب السعر الدقيق</a></div>
+    </div>
+    <p class="note rv">أنظمة ERP والمساعد الذكي وإدارة حسابات التواصل وتحسين الظهور والتطبيقات تُسعَّر حسب نشاطك. اسألنا على واتساب.</p>
+  </div>
+</section>
+
+<section class="blogx"><div class="wrap"><div class="sec-head rv"><h2 class="h">من المدونة</h2><a class="pill line" href="blog/index.html">كل المقالات</a></div><div class="bx rv"><a href="blog/business-website-qatar.html"><img src="../img/p02.webp" alt="" loading="lazy"><b>ما الذي يحتاجه موقع شركتك في قطر قبل إطلاقه</b><span>قائمة قصيرة، وما تنساه أغلب المواقع.</span></a><a href="blog/spreadsheets-or-erp.html"><img src="../img/p05.webp" alt="" loading="lazy"><b>إكسل أم ERP: كيف تعرف أن وقت الانتقال قد حان</b><span>ست علامات على أن نشاطك تجاوز إكسل.</span></a><a href="blog/restaurant-pos-guide.html"><img src="../samples/img/loaded.webp" alt="" loading="lazy"><b>من الطاولة إلى المطبخ إلى الفاتورة: كيف تختار نظام مطعمك</b><span>ما الذي تختبره قبل أن تشتري.</span></a></div></div></section>
+
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <p class="kick">اطلب عرض سعر</p>
+      <h2 class="h" style="margin-top:12px">رسالة واحدة تكفي لنبدأ.</h2>
+      <p class="lead">املأ النموذج وسيفتح واتساب وطلبك مكتوب وجاهز. أو تواصل مباشرة مع محمد نيشال من فريق المبيعات.</p>
+      <div class="clist">
+        <a href="https://wa.me/97455991172" target="_blank" rel="noopener"><span><small>واتساب أو اتصال</small><b>+974 5599 1172</b></span><span>←</span></a>
+        <a href="mailto:sales@dunecode.qa"><span><small>البريد الإلكتروني</small><b>sales@dunecode.qa</b></span><span>←</span></a>
+        <a href="https://www.dunecode.qa"><span><small>موقع إلكتروني</small><b>www.dunecode.qa</b></span><span>←</span></a>
+      </div>
+    </div>
+    <form class="qb rv" id="qb">
+      <label class="full">اسمك<input id="qName" placeholder="مثال: أحمد" autocomplete="name"></label>
+      <div class="full" style="display:grid;gap:8px"><span style="font-size:13px;font-weight:600">أحتاج إلى</span>
+        <div class="chk" id="qNeed">
+          <label><input type="checkbox" value="موقع إلكتروني" checked><span>موقع إلكتروني</span></label><label><input type="checkbox" value="نظام ERP"><span>نظام ERP</span></label><label><input type="checkbox" value="مساعد ذكي"><span>مساعد ذكي</span></label><label><input type="checkbox" value="حسابات التواصل"><span>حسابات التواصل</span></label><label><input type="checkbox" value="تحسين الظهور في جوجل"><span>تحسين الظهور في جوجل</span></label><label><input type="checkbox" value="تطبيق جوال"><span>تطبيق جوال</span></label>
+        </div></div>
+      <label>نوع النشاط<select id="qType"><option>أزياء / تجزئة</option><option>مطعم / مقهى</option><option>العقارات</option><option>تجارة / جملة</option><option>خدماتنا</option><option>أخرى</option></select></label>
+      <label>مستوى الموقع<select id="qPlan"><option>لم أقرر بعد</option><option>البداية</option><option>الأعمال</option><option>متجر إلكتروني</option><option>بريميوم</option></select></label>
+      <label class="full">هل من تفاصيل أخرى؟<textarea id="qMsg" placeholder="حدثنا عن نشاطك والموعد المناسب لك"></textarea></label>
+      <button class="pill wa" type="submit">أرسل على واتساب</button>
+      <small>يفتح واتساب على الرقم ‎+974 5599 1172 وطلبك جاهز للإرسال.</small>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid"><div><a class="wm" href="#top">dune<i>code</i></a><p>مواقع وأنظمة ERP وذكاء اصطناعي وإدارة حسابات وتحسين ظهور وتطبيقات للشركات في قطر، بالعربية والإنجليزية.</p></div>
+      <nav><a href="#services">خدماتنا</a><a href="#samples">نماذج المواقع</a><a href="#erp">تجربة نظام ERP</a><a href="#plans">الباقات</a><a href="blog/index.html">المدونة</a><a href="#contact">تواصل معنا</a></nav></div>
+    <div class="fbot"><span>© 2026 Dune Code · أبعد من البرمجة. الدوحة، قطر.</span><span>الأنشطة في النماذج تجريبية. <a href="privacy.html">الخصوصية</a></span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/97455991172" target="_blank" rel="noopener" aria-label="تحدث مع Dune Code على واتساب"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="موقع نموذجي">
+  <div class="vbar"><button class="back" id="vBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>العودة إلى Dune Code</button>
+    <div class="vurl"><span id="vUrl">sahra.qa · demo</span></div>
+    <div class="vsw" id="vSw" role="group" aria-label="حجم الشاشة"><button data-m="d" class="on">حاسوب</button><button data-m="m">جوال</button></div>
+    <span class="by wm" style="font-size:16px">dune<i style="color:var(--cyan)">code</i></span>
+    <a class="pill wa" id="vWa" target="_blank" rel="noopener" href="#">أريد موقعاً مثل هذا</a></div>
+  <div class="vst" id="vSt"><div class="vtx"><h2 class="h">الموقع نفسه على الهاتف.</h2><p>مرّر واضغط داخل الهاتف. كل شيء يعمل كما سيستخدمه عملاؤك.</p><div class="vqr"><img id="vQr" src="../img/qr/ar-clothing.svg" alt="رمز QR لهذا النموذج" width="112" height="112"><span>وجّه كاميرا هاتفك إلى هنا لتفتحه على هاتفك.</span></div></div><div class="vph" id="vPh"><iframe class="vframe" id="vFrame" title="موقع نموذجي" src="about:blank"></iframe></div></div>
+</div>
+
+<script>
+(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const mob=()=>innerWidth<900;
+requestAnimationFrame(()=>document.documentElement.classList.add('ready'));
+
+const S=[
+ {n:'تصميم المواقع',s:'مواقع ومتاجر إلكترونية',c:'#E6FAF7',ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',h:'مواقع تبيع وأنت نائم.',p:'مواقع شركات ومتاجر إلكترونية مصممة للهاتف أولاً، بالعربية والإنجليزية، مع وصول الطلبات والاستفسارات مباشرة إلى واتساب.',l:['العربية والإنجليزية','الطلبات على واتساب','سريع على كل هاتف','دفع إلكتروني'],w:'تصميم موقع',demo:['#samples','جرّب النماذج']},
+ {n:'نظام ERP',s:'مبيعات ومخزون وحسابات وموظفون',c:'#EEF1FF',ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',h:'نشاطك كله على شاشة واحدة.',p:'المبيعات والمشتريات والمخزون والفواتير والحسابات والرواتب لكل فرع، مباشرة على حاسوبك وهاتفك. نجهزه وندرّب فريقك عليه.',l:['مخزون متعدد الفروع','فواتير وعروض أسعار','حسابات وتقارير','موظفون ورواتب'],w:'نظام ERP',demo:['#erp','جرّب النظام الآن']},
+ {n:'المساعد الذكي',s:'ردود واتساب ليلاً ونهاراً',c:'#E6FAF7',ic:'<path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',h:'يرد على عملائك في الثانية فجراً.',p:'مساعد على واتساب وعلى موقعك يعرف منتجاتك وأسعارك ومخزونك، ويستقبل الطلبات، ويحوّل الأسئلة الصعبة إلى موظفيك.',l:['يعرف مخزونك','العربية والإنجليزية','يستقبل الطلبات','يحوّل إلى الموظف'],w:'المساعد الذكي'},
+ {n:'إدارة حسابات التواصل',s:'محتوى ونشر وتقارير',c:'#EEF1FF',ic:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',h:'أسبوع محتواك جاهز ومخطط.',p:'نخطط ونصمم وننشر على إنستغرام وتيك توك وفيسبوك. توافق من هاتفك وتستلم تقريراً واضحاً كل شهر.',l:['خطة محتوى شهرية','تصاميم ونصوص','نشر وردود','تقرير شهري'],w:'إدارة حسابات التواصل'},
+ {n:'الظهور في جوجل',s:'اظهر في بحث الدوحة',c:'#E6FAF7',ic:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',h:'ليجدك من يبحث في الدوحة.',p:'نجعل موقعك سريعاً، ونجهز ملفك التجاري على جوجل، ونكتب صفحات لما يبحث عنه الناس في قطر فعلاً.',l:['ملف جوجل التجاري','كلمات بحث عربية','السرعة والتحسين التقني','تقرير ترتيب شهري'],w:'تحسين الظهور في جوجل'},
+ {n:'تطبيقات الجوال',s:'آيفون وأندرويد',c:'#EEF1FF',ic:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',h:'نشاطك على شاشة هواتفهم.',p:'تطبيقات طلب وحجز وولاء لآيفون وأندرويد، مرتبطة بنظام ERP ليبقى المخزون والطلبات متطابقين.',l:['آيفون وأندرويد','إشعارات فورية','نقاط ولاء','مرتبط بنظام ERP'],w:'تطبيق جوال'}
+];
+/* hero rows */
+const rows=$('#rows');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='svc-row';b.innerHTML=`<span class="th" style="background:${s.c}"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1422" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></span><span><b>${s.n}</b><small>${s.s}</small></span><span class="ar">→</span>`;b.addEventListener('click',()=>goSvc(i));rows.appendChild(b)});
+/* text + rail */
+const txts=$('#txts'),rail=$('#rail');
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='txt';d.innerHTML=`<div class="sl"><div class="n">${String(i+1).padStart(2,'0')} / 06 · ${s.n}</div></div><div class="sl"><h3 class="h">${s.h}</h3></div><div class="sl"><p>${s.p}</p></div><div class="sl"><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="sl"><div class="gos">${s.demo?`<a class="go" href="${s.demo[0]}">${s.demo[1]} ←</a>`:''}<a class="go" href="https://wa.me/97455991172?text=${encodeURIComponent('مرحباً Dune Code، أود الاستفسار عن '+s.w+'.')}" target="_blank" rel="noopener">${s.demo?'اسألنا':'اسأل عن '+s.n} ←</a></div></div>`;txts.appendChild(d);
+ const r=document.createElement('button');r.setAttribute('aria-label',s.n);r.addEventListener('click',()=>goSvc(i));rail.appendChild(r)});
+const svc=$('#services'),scenes=$$('.scene'),tx=$$('.txt'),rb=$$('#rail button'),hrows=$$('.svc-row');
+function goSvc(i){const top=svc.offsetTop,span=svc.offsetHeight-innerHeight;scrollTo({top:top+span*((i+.42)/6),behavior:R?'auto':'smooth'})}
+
+/* counters */
+function counters(sc,t){sc.querySelectorAll('[data-count]').forEach(el=>{const v=+el.dataset.count,dec=+(el.dataset.dec||0),k=clamp(t*1.6);const n=v*(1-Math.pow(1-k,3));el.textContent=(el.dataset.pre||'')+(dec?n.toFixed(dec):Math.round(n).toLocaleString('en-US'))+(el.dataset.suf||'')})}
+/* SEO */
+const seoQ='أفضل قهوة في مشيرب',seoRows=$$('#seoRes .rs');
+function seo(t){$('#seoQ').textContent=seoQ.slice(0,Math.round(clamp(t/.22)*seoQ.length));const rank=4-Math.round(clamp((t-.3)/.45)*4);$('#seoRank').textContent='#'+(rank+1);
+ const gap=mob()?54:58;let o=0;seoRows.forEach(r=>{let pos;if(r.classList.contains('me'))pos=rank;else{const base=+r.dataset.r;pos=base>=rank?base+1:base;if(pos>4)pos=4}r.style.transform=`translateY(${pos*gap}px)`;r.style.opacity=clamp((t-.18-+r.dataset.r*.03)*8)})}
+/* app screens */
+function app(t){$('#appScr').style.setProperty('--s',t<.3?0:t<.55?1:2)}
+
+let p=0,tgt=0,act=-1,last=performance.now();
+function measure(){const r=svc.getBoundingClientRect();tgt=clamp(-r.top/(svc.offsetHeight-innerHeight))}
+addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;p+=(tgt-p)*(R?1:1-Math.pow(.002,dt));
+ const f=p*6,i=Math.min(5,Math.floor(f)),lt=clamp(f-i);
+ if(i!==act){scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('gone',k<i)});tx.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('out',k<i)});rb.forEach((b,k)=>b.classList.toggle('on',k===i));act=i}
+ const sc=scenes[i],local=clamp(lt*1.35);sc.style.setProperty('--t',local.toFixed(4));counters(sc,local);
+ if(i===4)seo(local);if(i===5)app(local);
+ /* header progress + hero */
+ const dh=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${scrollY/dh})`;
+ if(!R){const y=scrollY,H=innerHeight;$('#heroBg').style.transform=`scale(${1.08+y/H*.08}) translateY(${y*.15}px)`;$('#glass').style.translate=`0 ${-y*.12}px`}
+ const rr=svc.getBoundingClientRect(),inSvc=rr.top<innerHeight*.5&&rr.bottom>innerHeight*.5;hrows.forEach((b,k)=>b.classList.toggle('hl',inSvc&&k===i));
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* nav active */
+const secs=['services','samples','erp','plans','contact'].map(id=>document.getElementById(id));
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('header nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>nio.observe(s));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+/* process line */
+const st4=$('#steps4'),stps=$$('.stp');
+addEventListener('scroll',()=>{const r=st4.getBoundingClientRect(),k=clamp((innerHeight*.85-r.top)/(innerHeight*.6));st4.style.setProperty('--p',k);stps.forEach((s,j)=>s.classList.toggle('on',k>=j/3-.01))},{passive:true});
+/* sample previews: play on phones when in view, tilt on desktop */
+/* phone menu */
+const hn=$('header.top nav'),mb=$('#mnu');mb.onclick=()=>mb.setAttribute('aria-expanded',hn.classList.toggle('op'));hn.onclick=()=>{hn.classList.remove('op');mb.setAttribute('aria-expanded',false)};
+const samples=$$('.sample');
+const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting&&matchMedia('(hover:none)').matches)),{threshold:.5});samples.forEach(s=>pio.observe(s));
+samples.forEach(s=>{
+ if(!R)s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform=`rotateY(${x*8}deg) rotateX(${-y*6}deg) translateY(-6px)`});
+ s.addEventListener('pointerleave',()=>s.style.transform='');
+ s.addEventListener('click',e=>openV(s,!!e.target.closest('.phb')));s.addEventListener('keydown',e=>{if(e.target===s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openV(s)}})});
+/* viewer */
+const vw=$('#vw'),vf=$('#vFrame');let from=null;
+const inset=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 20px)`;
+function fit(){const st=$('#vSt'),a=st.clientHeight-36,ih=Math.max(640,Math.min(844,a/.86)),k=Math.min(1,a/(ih+24));vw.style.setProperty('--ih',ih+'px');vw.style.setProperty('--ps',k);vw.style.setProperty('--pw',414*k+'px');vw.style.setProperty('--phh',(ih+24)*k+'px')}
+function mode(m){vw.classList.toggle('mob',m);if(m)fit();[...$('#vSw').children].forEach(b=>b.classList.toggle('on',(b.dataset.m==='m')===m))}
+$('#vSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m==='m')});addEventListener('resize',()=>{if(innerWidth<=860)mode(false);else if(vw.classList.contains('mob'))fit()});
+let hl=0;/* load the sample without adding browser history, so Back closes the viewer */
+const goF=u=>{try{vf.contentWindow.location.replace(u==='about:blank'?u:new URL(u,location.href).href)}catch(e){vf.src=u}};
+const shutV=()=>{if(history.state&&history.state.dcv&&history.length===hl)history.back();else closeV()};addEventListener('popstate',e=>{if(!(e.state&&e.state.dcv))closeV()});
+function openV(s,phone){$('#vQr').src='../img/qr/ar-'+(s.dataset.kind==='erp'?'erp':s.dataset.src.match(/samples\/(\w+)/)[1])+'.svg';from=s.querySelector('.frame');const r=from.getBoundingClientRect();
+ const E=s.dataset.kind==='erp';$('#vUrl').textContent=E?'نظام Dune Code ERP · نموذج':s.dataset.url+' · نموذج';$('#vWa').textContent=E?'أريد هذا النظام':'أريد موقعاً مثل هذا';$('#vWa').href='https://wa.me/97455991172?text='+encodeURIComponent(E?'مرحباً Dune Code، جرّبت نظام ERP وأود التحدث عن نشاطي.':'مرحباً Dune Code، شاهدت نموذج '+s.dataset.url+' وأريد موقعاً مثله.');
+ try{history.pushState({dcv:1},'')}catch(e){}hl=history.length;goF(s.dataset.src);vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');mode(!!phone&&innerWidth>860);void vw.offsetWidth;
+ vw.classList.add('anim');vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';setTimeout(()=>{vw.classList.remove('anim');vw.style.clipPath='none';$('#vBack').focus()},R?0:950)}
+function closeV(){if(!vw.classList.contains('show'))return;const r=from.getBoundingClientRect();vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';void vw.offsetWidth;vw.classList.add('anim');vw.style.clipPath=inset(r);
+ setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');goF('about:blank');from.closest('.sample').focus({preventScroll:true})},R?0:900)}
+$('#vBack').addEventListener('click',shutV);addEventListener('keydown',e=>{if(e.key==='Escape'&&vw.classList.contains('show'))shutV()});
+addEventListener('message',e=>{if(e.data==='dc-close'&&e.source===vf.contentWindow)shutV()});
+/* plans -> quote */
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#qPlan').value=a.dataset.plan;const w=$('#qNeed input[value="موقع إلكتروني"]');w.checked=true}));
+$('#qb').addEventListener('submit',e=>{e.preventDefault();const need=$$('#qNeed input:checked').map(i=>i.value).join('، ')||'لم أقرر بعد';
+ const t=`مرحباً Dune Code، أود الحصول على عرض سعر.\nالاسم: ${$('#qName').value||'-'}\nأحتاج إلى: ${need}\nنوع النشاط: ${$('#qType').value}\nمستوى الموقع: ${$('#qPlan').value}\n${$('#qMsg').value?'التفاصيل: '+$('#qMsg').value:''}`;
+ window.open('https://wa.me/97455991172?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>

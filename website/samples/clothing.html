@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SAHRA · Sample clothing store by Dune Code</title><meta name="robots" content="noindex"><meta name="description" content="Sample clothing store website by Dune Code: model line-up, scroll runway and shop the look.">
+<title>SAHRA · Sample clothing store by Dune Code</title><link rel="alternate" hreflang="en" href="https://dunecode.qa/samples/clothing.html"><link rel="alternate" hreflang="ar" href="https://dunecode.qa/ar/samples/clothing.html"><link rel="alternate" hreflang="x-default" href="https://dunecode.qa/samples/clothing.html"><meta name="robots" content="noindex"><meta name="description" content="Sample clothing store website by Dune Code: model line-up, scroll runway and shop the look.">
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0D1422">
 <style>
 :root{--ink:#0D1422;--cyan:#41DDCF;--teal:#16A396;--blue:#536DFE;--slate:#56657A;--line:#E3E8EE;--bg:#FAFBFC;
@@ -128,6 +128,7 @@ body.locked .draft-tag{display:none}
 .intro h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,4.6vw,72px);line-height:.95;margin:10px 0 10px;color:var(--char)}
 .intro p{color:var(--mute);font-size:14.5px;line-height:1.6}
 @media(max-width:900px){.intro{top:74px;right:18px;max-width:none}.intro h2{font-size:38px;margin:6px 0}.intro p{font-size:13px}}
+@media(min-width:901px){.intro{max-width:720px;top:84px}.intro h2{font-size:clamp(38px,3.8vw,58px);line-height:1.1}.intro h2 br{display:none}.snav nav{margin-inline-start:44px}}
 
 /* line-up */
 .lineup{position:absolute;left:0;right:0;bottom:4vh;height:64vh;z-index:3;will-change:transform,opacity}
@@ -241,7 +242,7 @@ body.locked .draft-tag{display:none}
 .p-look img{height:100%;width:auto}
 .p-look b{display:block;font:500 17px "Cormorant Garamond",serif;color:var(--char);margin-top:7px}
 .p-look small{font-size:10.5px;color:var(--mute);letter-spacing:.06em}
-.phone:not(.live) .p-looks{animation:pl 14s var(--ease) infinite}
+.phone:not(.live) .p-look{animation:pl 14s var(--ease) infinite}
 @keyframes pl{0%,15%{transform:translateX(0)}30%,45%{transform:translateX(-200px)}60%,75%{transform:translateX(-400px)}90%,100%{transform:translateX(0)}}
 .p-rail{margin:14px 16px 0;border-radius:14px;overflow:hidden;height:190px;position:relative;background:#fff}
 .p-rail img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
@@ -289,6 +290,7 @@ body.locked .draft-tag{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 .draft-tag,header.top,.banner,.chooser{display:none!important}
 body{background:var(--st)}
+.lang{font:600 15px Inter,sans-serif;color:inherit;text-decoration:none;padding:8px 4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -331,8 +333,8 @@ body{background:var(--st)}
   <button class="ov-x" id="ovX" aria-label="Close the example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="track" id="track"><div class="stage">
     <div class="site" id="site">
-      <div class="snav"><div class="brand">SAHRA</div><nav><span>New in</span><span>Women</span><span>Men</span><span>Modest</span><span>Stores</span></nav><div class="bag" id="bagD"><svg><use href="#bagI"/></svg><em id="bagDn">0</em></div></div>
-      <div class="intro" id="intro"><div class="k">Desert collection · Doha</div><h2>Six looks.<br>One season.</h2><p>Tap a model to try the look. Keep scrolling to walk the runway.</p></div>
+      <div class="snav"><div class="brand">SAHRA</div><nav><span>New in</span><span>Women</span><span>Men</span><span>Modest</span><span>Stores</span></nav><a class="lang" style="margin-inline-start:auto;margin-inline-end:14px" href="../ar/samples/clothing.html" hreflang="ar" lang="ar">العربية</a><div class="bag" id="bagD"><svg><use href="#bagI"/></svg><em id="bagDn">0</em></div></div>
+      <div class="intro" id="intro"><div class="k">Desert collection · Doha</div><h2>Six looks. <br>One season.</h2><p>Tap a model to try the look. Keep scrolling to walk the runway.</p></div>
       <div class="hint" id="hint"><i></i><span id="hintT">Point at a look</span></div>
       <div class="lineup" id="lineup"><div class="lrow" id="lrow"></div></div>
       <div class="runway" id="runway"><div class="rw-floor" id="rwFloor"></div></div>

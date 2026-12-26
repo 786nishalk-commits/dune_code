@@ -57,7 +57,7 @@ const APP={retail:{n:'Shop',img:'img/headphones.webp',v:[['dash','Dashboard','da
 let A='retail',V='pos',RG=14,TBL=false;
 const FIRST={retail:'pos',restaurant:'tables',clinic:'doctors',trading:'quotes'};
 function shell(){const kn=S.rest.kt.filter(k=>k.st<2).length,low=P.filter(p=>p.s<p.min).length,wq=S.clinic.ap.filter(a=>a.d===0&&a.st==='Checked in').length,b={kitchen:kn,stock:low,queue:wq};
- $('#biz').innerHTML='<p>Choose a business</p>'+Object.entries(APP).map(([k,a])=>`<button data-a="biz" data-v="${k}" class="${k===A?'on':''}"><span><img src="${a.img}" alt=""></span>${a.n}</button>`).join('');
+ $('#biz').innerHTML='<p>Choose a business</p>'+Object.entries(APP).map(([k,a])=>`<button data-a="biz" data-v="${k}" class="${k===A?'on':''}"><span><img src="${a.img}" alt=""></span>${a.n}</button>`).join('')+`<a class="lang" href="../ar/erp/index.html#${A}" lang="ar">العربية</a>`;
  $('#nav').innerHTML=APP[A].v.map(([k,n,i])=>`<button data-a="nav" data-v="${k}" class="${k===V?'on':''}"><svg viewBox="0 0 24 24">${IC[i]}</svg>${n}${b[k]&&A!=='trading'?`<em>${b[k]}</em>`:''}</button>`).join('')}
 function go(){shell();const m=$('#main'),key=A+'.'+V,st=m._k===key?m.scrollTop:0;const pg=m._k===key&&$('.pg')?$('.pg').scrollTop:0;m.className=key==='retail.pos'||(key==='restaurant.tables'&&S.rest.open)?'full':'';m.innerHTML=VW[key]();m._k=key;m.scrollTop=st;if($('.pg'))$('.pg').scrollTop=pg}
 let TO;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(TO);TO=setTimeout(()=>e.classList.remove('on'),1900)}
