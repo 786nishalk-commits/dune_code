@@ -345,6 +345,17 @@ section.samples{padding:110px 0 60px}
 .sinfo .open i{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:.4s var(--ease)}
 .sample:hover .open i{background:var(--cyan);color:var(--ink);transform:translateX(4px)}
 
+/* phone view in the viewer */
+.vsw{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}.vsw button{border:0;background:none;color:#fff;border-radius:99px;padding:7px 15px;font-weight:600;font-size:14px;cursor:pointer}.vsw .on{background:#fff;color:var(--ink)}
+.vst{flex:1;min-height:0;display:flex;position:relative;background:#E9EEF4}.vtx{display:none}.vph{flex:1;display:flex;min-width:0}
+.vw.mob .vst{justify-content:center;align-items:center;gap:clamp(30px,7vw,110px)}.vw.mob .vtx{display:block;max-width:330px}.vtx h2{font-size:clamp(28px,3vw,42px)}.vtx p{color:var(--slate);line-height:1.6;margin:14px 0 22px}.vqr{display:flex;gap:16px;align-items:center;font-size:14px;line-height:1.5;color:var(--slate)}.vqr img{border-radius:12px;flex:none}
+.vw.mob .vph{flex:none;width:var(--pw);height:var(--phh);position:relative}.vw.mob .vframe{position:absolute;left:0;top:0;flex:none;box-sizing:content-box;width:390px;height:var(--ih);border:12px solid var(--ink);border-radius:52px;transform:scale(var(--ps));transform-origin:0 0;box-shadow:0 50px 90px -40px rgba(13,20,34,.6);animation:phin .6s var(--ease)}
+@keyframes phin{from{opacity:0;translate:0 40px}}
+@media(max-width:860px){.vsw{display:none}}
+/* phone beside each sample card */
+.sample .mini{position:absolute;right:-10px;top:0;width:25%;z-index:3;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 26px 44px -18px rgba(13,20,34,.6);transition:transform .5s var(--ease);background:var(--ink)}.sample .mini img{width:100%;aspect-ratio:390/800;object-fit:cover;object-position:50% 0;border-radius:14px}.sample:hover .mini{transform:translateY(-8px)}
+.fw{position:relative}.fw .mini{top:auto;bottom:-22px}
+.opens{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.phb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer}.phb:hover{border-color:var(--ink)}@media(max-width:860px){.phb{display:none}.sample .mini{right:8px}}
 /* erp + blog */
 .mnu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;cursor:pointer}.mnu svg{width:20px;height:20px}
 @media(max-width:880px){.mnu{display:grid}header.top .pill{margin-left:auto}header.top{gap:10px}header.top nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:18px;box-shadow:0 30px 40px -30px rgba(13,20,34,.4);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s var(--ease)}header.top nav.op{opacity:1;visibility:visible;transform:none}header.top nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}header.top nav a:last-child{border:0}}
@@ -601,30 +612,30 @@ footer nav a{text-decoration:none}
     <div class="sgrid">
 
       <article class="sample rv" data-src="samples/clothing.html" data-url="sahra.qa" tabindex="0" aria-label="Open the clothing store sample">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>sahra.qa</div><span class="demo">DEMO</span></div>
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>sahra.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
             <div class="pane cl1"><div class="nv"><span>New in · Women · Men</span><b>SAHRA</b><span>Bag 0</span></div><div class="t">Six looks.<br>One season.</div><div class="mods"><img src="samples/img/look1.jpg" alt=""><img src="samples/img/look4.jpg" alt=""><img src="samples/img/look2.jpg" alt=""></div></div>
             <div class="pane cl2"><div class="it"><div style="background-image:url(samples/img/look5.jpg)"></div><span>Utility Bomber<b>1,480</b></span></div><div class="it"><div style="background-image:url(samples/img/look6.jpg)"></div><span>Charcoal Suiting<b>1,740</b></span></div><div class="it"><div style="background-image:url(samples/img/look3.jpg)"></div><span>Weekend Knit<b>1,190</b></span></div><div class="it"><div style="background-image:url(samples/img/look4.jpg)"></div><span>Majlis Evening<b>2,200</b></span></div></div>
-          </div></div></div>
-        <div class="sinfo"><div class="ty">Clothing and retail</div><h3>SAHRA</h3><p>A fashion store with a model line-up, a scroll runway and a phone store you can shop.</p><div class="feats"><span>Shop the look</span><span>Runway scroll</span><span>Mobile store</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+          </div></div></div><div class="mini"><img src="img/m-clothing.webp" alt="Clothing sample on a phone" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">Clothing and retail</div><h3>SAHRA</h3><p>A fashion store with a model line-up, a scroll runway and a phone store you can shop.</p><div class="feats"><span>Shop the look</span><span>Runway scroll</span><span>Mobile store</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
 
       <article class="sample rv" data-src="samples/restaurant.html" data-url="saffronsmoke.qa" tabindex="0" aria-label="Open the restaurant sample" style="transition-delay:.1s">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>saffronsmoke.qa</div><span class="demo">DEMO</span></div>
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>saffronsmoke.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
             <div class="pane rs1"><div class="nv"><b>Saffron &amp; Smoke</b><em>Your order</em></div><div class="t">Every layer,<br>exactly where<br>it belongs.</div><img src="samples/img/b/final.webp" alt=""></div>
             <div class="pane rs2"><div class="it"><div style="background-image:url(samples/img/crispy.jpg)"></div><span>Crispy chicken <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/roll.jpg)"></div><span>Chicken roll <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/loaded.jpg)"></div><span>Loaded fries <i>+</i></span></div><div class="it"><div style="background-image:url(samples/img/chicken.jpg)"></div><span>Chicken bucket <i>+</i></span></div></div>
-          </div></div></div>
-        <div class="sinfo"><div class="ty">Restaurant and cafe</div><h3>Saffron &amp; Smoke</h3><p>A burger that builds itself as you scroll, a burger builder, online ordering and table booking.</p><div class="feats"><span>Burger animation</span><span>Build your own</span><span>Order tracking</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+          </div></div></div><div class="mini"><img src="img/m-restaurant.webp" alt="Restaurant sample on a phone" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">Restaurant and cafe</div><h3>Saffron &amp; Smoke</h3><p>A burger that builds itself as you scroll, a burger builder, online ordering and table booking.</p><div class="feats"><span>Burger animation</span><span>Build your own</span><span>Order tracking</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
 
       <article class="sample rv" data-src="samples/realestate.html" data-url="pearlkeys.qa" tabindex="0" aria-label="Open the real estate sample" style="transition-delay:.2s">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>pearlkeys.qa</div><span class="demo">DEMO</span></div>
+        <div class="fw"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>pearlkeys.qa</div><span class="demo">DEMO</span></div>
           <div class="view"><div class="reel">
             <div class="pane re1"><img class="full" src="samples/img/p08.jpg" alt=""><div class="sh"></div><div class="nv"><b>PEARL KEYS</b><em>Find a home</em></div><div class="t">Find the home<br>you'll come back to.</div><div class="sb"><b style="background:#fff;color:#132028">Buy</b><span>The Pearl</span><span>Villa · 3+</span><b>Search</b></div></div>
             <div class="pane re2"><div class="it"><div style="background-image:url(samples/img/p25.jpg)"></div><span><b>QAR 2,350,000</b>Sea-view apartment</span></div><div class="it"><div style="background-image:url(samples/img/p24.jpg)"></div><span><b>QAR 9,800,000</b>Sky penthouse</span></div><div class="it"><div style="background-image:url(samples/img/p26.jpg)"></div><span><b>QAR 21,000 / mo</b>Family townhouse</span></div><div class="it"><div style="background-image:url(samples/img/p11.jpg)"></div><span><b>QAR 16,500 / mo</b>Serviced residence</span></div></div>
-          </div></div></div>
-        <div class="sinfo"><div class="ty">Real estate</div><h3>Pearl Keys</h3><p>Live property search, a photo gallery for every home, a payment calculator and viewing requests.</p><div class="feats"><span>Live filters</span><span>Gallery</span><span>Payment calculator</span></div><button class="open" tabindex="-1">Open the live demo <i>→</i></button></div>
+          </div></div></div><div class="mini"><img src="img/m-realestate.webp" alt="Realestate sample on a phone" loading="lazy"></div></div>
+        <div class="sinfo"><div class="ty">Real estate</div><h3>Pearl Keys</h3><p>Live property search, a photo gallery for every home, a payment calculator and viewing requests.</p><div class="feats"><span>Live filters</span><span>Gallery</span><span>Payment calculator</span></div><div class="opens"><button class="open" tabindex="-1">Open the live demo <i>→</i></button><button class="phb">See on a phone</button></div></div>
       </article>
 
     </div>
@@ -692,9 +703,10 @@ footer nav a{text-decoration:none}
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Sample website">
   <div class="vbar"><button class="back" id="vBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back to Dune Code</button>
     <div class="vurl"><span id="vUrl">sahra.qa · demo</span></div>
+    <div class="vsw" id="vSw" role="group" aria-label="Screen size"><button data-m="d" class="on">Desktop</button><button data-m="m">Mobile</button></div>
     <span class="by wm" style="font-size:16px">dune<i style="color:var(--cyan)">code</i></span>
     <a class="pill wa" id="vWa" target="_blank" rel="noopener" href="#">I want a site like this</a></div>
-  <iframe class="vframe" id="vFrame" title="Sample website" src="about:blank"></iframe>
+  <div class="vst" id="vSt"><div class="vtx"><h2 class="h">The same site, on a phone.</h2><p>Scroll and tap inside the phone. Everything works, just as your customers would use it.</p><div class="vqr"><img id="vQr" src="img/qr/clothing.svg" alt="QR code for this demo" width="112" height="112"><span>Point your phone camera here to open it on your own phone.</span></div></div><div class="vph" id="vPh"><iframe class="vframe" id="vFrame" title="Sample website" src="about:blank"></iframe></div></div>
 </div>
 
 <script>
@@ -767,13 +779,16 @@ const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 samples.forEach(s=>{
  if(!R)s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform=`rotateY(${x*8}deg) rotateX(${-y*6}deg) translateY(-6px)`});
  s.addEventListener('pointerleave',()=>s.style.transform='');
- s.addEventListener('click',()=>openV(s));s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openV(s)}})});
+ s.addEventListener('click',e=>openV(s,!!e.target.closest('.phb')));s.addEventListener('keydown',e=>{if(e.target===s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openV(s)}})});
 /* viewer */
 const vw=$('#vw'),vf=$('#vFrame');let from=null;
 const inset=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 20px)`;
-function openV(s){from=s.querySelector('.frame');const r=from.getBoundingClientRect();
+function fit(){const st=$('#vSt'),a=st.clientHeight-36,ih=Math.max(640,Math.min(844,a/.86)),k=Math.min(1,a/(ih+24));vw.style.setProperty('--ih',ih+'px');vw.style.setProperty('--ps',k);vw.style.setProperty('--pw',414*k+'px');vw.style.setProperty('--phh',(ih+24)*k+'px')}
+function mode(m){vw.classList.toggle('mob',m);if(m)fit();[...$('#vSw').children].forEach(b=>b.classList.toggle('on',(b.dataset.m==='m')===m))}
+$('#vSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m==='m')});addEventListener('resize',()=>{if(innerWidth<=860)mode(false);else if(vw.classList.contains('mob'))fit()});
+function openV(s,phone){$('#vQr').src='img/qr/'+(s.dataset.kind==='erp'?'erp':s.dataset.src.match(/samples\/(\w+)/)[1])+'.svg';from=s.querySelector('.frame');const r=from.getBoundingClientRect();
  const E=s.dataset.kind==='erp';$('#vUrl').textContent=E?'Dune Code ERP · demo':s.dataset.url+' · demo';$('#vWa').textContent=E?'I want this system':'I want a site like this';$('#vWa').href='https://wa.me/97455991172?text='+encodeURIComponent(E?'Hi Dune Code, I tried the ERP demo and I want to talk about my business.':'Hi Dune Code, I saw the '+s.dataset.url+' sample and I want a website like it.');
- vf.src=s.dataset.src;vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');void vw.offsetWidth;
+ vf.src=s.dataset.src;vw.classList.remove('anim');vw.style.clipPath=inset(r);vw.classList.add('show');document.body.classList.add('locked');mode(!!phone&&innerWidth>860);void vw.offsetWidth;
  vw.classList.add('anim');vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';setTimeout(()=>{vw.classList.remove('anim');vw.style.clipPath='none';$('#vBack').focus()},R?0:950)}
 function closeV(){if(!vw.classList.contains('show'))return;const r=from.getBoundingClientRect();vw.style.clipPath='inset(0px 0px 0px 0px round 0px)';void vw.offsetWidth;vw.classList.add('anim');vw.style.clipPath=inset(r);
  setTimeout(()=>{vw.classList.remove('show','anim');document.body.classList.remove('locked');vf.src='about:blank';from.closest('.sample').focus({preventScroll:true})},R?0:900)}
