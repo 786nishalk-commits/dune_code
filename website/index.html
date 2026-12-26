@@ -360,12 +360,10 @@ section.samples{padding:110px 0 60px}
 .mnu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;cursor:pointer}.mnu svg{width:20px;height:20px}
 @media(max-width:880px){.mnu{display:grid}header.top .pill{margin-left:auto}header.top{gap:10px}header.top nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:18px;box-shadow:0 30px 40px -30px rgba(13,20,34,.4);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s var(--ease)}header.top nav.op{opacity:1;visibility:visible;transform:none}header.top nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}header.top nav a:last-child{border:0}}
 .vbar button,.vbar .pill{white-space:nowrap}
-section.erpx{padding:110px 0 120px}.ex{display:grid;grid-template-columns:340px 1fr;gap:clamp(20px,4vw,56px);align-items:center}
-.exl button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 2px;cursor:pointer;color:var(--slate);transition:color .3s}.exl button:last-child{border-bottom:1px solid var(--line)}
-.exl b{font:700 24px/1.1 "Space Grotesk";letter-spacing:-.03em;display:block}.exl span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease);font-size:15px;line-height:1.55}.exl span>i{font-style:normal;overflow:hidden}.exl .on{color:var(--ink)}.exl .on span{grid-template-rows:1fr;color:var(--slate)}.exl .on span>i{padding-top:8px}
-.exs{position:relative}.exs .frame img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:0 0;transition:opacity .3s}.exo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);box-shadow:0 20px 40px -14px rgba(13,20,34,.6);white-space:nowrap}.exs:hover .exo{background:var(--teal);transform:translateX(-50%)}
+section.erpx{padding:110px 0 120px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:54px 34px;perspective:1600px}.eg .frame img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:0 0}.ei{padding:20px 4px 0}.ei h3{font:700 26px/1.1 "Space Grotesk";letter-spacing:-.03em}.ei p{color:var(--slate);line-height:1.55;margin:8px 0 16px;max-width:46ch}
+@media(max-width:760px){.eg{grid-template-columns:1fr;gap:44px}}
 section.blogx{padding:20px 0 30px}.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.bx a{text-decoration:none}.bx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-bottom:16px}.bx b{display:block;font:700 20px/1.2 "Space Grotesk";letter-spacing:-.02em;text-wrap:balance}.bx span{display:block;color:var(--slate);font-size:15px;margin-top:8px}.bx a:hover b{color:var(--blue)}
-@media(max-width:900px){.ex{grid-template-columns:1fr}.bx{grid-template-columns:1fr;gap:34px}.exl b{font-size:20px}.exl button{padding:14px 2px}}
+@media(max-width:900px){.bx{grid-template-columns:1fr;gap:34px}}
 @media(max-width:1060px){header nav{gap:16px;font-size:14px}}
 
 /* viewer */
@@ -643,10 +641,18 @@ footer nav a{text-decoration:none}
 </section>
 
 <section class="erpx" id="erp"><div class="wrap">
-  <div class="sec-head rv"><h2 class="h">An ERP you can try right now.</h2><p>Sell something, send an order to the kitchen or book a doctor. It is a working demo, open to everyone.</p></div>
-  <div class="ex rv"><div class="exl" id="exl" role="tablist"></div>
-    <div class="sample exs" id="erpS" data-kind="erp" data-src="erp/index.html#retail" data-url="erp.dunecode.qa" tabindex="0" aria-label="Open the live ERP demo"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">your ERP</div><span class="demo">DEMO</span></div><img id="exi" src="img/erp-retail.webp" alt="Dune Code ERP screen" width="1500" height="900"></div><span class="pill ink exo">Open the live demo</span></div>
-  </div></div></section>
+  <div class="sec-head rv"><h2 class="h">One ERP, four businesses. Try them all.</h2><p>Sell something, send an order to the kitchen, book a doctor or make a quotation. Every demo works.</p></div>
+  <div class="eg">
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#retail" data-url="erp.dunecode.qa" tabindex="0" aria-label="Open the Shop and POS ERP demo"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">Shop and POS</div><span class="demo">DEMO</span></div><img src="img/erp-retail.webp" alt="Shop and POS screen in the Dune Code ERP" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>Shop and POS</h3><p>Tap or scan to sell, take cash or card, print receipts. Stock updates itself.</p></div><div class="opens"><span class="pill ink">Open the shop POS</span><button class="phb">See on a phone</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#restaurant" data-url="erp.dunecode.qa" tabindex="0" aria-label="Open the Restaurant ERP demo"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">Restaurant</div><span class="demo">DEMO</span></div><img src="img/erp-restaurant.webp" alt="Restaurant screen in the Dune Code ERP" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>Restaurant</h3><p>Table plan, order taking, kitchen screen, bookings and split bills.</p></div><div class="opens"><span class="pill ink">Open the restaurant</span><button class="phb">See on a phone</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#clinic" data-url="erp.dunecode.qa" tabindex="0" aria-label="Open the Hospital and clinic ERP demo"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">Hospital and clinic</div><span class="demo">DEMO</span></div><img src="img/erp-clinic.webp" alt="Hospital and clinic screen in the Dune Code ERP" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>Hospital and clinic</h3><p>Doctors, appointment calendar, reception queue, patient files and invoices.</p></div><div class="opens"><span class="pill ink">Open the clinic</span><button class="phb">See on a phone</button></div></div></article>
+    <article class="sample rv" data-kind="erp" data-src="erp/index.html#trading" data-url="erp.dunecode.qa" tabindex="0" aria-label="Open the Trading and contracting ERP demo"><div class="frame"><div class="bar"><i></i><i></i><i></i><div class="url">Trading and contracting</div><span class="demo">DEMO</span></div><img src="img/erp-trading.webp" alt="Trading and contracting screen in the Dune Code ERP" loading="lazy" width="1500" height="900"></div>
+      <div class="ei"><div><h3>Trading and contracting</h3><p>Quotations that become invoices, payments, overdue customers and material stock.</p></div><div class="opens"><span class="pill ink">Open the trading ERP</span><button class="phb">See on a phone</button></div></div></article>
+  </div>
+  </div></section>
 
 <section class="plans" id="plans">
   <div class="wrap">
@@ -770,10 +776,6 @@ addEventListener('scroll',()=>{const r=st4.getBoundingClientRect(),k=clamp((inne
 /* sample previews: play on phones when in view, tilt on desktop */
 /* phone menu */
 const hn=$('header.top nav'),mb=$('#mnu');mb.onclick=()=>mb.setAttribute('aria-expanded',hn.classList.toggle('op'));hn.onclick=()=>{hn.classList.remove('op');mb.setAttribute('aria-expanded',false)};
-/* erp tabs */
-const EX=[['retail','Shop and POS','Scan or tap to sell, take cash or card, print the receipt. Stock goes down by itself and tells you what to reorder.'],['restaurant','Restaurant','Seat guests, take the order at the table, send it to the kitchen screen, split the bill.'],['clinic','Hospital and clinic','Doctors with real free times, a booking calendar, reception queue, patient files and invoices.'],['trading','Trading','Quotations that become invoices in one tap, payments, overdue customers and material stock.']];
-$('#exl').innerHTML=EX.map((e,i)=>`<button role="tab" data-x="${i}" class="${i?'':'on'}" aria-selected="${!i}"><b>${e[1]}</b><span><i>${e[2]}</i></span></button>`).join('');
-$('#exl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=EX[b.dataset.x][0],im=$('#exi');[...$('#exl').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#erpS').dataset.src='erp/index.html#'+k;im.style.opacity=0;const n=new Image();n.onload=n.onerror=()=>setTimeout(()=>{im.src=n.src;im.style.opacity=1},R?0:200);n.src='img/erp-'+k+'.webp'});
 const samples=$$('.sample');
 const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting&&matchMedia('(hover:none)').matches)),{threshold:.5});samples.forEach(s=>pio.observe(s));
 samples.forEach(s=>{
