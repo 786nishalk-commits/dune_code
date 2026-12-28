@@ -4,7 +4,7 @@
 .dcq .hd { background: #0D1422; border-radius: 10px; padding: 22px 24px 18px; color: #FFFFFF; }
 .dcq .hd table { width: 100%; border-collapse: collapse; }
 .dcq .hd td { vertical-align: top; padding: 0; border: none; }
-.dcq .logo svg { height: 30px; width: auto; display: block; }
+.dcq .logo svg { height: 38px; width: auto; display: block; }
 .dcq .tagline { font-family: "DC Grotesk", "Space Grotesk", Helvetica, Arial, sans-serif; font-weight: 600; color: #A2B6C8; font-size: 9pt; letter-spacing: .04em; margin-top: 6px; }
 .dcq .doctitle { text-align: right; }
 .dcq .doctitle .t { font-family: "DC Grotesk", "Space Grotesk", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 22pt; letter-spacing: .08em; color: #FFFFFF; line-height: 1; }
@@ -75,3 +75,33 @@
 .dcq-foot .brand { color: #0D1422; font-weight: 700; }
 .dcq-foot .brand span { color: #16A396; }
 .dcq .incl { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #E6FAF8; color: #0E8A7F; font-weight: 700; font-size: 8.5pt; }
+
+.dcq .glance { width: 100%; border-collapse: separate; border-spacing: 0; background: #F3F7FB; border-radius: 8px; margin-bottom: 16px; }
+.dcq .glance td { padding: 10px 14px; border: none; border-right: 1px solid #E1E8F0; vertical-align: top; }
+.dcq .glance td:last-child { border-right: none; }
+.dcq .glance .gl { font-size: 7.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5B6B80; }
+.dcq .glance .gv { font-family: "DC Grotesk", "Space Grotesk", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 14pt; color: #0D1422; margin-top: 2px; }
+.dcq .glance .gv.cy { color: #0E9E91; }
+.dcq table.mods { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: -2px 0 10px; }
+.dcq table.mods td.mc-td { width: 50%; vertical-align: top; padding: 0 4px; border: none; }
+.dcq table.mods tr { page-break-inside: avoid; }
+.dcq .mc { border: 1px solid #E3E8EF; border-radius: 8px; padding: 9px 11px; page-break-inside: avoid; }
+.dcq .mh b { font-family: "DC Grotesk", "Space Grotesk", Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #0D1422; }
+.dcq .mn { background: #0D1422; color: #41DDCF; font-weight: 700; font-size: 8pt; border-radius: 4px; padding: 1px 5px; margin-right: 3px; }
+.dcq .mb { font-size: 8.6pt; color: #3D4A5C; margin-top: 4px; }
+.dcq .mb ul { margin: 0 0 0 14px; padding: 0; }
+.dcq .mb li { margin: 0 0 1px; }
+/* let long rows split across pages instead of jumping to the next page */
+.dcq table.items tr { page-break-inside: auto !important; break-inside: auto !important; }
+.dcq .glance, .dcq .sum { page-break-inside: avoid; }
+.dcq table.mods tr.mh-row { page-break-after: avoid; break-after: avoid; }
+.dcq table.mods td.mh-td { padding: 0 4px; border: none; }
+/* signature and stamp */
+.dcq .sign .box { height: 176px; }
+.dcq .sign .line { height: 92px; }
+.dcq .seal { width: 100%; border-collapse: collapse; height: 100px; }
+.dcq .seal td { padding: 0; border: none; vertical-align: bottom; height: 100px; }
+.dcq .seal td.st { text-align: right; width: 112px; }
+body .print-format .dcq .sign td img.sigimg { height: 74px !important; width: auto !important; max-width: 150px !important; margin: 0 0 4px 6px; display: block; }
+body .print-format .dcq .sign td img.stampimg { height: 106px !important; width: 106px !important; max-width: none !important; margin: 0; display: inline-block; }
+.dcq .sign .sgl { border-top: 1px solid #A2B6C8; padding-top: 4px; }

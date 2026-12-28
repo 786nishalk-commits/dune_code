@@ -85,3 +85,5 @@ html[lang=ar] *{letter-spacing:0!important}html[lang=ar] .wm{letter-spacing:-.05
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .h{line-height:1.28!important}
 
 .ch svg{direction:ltr}.tip{transform:translate(-50%,-115%)}.num,.kp b,.t span,.pr span,.amt{unicode-bidi:plaintext}.num{text-align:left}.tb b,.rc p{direction:rtl}.side .wm{text-align:right}h1{line-height:1.4!important}.btn{line-height:1.5}
+
+/* brand mark */.side .wm{background:url(../../icon.svg) 8px 0/28px 28px no-repeat;padding:3px 8px 18px 44px;text-align:left;direction:ltr}

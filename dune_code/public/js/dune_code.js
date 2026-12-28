@@ -72,7 +72,7 @@
 
 			this.$el = $(`<aside class="dc-gside">
 				<div class="dc-gpanel">
-					<a class="dc-gbrand" data-route='["${HOME}"]'><b>dune<span>code</span></b><span class="dc-tag">ERP</span></a>
+					<a class="dc-gbrand" data-route='["${HOME}"]'><img src="/assets/dune_code/images/dunecode-favicon.svg" alt="" width="30" height="30"><b>dune<span>code</span></b><span class="dc-tag">ERP</span></a>
 					<a class="dc-gsearch" data-act="search">${ico("search")}<span>${__("Search")}</span><kbd>Ctrl K</kbd></a>
 					<nav class="dc-gnav">${groups}</nav>
 					<div class="dc-gsys"><i></i><span>${__("All systems normal")}</span><small class="dc-gbk"></small></div>

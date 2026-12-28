@@ -62,7 +62,29 @@ EXPENSE_ACCOUNTS = [
 	"Bank Charges & Fees",
 ]
 
+# Filled in on the Company record only where it is still empty
+COMPANY_DETAILS = {
+	"dc_legal_name": "Dune Code for Services W.L.L",
+	"dc_cr_no": "260752",
+	"phone_no": "+974 5599 1172",
+	"email": "sales@dunecode.qa",
+	"website": "https://dunecode.qa",
+}
+
 CUSTOM_FIELDS = {
+	"Company": [
+		dict(fieldname="dc_print_section", label="Dune Code Documents", fieldtype="Section Break",
+			insert_after="registration_details"),
+		dict(fieldname="dc_legal_name", label="Legal Name on Documents", fieldtype="Data", insert_after="dc_print_section"),
+		dict(fieldname="dc_cr_no", label="CR Number", fieldtype="Data", insert_after="dc_legal_name"),
+		dict(fieldname="dc_bank_details", label="Bank Details for Invoices", fieldtype="Small Text",
+			description="Shown on invoices only. Leave empty to hide.", insert_after="dc_cr_no"),
+		dict(fieldname="dc_print_col", fieldtype="Column Break", insert_after="dc_bank_details"),
+		dict(fieldname="dc_use_seal", label="Print Stamp and Signature", fieldtype="Check", default="1",
+			description="Added to submitted documents only, never to drafts.", insert_after="dc_print_col"),
+		dict(fieldname="dc_stamp", label="Company Stamp", fieldtype="Attach Image", insert_after="dc_use_seal"),
+		dict(fieldname="dc_signature", label="Authorised Signature", fieldtype="Attach Image", insert_after="dc_stamp"),
+	],
 	"Lead": [
 		dict(fieldname="dc_service_interest", label="Service Interest", fieldtype="Select",
 			options=SERVICE_LINE_OPTIONS, insert_after="status", in_list_view=1, in_standard_filter=1),
@@ -114,7 +136,7 @@ def after_migrate():
 def setup(branding=False):
 	steps = [
 		create_uoms, create_groups, create_lead_sources, create_sales_stages, create_services,
-		add_custom_fields, create_accounts_and_cost_centers, create_pipeline_board, set_default_print_formats,
+		add_custom_fields, fill_company_details, create_accounts_and_cost_centers, create_pipeline_board, set_default_print_formats,
 	]
 	if branding:
 		steps.append(apply_branding)
@@ -184,6 +206,17 @@ def get_company():
 	return frappe.defaults.get_global_default("company") or frappe.db.get_value("Company", {}, "name")
 
 
+def fill_company_details():
+	company = get_company()
+	if not company:
+		return
+	now = frappe.db.get_value("Company", company, list(COMPANY_DETAILS), as_dict=True) or {}
+	missing = {k: v for k, v in COMPANY_DETAILS.items() if not now.get(k)}
+	if missing:
+		frappe.db.set_value("Company", company, missing)
+		frappe.clear_document_cache("Company", company)
+
+
 def create_accounts_and_cost_centers():
 	company = get_company()
 	if not company:
@@ -235,18 +268,28 @@ def apply_branding():
 		frappe.db.set_single_value("Navbar Settings", "app_logo", logo)
 
 
-DEFAULT_PRINT_FORMATS = {"Quotation": "Dune Code Quotation"}
+DEFAULT_PRINT_FORMATS = {
+	"Quotation": "Dune Code Quotation",
+	"Sales Order": "Dune Code Sales Order",
+	"Sales Invoice": "Dune Code Invoice",
+	"Delivery Note": "Dune Code Delivery Note",
+	"Payment Entry": "Dune Code Receipt",
+}
 
 
 def set_default_print_formats():
 	"""Use the Dune Code print formats by default, unless someone already chose another default."""
-	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 	for doctype, fmt in DEFAULT_PRINT_FORMATS.items():
-		if not frappe.db.exists("Print Format", fmt):
-			continue
 		current = frappe.db.get_value(
 			"Property Setter", {"doc_type": doctype, "property": "default_print_format"}, "value"
 		)
-		if not current:
-			make_property_setter(doctype, None, "default_print_format", fmt, "Data", for_doctype=True,
-				validate_fields_for_doctype=False)
+		if not current or current == f"{doctype} Classic":
+			use_print_format(doctype, fmt)
+
+
+def use_print_format(doctype, fmt):
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	if frappe.db.exists("Print Format", fmt):
+		make_property_setter(doctype, None, "default_print_format", fmt, "Data", for_doctype=True,
+			validate_fields_for_doctype=False)

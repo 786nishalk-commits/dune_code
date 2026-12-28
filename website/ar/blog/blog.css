@@ -13,3 +13,4 @@ article h3{font-size:20px;margin:24px 0 6px;letter-spacing:-.01em}.sb{display:fl
 html[lang=ar] *{letter-spacing:0!important}html[lang=ar] .wm{letter-spacing:-.05em!important;direction:ltr;unicode-bidi:isolate}html[lang=ar] .wm *{letter-spacing:inherit!important}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .h{line-height:1.28!important}
 article p,article li{line-height:1.9}
+/* brand mark */header .wm{background:url(../../icon.svg) 0 50%/36px 36px no-repeat;padding:8px 0 8px 46px}@media(max-width:420px){header .wm{background-size:30px 30px;padding-left:38px;font-size:22px}}

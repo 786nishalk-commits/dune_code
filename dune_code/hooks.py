@@ -31,7 +31,11 @@ add_to_apps_screen = [
 after_install = "dune_code.install.after_install"
 after_migrate = "dune_code.install.after_migrate"
 
+# Stamp and signature for print formats
+jinja = {"methods": ["dune_code.print_utils.dc_seal"]}
+
 doc_events = {
+	"Company": {"on_update": "dune_code.print_utils.keep_seal_private"},
 	"Project": {"validate": "dune_code.events.project_validate"},
 	"Issue": {"validate": "dune_code.events.issue_validate"},
 	"Opportunity": {"validate": "dune_code.events.opportunity_validate"},

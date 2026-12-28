@@ -57,7 +57,13 @@ Run on the server as root.
    ```
 5. Open the ERP, press Ctrl+Shift+R once, and go to `/app/dunecode-home`.
 
-### Updating after code changes
+### Updating the Dune Code app (fast, with backup and rollback)
+```
+curl -fsSL https://raw.githubusercontent.com/786nishalk-commits/dune_code/main/update-erp.sh | bash
+```
+The company stamp and signature are uploaded on the Company record in the ERP. Never add them to this public repository.
+
+### Updating ERPNext itself
 Repeat step 2 (the build), then:
 ```
 docker compose -f pwd.yml up -d

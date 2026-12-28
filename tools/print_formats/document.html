@@ -1,0 +1,214 @@
+{%- set base = frappe.utils.get_url() -%}
+<style>
+@font-face { font-family: "DC Inter"; font-weight: 400; src: url("{{ base }}/assets/dune_code/fonts/inter-latin-400-normal.woff") format("woff"); }
+@font-face { font-family: "DC Inter"; font-weight: 600; src: url("{{ base }}/assets/dune_code/fonts/inter-latin-600-normal.woff") format("woff"); }
+@font-face { font-family: "DC Inter"; font-weight: 700; src: url("{{ base }}/assets/dune_code/fonts/inter-latin-700-normal.woff") format("woff"); }
+@font-face { font-family: "DC Grotesk"; font-weight: 600; src: url("{{ base }}/assets/dune_code/fonts/space-grotesk-latin-600-normal.woff") format("woff"); }
+@font-face { font-family: "DC Grotesk"; font-weight: 700; src: url("{{ base }}/assets/dune_code/fonts/space-grotesk-latin-700-normal.woff") format("woff"); }
+</style>
+{%- set co = frappe.db.get_value("Company", doc.company, ["company_name", "phone_no", "email", "website", "tax_id", "dc_legal_name", "dc_cr_no", "dc_bank_details"], as_dict=1) or {} -%}
+{%- set KIND = "__KIND__" -%}
+{%- set legal = co.dc_legal_name or co.company_name or doc.company -%}
+{%- set seal = dc_seal(doc) -%}
+{%- set client = doc.customer_name or doc.party_name -%}
+{%- set grand = doc.rounded_total if doc.rounded_total else doc.grand_total -%}
+{%- set grand_field = "rounded_total" if doc.rounded_total else "grand_total" -%}
+
+<div class="dcq">
+
+	<div class="hd">
+		<table><tr>
+			<td>
+				<div class="logo">__LOGO__</div>
+				<div class="tagline">Beyond Code.</div>
+			</td>
+			<td class="doctitle">
+				<div class="t">{{ _("__TITLE__") }}</div>
+				<div class="n">{{ doc.name }}</div>
+			</td>
+		</tr></table>
+	</div>
+	<div class="bar"></div>
+
+	<table class="meta"><tr>
+		<td style="width: 38%; padding-right: 10px;">
+			<div class="card">
+				<div class="lbl">{{ _("__FOR__") }}</div>
+				<div class="name">{{ client }}</div>
+				{%- if doc.contact_display and doc.contact_display != client %}<div>{{ _("Attn:") }} {{ doc.contact_display }}</div>{% endif %}
+				{%- if doc.address_display %}<div class="muted">{{ doc.address_display }}</div>{% endif %}
+				{%- if doc.contact_mobile %}<div class="muted">{{ doc.contact_mobile }}</div>{% endif %}
+				{%- if doc.contact_email %}<div class="muted">{{ doc.contact_email }}</div>{% endif %}
+			</div>
+		</td>
+		<td style="width: 34%; padding-right: 10px;">
+			<div class="card">
+				<div class="lbl">{{ _("From") }}</div>
+				<div class="name">{{ legal }}</div>
+				{%- if doc.company_address_display %}<div class="muted">{{ doc.company_address_display }}</div>{% endif %}
+				{%- if co.phone_no %}<div class="muted">{{ co.phone_no }}</div>{% endif %}
+				{%- if co.email %}<div class="muted">{{ co.email }}</div>{% endif %}
+				{%- if co.website %}<div class="muted">{{ co.website }}</div>{% endif %}
+				{%- if co.dc_cr_no %}<div class="muted">{{ _("CR No.") }} {{ co.dc_cr_no }}</div>{% endif %}
+				{%- if co.tax_id %}<div class="muted">{{ _("Tax ID:") }} {{ co.tax_id }}</div>{% endif %}
+			</div>
+		</td>
+		<td style="width: 28%;">
+			<div class="card">
+				<div class="lbl">{{ _("Details") }}</div>
+				<table class="kv">
+					<tr><td class="k">{{ _("Date") }}</td><td class="v">{{ frappe.utils.formatdate(doc.transaction_date or doc.posting_date) }}</td></tr>
+					{%- if doc.po_no %}<tr><td class="k">{{ _("Your PO") }}</td><td class="v">{{ doc.po_no }}</td></tr>{% endif %}
+					{%- if doc.valid_till and KIND == "quotation" %}<tr><td class="k">{{ _("Valid until") }}</td><td class="v">{{ frappe.utils.formatdate(doc.valid_till) }}</td></tr>{% endif %}
+					{% if KIND != "delivery" %}<tr><td class="k">{{ _("Currency") }}</td><td class="v">{{ doc.currency }}</td></tr>{% endif %}
+					{%- if doc.owner %}<tr><td class="k">{{ _("Prepared by") }}</td><td class="v">{{ (frappe.db.get_value("User", {"name": ["!=", "Administrator"], "user_type": "System User", "enabled": 1}, "full_name") if doc.owner == "Administrator" else frappe.db.get_value("User", doc.owner, "full_name")) or doc.owner }}</td></tr>{% endif %}
+				</table>
+			</div>
+		</td>
+	</tr></table>
+
+	{%- if doc.get("dc_subject") %}
+	<div class="subject"><b>{{ _("Subject:") }}</b> {{ doc.dc_subject }}</div>
+	{%- endif %}
+
+{%- set mods = [] -%}{%- set heads = [] -%}{%- set frees = [] -%}
+{%- for row in doc.items -%}
+{%- set d = row.description or "" -%}
+{%- set ns = namespace(intro="") -%}
+{%- for p in d.split("<p><b>") -%}
+{%- set t = p.split("</b></p>", 1) -%}
+{%- if t|length == 2 and (t[0][:1]).isdigit() and ". " in t[0] -%}
+{%- set _x = mods.append({"n": t[0].split(". ", 1)[0], "t": t[0].split(". ", 1)[1], "b": t[1]}) -%}
+{%- elif p|striptags|trim -%}
+{%- set ns.intro = ns.intro ~ ("<p><b>" if not loop.first else "") ~ p -%}
+{%- endif -%}
+{%- endfor -%}
+{%- set _x = heads.append(ns.intro) -%}
+{%- if not row.amount -%}{%- set hl = (ns.intro[6:].split("</b></p>", 1)[0] if ns.intro.startswith("<p><b>") else row.item_name)|striptags -%}{%- set _x = frees.append(hl.replace(" — FREE", "").replace(" - FREE", "")) -%}{%- endif -%}
+{%- endfor -%}
+{%- if KIND in ("quotation", "invoice", "order") %}
+<table class="glance"><tr>
+<td><div class="gl">{{ _("Total") }}</div><div class="gv">{{ doc.get_formatted(grand_field) }}</div></td>
+{%- if KIND == "invoice" %}<td><div class="gl">{{ _("Paid") }}</div><div class="gv">{{ frappe.utils.fmt_money(grand - (doc.outstanding_amount or 0) if doc.docstatus == 1 else 0, currency=doc.currency) }}</div></td>
+<td><div class="gl">{{ _("Balance due") }}</div><div class="gv cy">{{ doc.get_formatted("outstanding_amount") if doc.docstatus == 1 else doc.get_formatted(grand_field) }}</div></td>{% endif %}
+{%- if KIND == "quotation" and mods %}<td><div class="gl">{{ _("Modules included") }}</div><div class="gv">{{ mods|length }}</div></td>{% endif %}
+{%- if doc.valid_till and KIND == "quotation" %}<td><div class="gl">{{ _("Valid until") }}</div><div class="gv">{{ frappe.utils.formatdate(doc.valid_till) }}</div></td>{% endif %}
+{%- if KIND == "invoice" and doc.due_date %}<td><div class="gl">{{ _("Due date") }}</div><div class="gv">{{ frappe.utils.formatdate(doc.due_date) }}</div></td>{% endif %}
+{%- if KIND == "order" and doc.delivery_date %}<td><div class="gl">{{ _("Delivery date") }}</div><div class="gv">{{ frappe.utils.formatdate(doc.delivery_date) }}</div></td>{% endif %}
+{%- if KIND == "quotation" %}{%- for f in frees[:1] %}<td><div class="gl">{{ f }}</div><div class="gv cy">{{ _("FREE") }}</div></td>{% endfor %}{% endif %}
+</tr></table>
+{%- endif %}
+	<table class="items">
+		<thead><tr><th style="width: 5%;">#</th><th>{{ _("Service & Description") }}</th><th class="c" style="width: 11%;">{{ _("Qty") }}</th>{% if KIND != "delivery" %}<th class="r" style="width: 16%;">{{ _("Rate") }}</th><th class="r" style="width: 17%;">{{ _("Amount") }}</th>{% endif %}</tr></thead>
+		<tbody>
+		{%- for row in doc.items %}{%- set ih = heads[loop.index0] %}
+			<tr>
+				<td class="idx">{{ "%02d" % row.idx }}</td>
+				<td>
+				{%- if ih.startswith("<p><b>") %}{%- set hp = ih[6:].split("</b></p>", 1) %}
+					<div class="iname">{{ hp[0] }}</div>{%- if hp|length > 1 and hp[1]|striptags|trim %}<div class="idesc">{{ hp[1] }}</div>{% endif %}
+				{%- else %}
+					<div class="iname">{{ row.item_name }}</div>{%- if ih|striptags|trim and (ih|striptags|trim) != row.item_name %}<div class="idesc">{{ ih }}</div>{% endif %}
+				{%- endif %}
+				</td>
+				<td class="c">{{ row.get_formatted("qty", doc) }} <span class="muted">{{ _(row.uom) }}</span></td>
+				{%- if KIND != "delivery" %}
+				{%- if row.amount %}<td class="r">{{ row.get_formatted("rate", doc) }}</td><td class="r"><b>{{ row.get_formatted("amount", doc) }}</b></td>
+				{%- else %}<td class="r muted">-</td><td class="r"><span class="incl">{{ _("FREE") }}</span></td>{%- endif %}
+				{%- endif %}
+			</tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+
+	{%- if KIND != "delivery" %}
+	<table class="sum"><tr>
+		<td style="width: 55%;" class="words">
+			{%- if doc.in_words %}<div class="lbl">{{ _("Amount in words") }}</div><div><b>{{ doc.in_words }}</b></div>{% endif %}
+		</td>
+		<td style="width: 45%;">
+			<table class="totals">
+				<tr class="sub"><td>{{ _("Subtotal") }}</td><td class="v">{{ doc.get_formatted("total") }}</td></tr>
+				{%- if doc.discount_amount %}
+				<tr class="disc"><td>{{ _("Discount") }}{% if doc.additional_discount_percentage %} ({{ doc.additional_discount_percentage }}%){% endif %}</td><td class="v">- {{ doc.get_formatted("discount_amount") }}</td></tr>
+				{%- endif %}
+				{%- for t in doc.taxes if t.tax_amount %}
+				<tr><td>{{ t.description }}</td><td class="v">{{ t.get_formatted("tax_amount", doc) }}</td></tr>
+				{%- endfor %}
+				{%- if doc.rounding_adjustment %}
+				<tr><td>{{ _("Rounding") }}</td><td class="v">{{ doc.get_formatted("rounding_adjustment") }}</td></tr>
+				{%- endif %}
+				<tr class="grand"><td>{{ _("Total") }}</td><td class="v">{{ doc.get_formatted(grand_field) }}</td></tr>
+			</table>
+		</td>
+	</tr></table>
+
+	{%- endif %}
+
+	{%- if mods and KIND == "quotation" %}
+	<table class="mods">
+		<tr class="mh-row"><td colspan="2" class="mh-td"><div class="sec" style="margin:0;"><h4>{{ _("What's included") }}</h4></div></td></tr>
+	{%- for pair in mods|batch(2) %}
+		<tr>{%- for m in pair %}<td class="mc-td"><div class="mc"><div class="mh"><span class="mn">{{ "%02d" % (m.n|int) }}</span> <b>{{ m.t }}</b></div><div class="mb">{{ m.b }}</div></div></td>{%- endfor %}{% if pair|length == 1 %}<td class="mc-td"></td>{% endif %}</tr>
+	{%- endfor %}
+	</table>
+	{%- endif %}
+
+	{%- if KIND == "invoice" and co.dc_bank_details %}
+	<div class="sec"><h4>{{ _("Payment details") }}</h4><div class="terms" style="white-space: pre-line;">{{ co.dc_bank_details }}</div></div>
+	{%- endif %}
+
+	{%- if KIND != "delivery" and doc.payment_schedule and doc.payment_schedule|length > 1 %}
+	<div class="sec">
+		<h4>{{ _("Payment Schedule") }}</h4>
+		<table class="sched">
+			<tr><th>{{ _("Milestone") }}</th><th>{{ _("Due") }}</th><th class="r">%</th><th class="r">{{ _("Amount") }}</th></tr>
+			{%- for p in doc.payment_schedule %}
+			<tr>
+				<td>{{ p.description or p.payment_term or (_("Payment") ~ " " ~ p.idx) }}</td>
+				<td>{{ frappe.utils.formatdate(p.due_date) }}</td>
+				<td class="r">{{ frappe.utils.flt(p.invoice_portion, 2) }}%</td>
+				<td class="r">{{ p.get_formatted("payment_amount", doc) }}</td>
+			</tr>
+			{%- endfor %}
+		</table>
+	</div>
+	{%- endif %}
+
+	{%- if doc.terms %}
+	<div class="sec">
+		<h4>{{ _("Terms & Conditions") }}</h4>
+		<div class="terms">{{ doc.terms }}</div>
+	</div>
+	{%- endif %}
+
+	<table class="sign"><tr>
+		<td style="width: 49%; padding-right: 2%;">
+			<div class="box">
+				<div class="lbl">{{ _("__SIGN__") }}</div>
+				<div class="line"></div>
+				<div class="small">{{ _("Name, signature & company stamp") }}</div>
+				<div class="small" style="margin-top: 10px;">{{ _("Date:") }} ____________________</div>
+			</div>
+		</td>
+		<td style="width: 49%;">
+			<div class="box">
+				<div class="lbl">{{ _("For") }} {{ legal }}</div>
+				<table class="seal"><tr>
+					<td class="sg">{%- if seal.signature %}<img class="sigimg" src="{{ seal.signature }}" alt="">{% endif %}</td>
+					<td class="st">{%- if seal.stamp %}<img class="stampimg" src="{{ seal.stamp }}" alt="">{% endif %}</td>
+				</tr></table>
+				<div class="small sgl">{{ _("Authorised signature & company stamp") }}</div>
+			</div>
+		</td>
+	</tr></table>
+
+	<div class="thanks"><b>{{ _("__THANKS__") }}</b> {{ _("__THANKS2__") }}</div>
+</div>
+
+<div id="footer-html" class="visible-pdf">
+	<table class="dcq-foot"><tr>
+		<td><span class="brand">dune<span>code</span></span> &nbsp;·&nbsp; {{ legal }}{% if co.dc_cr_no %} &nbsp;·&nbsp; CR {{ co.dc_cr_no }}{% endif %}{% if co.website %} &nbsp;·&nbsp; {{ co.website }}{% endif %}</td>
+		<td style="text-align: right;">{{ doc.name }} &nbsp;·&nbsp; {{ _("Page") }} <span class="page"></span> / <span class="topage"></span></td>
+	</tr></table>
+</div>
