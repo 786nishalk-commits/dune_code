@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "saved_login",
+  "title",
+  "user",
+  "seen_on",
+  "ip"
+ ],
+ "fields": [
+  {
+   "fieldname": "saved_login",
+   "fieldtype": "Data",
+   "label": "Login ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "App or Site",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Seen By",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "seen_on",
+   "fieldtype": "Datetime",
+   "label": "Seen On",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ip",
+   "fieldtype": "Data",
+   "label": "IP Address",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dune Code",
+ "name": "Saved Login View",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Password Keeper",
+   "read": 1
+  }
+ ],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "title",
+ "sort_field": "seen_on",
+ "sort_order": "DESC",
+ "in_create": 1,
+ "description": "Record of who looked at a saved password. It cannot be edited."
+}

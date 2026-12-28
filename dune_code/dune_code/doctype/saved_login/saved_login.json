@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "category",
+  "url",
+  "col_1",
+  "belongs_to",
+  "customer",
+  "importance",
+  "active",
+  "sec_login",
+  "username",
+  "password",
+  "where_kept",
+  "col_2",
+  "two_step",
+  "recovery_contact",
+  "last_changed",
+  "sec_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "App or Site",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "For example Hetzner, Zoho Mail, Instagram"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Domain & Hosting\nServer\nWebsite Admin\nEmail\nSocial Media\nGoogle & Ads\nAI & Design Tools\nSubscriptions\nGovernment Portal\nClient System\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "Login Page",
+   "description": "The full address, starting with https://"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "belongs_to",
+   "fieldtype": "Select",
+   "label": "Belongs To",
+   "options": "Dune Code\nClient",
+   "default": "Dune Code",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Customer",
+   "depends_on": "eval:doc.belongs_to==\"Client\"",
+   "mandatory_depends_on": "eval:doc.belongs_to==\"Client\"",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "importance",
+   "fieldtype": "Select",
+   "label": "Importance",
+   "options": "Critical\nNormal\nLow",
+   "default": "Normal",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Critical: losing it would stop your business, such as domain, server or email"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Still in Use",
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sec_login",
+   "fieldtype": "Section Break",
+   "label": "Login"
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username or Email",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Password",
+   "no_copy": 1,
+   "length": 500,
+   "description": "Saved encrypted. Use the Show password button to see it."
+  },
+  {
+   "fieldname": "where_kept",
+   "fieldtype": "Select",
+   "label": "Password Is Kept In",
+   "options": "This ERP\nBitwarden\nGoogle sign-in\nOther",
+   "default": "This ERP"
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "two_step",
+   "fieldtype": "Select",
+   "label": "Two-step Login",
+   "options": "Not checked\nOn\nOff\nNot offered",
+   "default": "Not checked",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "recovery_contact",
+   "fieldtype": "Data",
+   "label": "Recovery Phone or Email",
+   "description": "Where the site sends codes if you are locked out"
+  },
+  {
+   "fieldname": "last_changed",
+   "fieldtype": "Date",
+   "label": "Password Last Changed",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Do not write passwords, bank PINs or recovery codes here. This box is not encrypted."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dune Code",
+ "name": "Saved Login",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Password Keeper",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "format:LOGIN-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,username,category",
+ "sort_field": "title",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "description": "Logins for apps and sites. Passwords are encrypted and every view is recorded."
+}

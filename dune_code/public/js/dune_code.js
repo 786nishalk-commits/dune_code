@@ -24,6 +24,7 @@
 		report: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
 		search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
 		gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+		lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
 		menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
 		out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 		user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -41,6 +42,7 @@
 			["Tasks", "task", ["List", "Task"], "tasks"],
 			["Support", "support", ["List", "Issue"], "support", null, "r"],
 			["Training", "train", ["List", "Client Training Session"]],
+			["Passwords", "lock", ["List", "Saved Login"], null, null, null, "Password Keeper"],
 		]],
 		["Money", [
 			["Invoices", "inv", ["List", "Sales Invoice"], "invoices"],
@@ -67,7 +69,7 @@
 
 			const name = frappe.session.user_fullname || frappe.session.user;
 			const initials = name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
-			const groups = NAV.map(([g, items]) => `<div class="dc-grp">${__(g)}</div>` + items.map((n) =>
+			const groups = NAV.map(([g, items]) => `<div class="dc-grp">${__(g)}</div>` + items.filter((n) => !n[6] || frappe.user.has_role(n[6])).map((n) =>
 				`<a class="dc-nl" data-route='${JSON.stringify(n[2])}' data-dt="${esc(n[4] || n[2][1] || n[2][0])}">${ico(n[1])}<span>${__(n[0])}</span>${n[3] ? `<em class="${n[5] || ""}" data-count="${n[3]}"></em>` : ""}</a>`).join("")).join("");
 
 			this.$el = $(`<aside class="dc-gside">
