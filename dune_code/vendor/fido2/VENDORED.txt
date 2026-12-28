@@ -1,0 +1,1 @@
+fido2 2.3.0 by Yubico (python-fido2), unchanged; only the server-side files are kept. Licences: COPYING files here.

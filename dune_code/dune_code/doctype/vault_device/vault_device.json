@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "user",
+  "last_used",
+  "site",
+  "sign_count",
+  "credential"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Phone or Computer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_used",
+   "fieldtype": "Datetime",
+   "label": "Last Used",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Data",
+   "label": "ERP Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sign_count",
+   "fieldtype": "Int",
+   "label": "Use Count",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "credential",
+   "fieldtype": "Long Text",
+   "label": "Public Key",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dune Code",
+ "name": "Vault Device",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Password Keeper",
+   "read": 1,
+   "delete": 1,
+   "if_owner": 1
+  }
+ ],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "label",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "in_create": 1,
+ "description": "Phones and computers whose fingerprint or face can open saved passwords. Delete a lost one here."
+}
