@@ -8,3 +8,7 @@
 - Never invent clients, reviews, numbers, prices or promises. Samples and ERP data are demos and must say so.
 - No outside scripts, fonts or pictures (the security policy blocks them).
 - Do not write private business notes in this repository. It is public.
+
+# Social pictures
+- `python3 tools/social/make.py spec.json out.jpg` makes a branded picture (three styles: photo, screen, list; English or Arabic).
+- Only approved pictures go in `social/` (named YYYY-MM-DD-n.jpg). Their public address is https://raw.githubusercontent.com/786nishalk-commits/dune_code/main/social/NAME.jpg
