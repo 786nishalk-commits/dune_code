@@ -3,6 +3,7 @@ python3 tools/social/make.py spec.json out.jpg
 spec: {"style":"photo|screen|list","lang":"en|ar","title":"...","text":"...","image":"samples/img/loaded.webp","items":["..."]}
 "idea" style: one short title and one big visual, no small text. {"style":"idea","title":"...","scene":"chat|files|compare|notice|facts","tone":"ink|light|cyan", ...}
   chat: "time", "ask", "answer" | files: "items" | compare: "left":["12","label"], "right":["9","label"] | notice: "from","line","buttons":[2] | facts: "head","items","mark":"no|yes"
+"full" style (preferred): a real photo fills the whole picture with one short line on it. {"style":"full","title":"Line one.\nLine two.","image":"...","tone":"dark|light","pos":"top|bottom","focus":"50% 50%","zoom":1,"down":0,"size":118}  (down moves the photo lower to clear the title)
 image is a path inside website/. Needs playwright with chromium."""
 import sys, json, html, asyncio
 from pathlib import Path
@@ -27,7 +28,17 @@ def idea(s):
 .fc{{background:{card};border-radius:48px;padding:44px 54px 26px;box-shadow:0 40px 90px -40px rgba(13,20,34,.4)}}.fc h2{{font-size:38px;font-weight:500;color:{mute};padding-bottom:22px}}.fc>div{{display:flex;justify-content:space-between;align-items:center;font-size:54px;font-weight:600;padding:30px 0;border-top:2px solid {"#2C3A55" if s.get("tone")=="ink" else "#E2E8EF"}}}.fc u{{text-decoration:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff;background:#D9444B}}.fc u.yes{{background:#14A396}}
 footer{{position:absolute;inset:auto 80px 62px;display:flex;align-items:center;justify-content:space-between;direction:ltr}}.wm{{display:flex;align-items:center;font:800 44px/1 Manrope;letter-spacing:-.05em}}.wm img{{width:62px;height:62px;margin-right:16px;border-radius:14px}}.ct{{font-size:32px;font-weight:600}}
 </style><body><div class="tx"><h1>{e(s["title"])}</h1></div><div class="vs">{v}</div><footer><div class="wm"><img src="{(W/"icon.svg").as_uri()}">dunecode</div><div class="ct">dunecode.qa</div></footer></body></html>'''
+def full(s):
+    e = html.escape; ar = s.get("lang") == "ar"; dark = s.get("tone", "dark") == "dark"; top = s.get("pos", "top") == "top"; c = "13,20,34" if dark else "255,255,255"
+    return f'''<!DOCTYPE html><html lang="{"ar" if ar else "en"}" dir="{"rtl" if ar else "ltr"}"><meta charset="utf-8"><link rel="stylesheet" href="{(W/"fonts/fonts.css").as_uri()}"><style>
+*{{box-sizing:border-box;margin:0}}html,body{{width:1080px;height:1350px;overflow:hidden}}body{{position:relative;font-family:Inter;color:{"#fff" if dark else "#0D1422"};background:{"#0D1422" if dark else "#F3F4F4"}}}
+.im{{position:absolute;inset:0;background:url({(W/s["image"]).as_uri()}) {s.get("focus","50% 50%")}/cover;transform:translateY({s.get("down",0)}px) scale({s.get("zoom",1)});{"-webkit-mask-image:linear-gradient(180deg,transparent,#000 150px);" if s.get("down") else ""}}}
+.sh{{position:absolute;inset:0;background:linear-gradient({"180deg" if top else "0deg"},rgba({c},.78),rgba({c},.45) 24%,rgba({c},0) 48%),linear-gradient(0deg,rgba({c},.8),rgba({c},0) 17%)}}
+.tx{{position:absolute;inset:{"84px 76px auto" if top else "auto 76px 200px"}}}h1{{font:700 {s.get("size",118)}px/{1.25 if ar else 1.02} "Space Grotesk";letter-spacing:{0 if ar else "-.045em"};white-space:pre-line}}
+footer{{position:absolute;inset:auto 76px 60px;display:flex;align-items:center;justify-content:space-between;direction:ltr}}.wm{{display:flex;align-items:center;font:800 44px/1 Manrope;letter-spacing:-.05em}}.wm img{{width:60px;height:60px;margin-right:16px;border-radius:14px}}.ct{{font-size:32px;font-weight:600}}
+</style><body><div class="im"></div><div class="sh"></div><div class="tx"><h1>{e(s["title"])}</h1></div><footer><div class="wm"><img src="{(W/"icon.svg").as_uri()}">dunecode</div><div class="ct">dunecode.qa</div></footer></body></html>'''
 def page(s):
+    if s["style"] == "full": return full(s)
     if s["style"] == "idea": return idea(s)
     e = html.escape; ar = s.get("lang") == "ar"; st = s["style"]; dark = st == "list"
     img = (W / s["image"]).as_uri() if s.get("image") else ""
