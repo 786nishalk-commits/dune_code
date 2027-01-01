@@ -22,7 +22,7 @@ for f in pages:
     for x in re.findall(r'ld\+json">(.*?)</script>', s, re.S):
         try: json.loads(x)
         except ValueError: E("structured data is not valid")
-    if n == "404.html" or "samples/" in n: continue
+    if n == "404.html" or "samples/" in n or n.startswith("google"): continue  # google*.html proves ownership, never delete it
     t = re.search("<title>(.*?)</title>", s); d = re.search('name="description" content="(.*?)"', s)
     if not t: E("no title")
     else:
