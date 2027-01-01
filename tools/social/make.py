@@ -4,6 +4,8 @@ spec: {"style":"photo|screen|list","lang":"en|ar","title":"...","text":"...","im
 "idea" style: one short title and one big visual, no small text. {"style":"idea","title":"...","scene":"chat|files|compare|notice|facts","tone":"ink|light|cyan", ...}
   chat: "time", "ask", "answer" | files: "items" | compare: "left":["12","label"], "right":["9","label"] | notice: "from","line","buttons":[2] | facts: "head","items","mark":"no|yes"
 "full" style (preferred): a real photo fills the whole picture with one short line on it. {"style":"full","title":"Line one.\nLine two.","image":"...","tone":"dark|light","pos":"top|bottom","focus":"50% 50%","zoom":1,"down":0,"size":118}  (down moves the photo lower to clear the title)
+"hero" style (draft, not approved by the owner yet): a studio scene with a clear service message above it. {"style":"hero","label":"ERP software, Qatar","title":"Line one\nline two.","text":"One short line.","image":"../tools/social/scenes/laptop.jpg","tone":"dark|light"}
+  tone is the background: dark = white words.
 image is a path inside website/. Needs playwright with chromium."""
 import sys, json, html, asyncio
 from pathlib import Path
@@ -37,7 +39,15 @@ def full(s):
 .tx{{position:absolute;inset:{"84px 76px auto" if top else "auto 76px 200px"}}}h1{{font:700 {s.get("size",118)}px/{1.25 if ar else 1.02} "Space Grotesk";letter-spacing:{0 if ar else "-.045em"};white-space:pre-line}}
 footer{{position:absolute;inset:auto 76px 60px;display:flex;align-items:center;justify-content:space-between;direction:ltr}}.wm{{display:flex;align-items:center;font:800 44px/1 Manrope;letter-spacing:-.05em}}.wm img{{width:60px;height:60px;margin-right:16px;border-radius:14px}}.ct{{font-size:32px;font-weight:600}}
 </style><body><div class="im"></div><div class="sh"></div><div class="tx"><h1>{e(s["title"])}</h1></div><footer><div class="wm"><img src="{(W/"icon.svg").as_uri()}">dunecode</div><div class="ct">dunecode.qa</div></footer></body></html>'''
+def hero(s):
+    e = html.escape; ar = s.get("lang") == "ar"; dark = s.get("tone") == "dark"; fg = "#fff" if dark else "#0D1422"
+    return f'''<!DOCTYPE html><html lang="{"ar" if ar else "en"}" dir="{"rtl" if ar else "ltr"}"><meta charset="utf-8"><link rel="stylesheet" href="{(W/"fonts/fonts.css").as_uri()}"><style>
+*{{box-sizing:border-box;margin:0}}html,body{{width:1080px;height:1350px;overflow:hidden}}body{{position:relative;font-family:Inter;color:{fg};background:url({(W/s["image"]).as_uri()}) 50% 50%/cover}}
+.hd{{position:absolute;inset:72px 72px auto;display:flex;align-items:center;font-size:34px;font-weight:500;direction:ltr}}.hd b{{font:800 38px/1 Manrope;letter-spacing:-.02em}}.hd b i{{font-style:normal;color:{"#41DDCF" if dark else s.get("accent","#fff")}}}.hd u{{width:2px;height:32px;background:currentColor;margin:0 21px 0 23px}}.hd em{{margin-left:auto;font-style:normal}}
+.tx{{position:absolute;inset:{s.get("top",146)}px 72px auto}}h1{{font:700 {s.get("size",90)}px/{1.3 if ar else 1.04} Manrope;letter-spacing:{0 if ar else "-.04em"};white-space:pre-line}}p{{font-size:40px;font-weight:500;margin-top:20px}}
+</style><body><div class="hd"><b>dune<i>code</i></b><u></u>{e(s["label"])}<em>dunecode.qa</em></div><div class="tx"><h1>{e(s["title"])}</h1><p>{e(s.get("text",""))}</p></div></body></html>'''
 def page(s):
+    if s["style"] == "hero": return hero(s)
     if s["style"] == "full": return full(s)
     if s["style"] == "idea": return idea(s)
     e = html.escape; ar = s.get("lang") == "ar"; st = s["style"]; dark = st == "list"
