@@ -1,0 +1,33 @@
+import asyncio
+from playwright.async_api import async_playwright
+bar=lambda hs:"".join(f'<i style="height:{h}%"></i>' for h in hs)
+inv=[("Invoice 1042","32 days late","r"),("Invoice 1057","18 days late","r"),("Invoice 1063","Due tomorrow","a"),("Invoice 1064","Paid","g"),("Invoice 1066","Paid","g")]
+days="".join(f'' for _ in ())
+H=f'''<link rel=stylesheet href="file:///home/claude/dune_code/website/fonts/fonts.css"><style>*{{box-sizing:border-box;margin:0}}body{{font-family:Inter;color:#0D1422;background:transparent;width:3000px}}.e{{position:relative;overflow:hidden;margin-bottom:40px}}
+#lap{{width:1600px;height:1000px;background:#DFE7EE;display:flex}}#lap aside{{width:290px;background:#0D1422;color:#A9BACB;padding:44px 30px;font-size:26px;font-weight:500}}#lap aside b{{display:block;color:#fff;font:800 40px Manrope;letter-spacing:-.05em;margin-bottom:50px}}#lap aside b i{{color:#41DDCF;font-style:normal}}#lap aside p{{padding:17px 20px;border-radius:14px;margin-bottom:6px}}#lap aside p.on{{background:#1E2A42;color:#fff}}
+#lap main{{flex:1;padding:44px}}#lap h2{{font:700 46px Manrope;letter-spacing:-.03em;margin-bottom:30px}}.k{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-bottom:24px}}.k div{{background:#fff;border-radius:22px;padding:26px 28px;font-size:24px;color:#55657A}}.k b{{display:block;font:700 54px Manrope;color:#0D1422;margin-top:6px;letter-spacing:-.03em}}.row{{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}}.c{{background:#fff;border-radius:22px;padding:28px;height:560px}}.c h3{{font:700 28px Manrope;margin-bottom:20px}}.bars{{display:flex;align-items:flex-end;gap:18px;height:440px}}.bars i{{flex:1;border-radius:12px 12px 0 0;background:#BFD0E0}}.bars i:last-child{{background:#14A396}}
+.l{{display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:500;padding:23px 0;border-top:2px solid #EDF1F5}}.t{{font-size:21px;font-weight:600;padding:8px 16px;border-radius:99px}}.r{{background:#FDE5E4;color:#C22F35}}.a{{background:#FDF0D5;color:#8A5A00}}.g{{background:#D8F5EC;color:#0B7A5C}}
+#late{{width:1240px;height:470px;padding:62px 70px;border-radius:84px;color:#fff}}#late small{{font-size:50px;font-weight:500;color:#B9C7D6;display:flex;align-items:center;gap:26px}}#late small i{{width:34px;height:34px;border-radius:50%;background:#E5484D}}#late b{{display:block;font:700 112px/1.1 Manrope;letter-spacing:-.045em;margin-top:22px}}#late p{{font-size:54px;font-weight:500;margin-top:20px}}
+#tick{{width:1000px;height:1190px;background:#FDFCF8;padding:60px 80px;font-family:"Liberation Mono","DejaVu Sans Mono",monospace;color:#15171c}}#tick h1{{font:800 168px/1 Manrope;letter-spacing:-.05em}}#tick .m{{display:flex;justify-content:space-between;font-weight:700;font-size:44px;margin:26px 0 40px;padding-bottom:40px;border-bottom:5px dashed #15171c}}#tick div.o{{font-size:60px;font-weight:700;margin-bottom:14px}}#tick div.n{{font-weight:700;color:#4a4e57;font-size:48px;margin:0 0 40px 108px}}#tick .x{{border-top:5px dashed #15171c;margin-top:30px;padding-top:40px;font-weight:700;font-size:46px}}
+#sent{{width:1300px;height:300px;border-radius:150px;display:flex;align-items:center;justify-content:center;gap:44px;font:700 104px Manrope;letter-spacing:-.04em;color:#fff}}
+#appt{{width:1240px;height:520px;padding:64px 72px;color:#fff}}#appt small{{font-size:52px;font-weight:500;color:#B9C7D6}}#appt b{{display:block;font:700 150px/1.1 Manrope;letter-spacing:-.05em;margin:8px 0 26px}}#appt span{{font-size:54px;font-weight:600;color:#0D1422;background:#41DDCF;border-radius:99px;padding:16px 40px}}
+#sign{{width:1500px;height:900px;text-align:center;color:#F7F1E6;padding-top:190px}}#sign b{{display:block;font:700 300px/1 Manrope;letter-spacing:-.05em}}#sign p{{font-size:84px;font-weight:500;margin-top:56px;color:#D9CDB8}}
+#order{{width:1360px;height:450px;padding:66px 72px;display:flex;gap:56px;align-items:center}}#order .ic{{width:210px;height:210px;border-radius:60px;background:#0FA37B;display:grid;place-items:center;flex:none}}#order small{{font-size:50px;color:#55657A;font-weight:500}}#order b{{display:block;font:700 100px/1.12 Manrope;letter-spacing:-.045em}}
+.d{{width:300px;height:300px;display:inline-grid;place-items:center;font:700 130px Manrope;letter-spacing:-.04em;margin:0}}
+</style>
+<div class=e id=lap><aside><b>dune<i>code</i></b><p class=on>Dashboard</p><p>Sales</p><p>Stock</p><p>Invoices</p><p>Customers</p><p>Team</p></aside><main><h2>Good morning</h2><div class=k><div>Orders today<b>48</b></div><div>Low stock<b>6 items</b></div><div>Unpaid<b>3 invoices</b></div></div><div class=row><div class=c><h3>Sales this week</h3><div class=bars>{bar([42,58,50,71,64,83,96])}</div></div><div class=c><h3>Invoices</h3>{"".join(f'<div class=l>{a}<span class="t {c}">{b}</span></div>' for a,b,c in inv)}</div></div></main></div>
+<div class=e id=late><small><i></i>Call first today</small><b>Invoice 1042</b><p>32 days late</p></div>
+<div class=e id=tick><h1>Table 6</h1><div class=m><span>Order 118</span><span>21:04</span></div><div class=o>2&nbsp; Grilled hammour</div><div class=n>1 without onion</div><div class=o>1&nbsp; Mixed grill</div><div class=n>Well done</div><div class=o>3&nbsp; Mint lemonade</div><div class=x>Sent from tablet</div></div>
+<div class=e id=sent><svg width=120 height=120 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3 stroke-linecap=round stroke-linejoin=round><path d="M4 12.5l5.2 5.2L20 7"/></svg>In the kitchen</div>
+<div class=e id=appt><small>Next patient</small><b>10:30 am</b><span>Confirmed</span></div>
+<div class=e id=sign><b>Closed</b><p>Back at 9 am</p></div>
+<div class=e id=order><div class=ic><svg width=130 height=130 viewBox="0 0 24 24" fill=#fff><path d="M12 3C6.5 3 2.5 6.7 2.5 11.2c0 2.3 1.1 4.3 2.8 5.8L4.6 21l4.1-1.9c1 .3 2.1.4 3.3.4 5.500 0 9.500-3.700 9.500-8.300S17.500 3 12 3z"/></svg></div><div><small>WhatsApp assistant, 11:04 pm</small><b>New order booked</b></div></div>
+'''+"".join(f'<div class="e d" id=d{n} style="color:{"#0D1422" if n==11 else "#0D1422" if n%7 not in (6,0) else "#8496A8"}">{n}</div>' for n in range(1,29))
+async def m():
+    open('tx/t.html','w').write('<!DOCTYPE html><meta charset=utf-8>'+H)
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); g=await b.new_page(viewport={'width':3000,'height':2000}); import os
+        await g.goto('file://'+os.path.abspath('tx/t.html')); await g.evaluate('document.fonts.ready'); await g.wait_for_timeout(400)
+        for i in ['lap','late','tick','sent','appt','sign','order']+[f'd{n}' for n in range(1,29)]: await g.locator('#'+i).screenshot(path=f'tx/{i}.png',omit_background=True)
+        await b.close()
+asyncio.run(m())

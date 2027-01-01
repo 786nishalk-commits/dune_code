@@ -4,7 +4,7 @@ spec: {"style":"photo|screen|list","lang":"en|ar","title":"...","text":"...","im
 "idea" style: one short title and one big visual, no small text. {"style":"idea","title":"...","scene":"chat|files|compare|notice|facts","tone":"ink|light|cyan", ...}
   chat: "time", "ask", "answer" | files: "items" | compare: "left":["12","label"], "right":["9","label"] | notice: "from","line","buttons":[2] | facts: "head","items","mark":"no|yes"
 "full" style (preferred): a real photo fills the whole picture with one short line on it. {"style":"full","title":"Line one.\nLine two.","image":"...","tone":"dark|light","pos":"top|bottom","focus":"50% 50%","zoom":1,"down":0,"size":118}  (down moves the photo lower to clear the title)
-"hero" style (draft, not approved by the owner yet): a studio scene with a clear service message above it. {"style":"hero","label":"ERP software, Qatar","title":"Line one\nline two.","text":"One short line.","image":"../tools/social/scenes/laptop.jpg","tone":"dark|light"}
+"hero" style (approved by the owner, 1 January 2027): a studio scene with a clear service message above it. {"style":"hero","label":"ERP software, Qatar","title":"Line one\nline two.","text":"One short line.","image":"../tools/social/scenes/laptop.jpg","tone":"dark|light"}
   tone is the background: dark = white words.
 image is a path inside website/. Needs playwright with chromium."""
 import sys, json, html, asyncio
